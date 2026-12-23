@@ -658,17 +658,67 @@ body::before {
 (function(){
 var U='https://adihub-fb26a-default-rtdb.firebaseio.com/adichat/theme.json',K='adi_fest';
 var T={
-christmas:['Christmas','Merry Christmas','#e23d4e','#1f9d57','❄ ❅ ❆'],
 newyear:['New Year','Happy New Year','#f5b82e','#7c5cff','✨ 🎉 ✨ 🎊'],
+youth:['National Youth Day','Happy National Youth Day','#ea580c','#2563eb','🌟 ✦ ✦'],
+lohri:['Lohri','Happy Lohri','#dc2626','#f59e0b','🔥 ✦ ✦'],
+sankranti:['Makar Sankranti','Happy Makar Sankranti','#0ea5e9','#f59e0b','🪁 ☀ 🪁'],
+pongal:['Pongal','Happy Pongal','#ca8a04','#65a30d','🍚 ✦ 🌾'],
 republic:['Republic Day','Happy Republic Day','#ff8a1f','#1f9d57','🇮🇳 ✦ ✦'],
 saraswati:['Saraswati Puja','Saraswati Puja ki shubhkamnayein','#f2b705','#e8871e','🌼 📚 🌼'],
+shivratri:['Maha Shivratri','Shubh Maha Shivratri','#4f46e5','#0891b2','🔱 ✦ 🌙'],
+science:['Science Day','Happy National Science Day','#0284c7','#4f46e5','🔬 ✦ ⚛'],
+women:['Women Day','Happy Women Day','#be185d','#7c3aed','🌷 ✦ 🌷'],
 holi:['Holi','Happy Holi','#e8338b','#12a7c9','● ● ● ●'],
+gudipadwa:['Gudi Padwa / Ugadi','Nav Varsh ki shubhkamnayein','#ea580c','#16a34a','🌿 ✦ 🌼'],
+biharDiwas:['Bihar Diwas','Bihar Diwas ki shubhkamnayein','#b45309','#15803d','🏛 ✦ 🌾'],
+ramnavami:['Ram Navami','Shubh Ram Navami','#ea580c','#facc15','🚩 ✦ 🌼'],
+mahavir:['Mahavir Jayanti','Mahavir Jayanti ki shubhkamnayein','#d97706','#dc2626','🙏 ✦ ✦'],
+hanuman:['Hanuman Jayanti','Jai Bajrang Bali','#ea580c','#b91c1c','🚩 ✦ 🚩'],
+ambedkar:['Ambedkar Jayanti','Ambedkar Jayanti ki shubhkamnayein','#1d4ed8','#0ea5e9','📘 ✦ ✦'],
 eid:['Eid','Eid Mubarak','#12a57a','#d4a72c','🌙 ✦ ✦'],
+baisakhi:['Baisakhi','Happy Baisakhi','#ca8a04','#16a34a','🌾 ✦ 🌾'],
+buddha:['Buddha Purnima','Buddha Purnima ki shubhkamnayein','#d97706','#0d9488','☸ ✦ 🌕'],
+environment:['Environment Day','Happy World Environment Day','#15803d','#0891b2','🌳 ✦ 🌿'],
+bakrid:['Bakrid','Eid al-Adha Mubarak','#059669','#0284c7','🕌 ✦ 🌙'],
+yoga:['Yoga Day','Happy International Yoga Day','#0d9488','#7c3aed','🧘 ✦ 🌿'],
+rathyatra:['Rath Yatra','Jai Jagannath','#dc2626','#eab308','🛕 ✦ 🌼'],
+gurupurnima:['Guru Purnima','Shubh Guru Purnima','#b45309','#7c3aed','📿 ✦ 🌕'],
+teej:['Teej','Happy Teej','#15803d','#db2777','🌿 ✦ 🌸'],
 independence:['Independence Day','Happy Independence Day','#ff8a1f','#1f9d57','🇮🇳 🪁 ✦'],
+rakhi:['Raksha Bandhan','Happy Raksha Bandhan','#db2777','#f59e0b','🎀 ✦ 🌸'],
+janmashtami:['Janmashtami','Shubh Krishna Janmashtami','#1d4ed8','#0d9488','🦚 ✦ 🌼'],
+onam:['Onam','Happy Onam','#ca8a04','#15803d','🌼 ✦ 🌴'],
+teachers:['Teachers Day','Happy Teachers Day','#2563eb','#9333ea','📚 ✏ 🍎'],
+ganesh:['Ganesh Chaturthi','Ganpati Bappa Morya','#dc2626','#f59e0b','🐘 🌺 ✦'],
+hindi:['Hindi Diwas','Hindi Diwas ki shubhkamnayein','#c2410c','#15803d','📖 ✦ ✦'],
+engineers:['Engineers Day','Happy Engineers Day','#2563eb','#475569','⚙ ✦ 📐'],
+vishwakarma:['Vishwakarma Puja','Vishwakarma Puja ki shubhkamnayein','#475569','#ea580c','🛠 ✦ ⚙'],
+gandhi:['Gandhi Jayanti','Gandhi Jayanti ki shubhkamnayein','#64748b','#16a34a','🕊 ✦ 🌿'],
 navratri:['Navratri','Shubh Navratri','#d92d5b','#f08a24','🌺 ✦ 🌺'],
 dussehra:['Dussehra','Happy Dussehra','#e4572e','#f3a712','🏹 ✦ ✦'],
+karwachauth:['Karwa Chauth','Happy Karwa Chauth','#be123c','#d97706','🌕 ✦ ✦'],
+dhanteras:['Dhanteras','Shubh Dhanteras','#b45309','#eab308','🪙 ✦ ✨'],
 diwali:['Diwali','Shubh Deepawali','#f59e0b','#d9466f','🪔 ✨ ✨'],
-chhath:['Chhath Puja','Chhath Puja ki shubhkamnayein','#f97316','#eab308','🌅 🪔 ✦']};
+bhaidooj:['Bhai Dooj','Happy Bhai Dooj','#e11d48','#c026d3','🎁 ✦ 🌸'],
+chhath:['Chhath Puja','Chhath Puja ki shubhkamnayein','#f97316','#eab308','🌅 🪔 ✦'],
+children:['Children Day','Happy Children Day','#0ea5e9','#ec4899','🎈 ⭐ 🎈'],
+constitution:['Constitution Day','Happy Constitution Day','#1e40af','#b45309','⚖ ✦ ✦'],
+gurunanak:['Guru Nanak Jayanti','Gurpurab di lakh lakh vadhaiyan','#ea580c','#1d4ed8','🙏 ✦ ✦'],
+christmas:['Christmas','Merry Christmas','#e23d4e','#1f9d57','❄ ❅ ❆'],
+royal:['Royal Blue','','#2563eb','#1e3a8a','',1],
+emerald:['Emerald','','#059669','#064e3b','',1],
+gold:['Classic Gold','','#b8860b','#6b4f0a','',1],
+wine:['Burgundy','','#e11d48','#881337','',1],
+violet:['Deep Violet','','#7c3aed','#4c1d95','',1],
+teal:['Ocean Teal','','#0d9488','#134e4a','',1],
+slate:['Graphite','','#64748b','#1e293b','',1],
+copper:['Copper','','#b45309','#451a03','',1],
+vasant:['Vasant (Spring)','','#db2777','#65a30d','🌸 🌼 🍃',2],
+grishma:['Grishma (Summer)','','#ea580c','#eab308','☀ ✦ 🌻',2],
+varsha:['Varsha (Monsoon)','','#0284c7','#0f766e','│ ╎ 💧',2],
+sharad:['Sharad (Autumn)','','#d97706','#9a3412','🍂 🍁 🍂',2],
+hemant:['Hemant (Pre-winter)','','#0d9488','#a16207','🍃 ✦ 🌾',2],
+shishir:['Shishir (Winter)','','#3b82f6','#64748b','❄ ❅ ❆',2]};
 var C=['#f43f5e','#22c55e','#3b82f6','#eab308','#a855f7'];
 function get(){try{return localStorage.getItem(K)||''}catch(e){return''}}
 function put(k){try{localStorage.setItem(K,k)}catch(e){}}
@@ -715,12 +765,13 @@ function paint(){
  +'#fst .fx-line{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,'+t[2]+','+t[3]+','+t[2]+');background-size:200% 100%;animation:fsl 4s linear infinite}'
  +'#fst:not(.hm) i{display:none}'
   +'#fst i{position:absolute;top:-30px;font-style:normal;opacity:.6;text-shadow:0 0 6px #0004;animation:ffl linear infinite}'
+ +'@keyframes frn{to{transform:translateY(110vh)}}'
  +'@keyframes ffl{to{transform:translateY(110vh) rotate(300deg)}}@keyframes fsl{to{background-position:200% 0}}'
  
  +'@media(prefers-reduced-motion:reduce){#fst i{display:none}#fst .fx-line{animation:none}}</style><div class="fx-glow"></div><div class="fx-line"></div>';
  var p=t[4].split(' ');
- for(var n=0;n<9;n++)s+='<i style="left:'+(n*11+4)+'%;font-size:'+(10+n%3*3)+'px;color:'+(k==='christmas'?'#93c5fd':C[n%5])+';animation-duration:'+(12+n%5*3)+'s;animation-delay:-'+(n*2.6)+'s">'+p[n%p.length]+'</i>';
- r.innerHTML=s;document.body.appendChild(r);atHome();greet(k,t);
+ for(var n=0;t[5]!==1&&n<(k==='varsha'?18:9);n++)s+='<i style="left:'+(k==='varsha'?n*5.5+3:n*11+4)+'%;font-size:'+(10+n%3*3)+'px;color:'+(t[5]===2?(k==='shishir'?'#bfdbfe':k==='varsha'?'#7dd3fc':t[2]):k==='christmas'?'#93c5fd':C[n%5])+';'+(k==='varsha'?'animation-name:frn;':'')+'animation-duration:'+(k==='varsha'?1.4+n%4*.3:12+n%5*3)+'s;animation-delay:-'+(n*2.6)+'s">'+p[n%p.length]+'</i>';
+ r.innerHTML=s;document.body.appendChild(r);atHome();if(!t[5])greet(k,t);
 }
 /* phool sirf home page par */
 function atHome(){
@@ -752,6 +803,7 @@ function panel(title,sub,body){
  +'.apn .tm::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b))}'
  +'.apn .tm i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,var(--a),var(--b))}'
  +'.apn .tm.on{border-color:var(--a);background:#1b2242}.apn .tm.on::after{content:"✓ Active";position:absolute;top:14px;right:10px;font-size:11px;padding:2px 8px;border-radius:20px;background:#16a34a;color:#fff}'
+ +'.apn h3{margin-top:18px;font:700 12px/1.4 Sora,system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9aa3c7}'
  +'.apn [role=status]{min-height:22px;margin-top:10px;text-align:center;font-size:13.5px;color:#a7f3d0}';
  o.innerHTML='<style>'+css+'</style><div class="in"><div class="hd"><button type="button" class="bk" data-x="1" data-a="x" aria-label="Wapas"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2>'+title+'</h2><small>'+sub+'</small></div></div>'+body+'<p role="status"></p></div>';
  document.body.appendChild(o);return o;
@@ -771,9 +823,11 @@ window.__adiLinePanel=function(){
   .catch(function(s){m.textContent=(s===401||s===403)?'Save nahi hua: Firebase rules me adichat/theme ki permission do.':'Save nahi hua. Net check karke dobara dabao.'})};
 };
 window.__adiFestPanel=function(){
- var h='<div class="gr">';
- Object.keys(T).forEach(function(k){h+='<button type="button" class="tm" data-k="'+k+'" style="--a:'+T[k][2]+';--b:'+T[k][3]+'"><i>'+(k==='holi'?'🎨':T[k][4].split(' ')[0])+'</i><span>'+T[k][0]+'</span></button>'});
- var o=panel('Festival Theme','Sabke app me yahi theme dikhegi',h+'</div><button type="button" class="btn" data-k="">Theme band karo</button>');
+ function grid(title,sec){var g='<h3>'+title+'</h3><div class="gr">';
+  Object.keys(T).forEach(function(k){var t=T[k];if((t[5]||0)!==sec)return;g+='<button type="button" class="tm" data-k="'+k+'" style="--a:'+t[2]+';--b:'+t[3]+'"><i>'+(sec===1?'':k==='varsha'?'🌧':k==='holi'?'🎨':t[4].split(' ')[0])+'</i><span>'+t[0]+'</span></button>'});
+  return g+'</div>'}
+ var h=grid('Professional',1)+grid('Mausam (Season)',2)+grid('Festivals aur khaas din',0);
+ var o=panel('App Theme','Sabke app me yahi theme dikhegi',h+'<button type="button" class="btn" data-k="">Theme band karo</button>');
  function mark(){o.querySelectorAll('.tm').forEach(function(x){var on=x.dataset.k===get();x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
  mark();
  o.onclick=function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.x){o.remove();return}
@@ -2626,7 +2680,7 @@ function dvOpen(){
  const d=document.createElement('div');d.id='dv';
  d.innerHTML='<div class="tb"><button type="button" id="dv_x">← Back</button><span>🛠 Developer · Unlock Code Generator</span></div><iframe title="Unlock Code Generator" allow="clipboard-write"></iframe>';
  document.body.appendChild(d);d.querySelector('iframe').srcdoc=DVSRC;window.adiReviews&&adiReviews(d);
- const fb=document.createElement('button');fb.type='button';fb.textContent='🎉 Festival Theme';fb.onclick=()=>window.__adiFestPanel();d.querySelector('.tb').appendChild(fb);
+ const fb=document.createElement('button');fb.type='button';fb.textContent='🎨 App Theme';fb.onclick=()=>window.__adiFestPanel();d.querySelector('.tb').appendChild(fb);
  const lb=document.createElement('button');lb.type='button';lb.textContent='📝 Dashboard Line';lb.onclick=()=>window.__adiLinePanel();d.querySelector('.tb').appendChild(lb);
  const kb=document.createElement('button');kb.type='button';kb.textContent='🔒 AdiBot Lock';kb.onclick=()=>dvLock(d);d.querySelector('.tb').appendChild(kb);d.querySelector('.tb').style.flexWrap='wrap';
  try{history.pushState({mthSheet:1},'')}catch(e){}
