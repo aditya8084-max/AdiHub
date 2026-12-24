@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <script>
-/* ADI_BOOT: poore app ka remote update. CFG mein config file ka Raw link daalein; VERSION ko kabhi badalne ki zaroorat nahi */
+/* ADI_BOOT: poore app ka remote update. CFG mein config file ka Raw link daalein; GitHub update ke liye VERSION na badlein; naya APK / base file banate waqt VERSION badha dein */
 (function(){
-var CFG='https://raw.githubusercontent.com/aditya8084-max/AdiHub/main/adihub-config.json',VERSION=20261225;
+var CFG='https://raw.githubusercontent.com/aditya8084-max/AdiHub/main/adihub-config.json',VERSION=20261226;
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function db(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('adi_update',1);o.onupgradeneeded=function(){o.result.createObjectStore('a')};o.onerror=no;
  o.onsuccess=function(){var t=o.result.transaction('a',mode),r=fn(t.objectStore('a'));t.oncomplete=function(){o.result.close();ok(r.result)};t.onerror=t.onabort=no}})}
 function drop(){s('adi_ver',null);s('adi_try',null)}
+/* naya APK / base file: purana cached update hata do */
+if(!window.__adiBooted&&g('adi_base')!==String(VERSION)){drop();s('adi_sha',null);s('adi_bad',null);s('adi_base',String(VERSION))}
 if(!window.__adiBooted&&Number(g('adi_ver'))>VERSION){
  var n=Number(g('adi_try')||0);
- if(n>=2){s('adi_bad',g('adi_ver'));drop();}
+ if(n>=4){s('adi_bad',g('adi_ver'));drop();}
  else{
   s('adi_try',n+1);
   document.write('<plaintext style="display:none">');
   db('readonly',function(o){return o.get('app')}).then(function(a){
    if(!a||!a.html)throw 0;
    window.__adiBooted=true;document.open();document.write(a.html);document.close();
-   setTimeout(function(){if(document.body&&document.body.children.length>1)s('adi_try',null)},6000);
+   var okBoot=function(){if(document.body&&document.body.children.length>1)s('adi_try',null)};setTimeout(okBoot,1500);window.addEventListener('pagehide',okBoot);
   }).catch(function(){drop();location.reload()});
   return;
  }
