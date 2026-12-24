@@ -1673,7 +1673,7 @@ function artRaw(k){
  ['pointerdown','touchstart','keydown'].forEach(function(ev){addEventListener(ev,unlock,{passive:true})});
  document.addEventListener('visibilitychange',function(){
   if(dead||!ctx)return;
-  if(document.hidden){try{ctx.suspend()}catch(e){}}else if(st.on){try{ctx.resume()}catch(e){}}});
+  if(st.on){try{ctx.resume()}catch(e){}}});
  /* ---- whole-app fullscreen button ---- */
  var bootT=Date.now(),userOff=0,de=FD().documentElement,FSOK=!!(de.requestFullscreen||de.webkitRequestFullscreen);
  /* Full screen toggle inside Settings (sticky: stays on until the user turns it off) */
@@ -3697,7 +3697,7 @@ window.adiInvite=function(v){
  var ro=v.k==='room',rn=window.adiRoomName?window.adiRoomName(v.b):'Live';
  var x={id:'w-'+v.at,k:'inv',at:v.at,t:v.k==='music'?'Music invite':ro?'Live Room invite':v.k==='ludo'?'Ludo invite':'Watch together invite',
   x:'@'+v.f+(v.k==='music'?' aapko Aditube par saath mein gaane sunne bula raha hai.':ro?' aapko '+rn+' Live Room mein bula raha hai.':v.k==='ludo'?' aapko Ludo (free) khelne bula raha hai.':' aapko saath mein video dekhne bula raha hai.'),w:{k:v.k,c:v.c,b:v.b}};
- if(add(x))head(x);return true};
+ if(add(x)){head(x);if(document.hidden&&window.adiNotify)adiNotify(x)}return true};
 
 async function poll(){
  var u=me();if(!u||busy||!bell.isConnected)return;busy=true;var fresh=[];
@@ -3727,10 +3727,11 @@ async function poll(){
   all().forEach(function(x){if(x.id.indexOf('b-')===0&&!bm[x.id.slice(2)])drop(x.id)});
  }catch(e){}
  busy=false;
- if(fresh.length&&primed&&!document.getElementById('nfp')&&!document.querySelector('#ac.o')&&!document.getElementById('nfh'))head(fresh[0]);
+ if(primed&&document.hidden)fresh.forEach(window.adiNotify||function(){});
+  if(fresh.length&&primed&&!document.getElementById('nfp')&&!document.querySelector('#ac.o')&&!document.getElementById('nfh'))head(fresh[0]);
  primed=true}
 badge();setTimeout(poll,800);
-setInterval(function(){if(!document.hidden)poll();badge()},10000);
+setInterval(function(){if(!document.hidden||(window.Notification&&Notification.permission==='granted'))poll();badge()},10000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })();
 </script>
@@ -4540,4 +4541,14 @@ body{-webkit-font-smoothing:antialiased;padding-bottom:88px}
 .dash button{border-radius:18px!important}
 button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
 </style>
+<script>
+/* system notification (app background me ho tab) */
+(function(){
+if(!('Notification' in window))return;
+var reg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw1.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){reg=r}).catch(function(){});
+window.adiNotify=function(x){if(Notification.permission!=='granted')return;var o={body:x.x||'',tag:x.id,vibrate:[120,60,120]};
+ try{if(reg)reg.showNotification(x.t,o).catch(function(){});else new Notification(x.t,o)}catch(e){}};
+document.addEventListener('click',function ask(){if(!localStorage.getItem('acct_user'))return;document.removeEventListener('click',ask,true);if(Notification.permission==='default')Notification.requestPermission()},true);
+})();
+</script>
 </body></html>
