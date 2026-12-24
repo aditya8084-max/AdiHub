@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <script>
-/* ADI_BOOT: poore app ka remote update. CFG mein config file ka Raw link daalein; har nayi file mein VERSION badhayein */
+/* ADI_BOOT: poore app ka remote update. CFG mein config file ka Raw link daalein; VERSION ko kabhi badalne ki zaroorat nahi */
 (function(){
 var CFG='https://raw.githubusercontent.com/aditya8084-max/AdiHub/main/adihub-config.json',VERSION=20261225;
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -23,26 +23,38 @@ if(!window.__adiBooted&&Number(g('adi_ver'))>VERSION){
   return;
  }
 }
-var running=window.__adiBooted?Number(g('adi_ver')):VERSION;
+var running=window.__adiBooted?g('adi_sha'):null;
 function bar(text,btn,act){var old=document.getElementById('adiUpd');if(old)old.remove();
  var d=document.createElement('div');d.id='adiUpd';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2147483000;display:flex;gap:12px;align-items:center;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#1f2147;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 10px 30px #0006';
  var t=document.createElement('span');t.style.flex='1';t.textContent=text;d.appendChild(t);
  [[btn,act],['✕',function(){}]].forEach(function(p){if(!p[0])return;var b=document.createElement('button');b.textContent=p[0];b.style.cssText='background:none;border:0;color:#fde68a;font-weight:700;font-size:15px';b.onclick=function(){d.remove();p[1]()};d.appendChild(b)});
  document.body.appendChild(d)}
 function ready(){bar('AdiHub ka naya version tayyar hai.','Restart',function(){location.reload()})}
-function get(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r})}
+function get(u,h){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store',headers:h||{}}).then(function(r){if(!r.ok)throw 0;return r})}
+/* Auto update: GitHub file ka SHA badla = naya version. Koi version number badalne ki zaroorat nahi. */
+function repo(u){var m=u.split('?')[0].match(/^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/(?:refs\/heads\/)?([^\/]+)\/(.+)$/);
+ if(m)return{o:m[1],r:m[2],b:m[3],p:m[4]};
+ m=u.split('?')[0].match(/^https:\/\/([^.\/]+)\.github\.io\/([^\/]+)\/(.+)$/);
+ return m?{o:m[1],r:m[2],b:'',p:m[3]}:null}
+function update(u){
+ var x=repo(u);if(!x)return;
+ var api='https://api.github.com/repos/'+x.o+'/'+x.r,i=x.p.lastIndexOf('/'),dir=i<0?'':x.p.slice(0,i),name=decodeURIComponent(x.p.slice(i+1));
+ return get(api+'/contents/'+dir+(x.b?'?ref='+x.b:'')).then(function(r){return r.json()}).then(function(list){
+  var f=list.filter(function(e){return e.name===name})[0];if(!f||f.sha===running)return;
+  if(g('adi_sha')===f.sha){if(g('adi_ver'))return ready();if(g('adi_bad')===g('adi_stamp'))return}
+  return get(api+'/git/blobs/'+f.sha,{Accept:'application/vnd.github.raw+json'}).then(function(r){return r.text()}).then(function(h){
+   if(h.indexOf('ADI_BOOT')<0||!/<\/html>\s*$/i.test(h))throw 0;
+   var v=Math.floor(Date.now()/1000);
+   return db('readwrite',function(o){return o.put({html:h},'app')}).then(function(){s('adi_sha',f.sha);s('adi_stamp',v);s('adi_ver',v);s('adi_try',null);ready()})});
+ });
+}
 function check(){
  if(!CFG)return;
  get(CFG).then(function(r){return r.json()}).then(function(c){
   window.ADI_REMOTE_PROMPT=String(c.bot_extra||'').slice(0,3000);
-  var v=Number(c.version),u=String(c.download_url||''),note=String(c.notice||'');
+  var note=String(c.notice||'');
   if(note&&g('adi_note')!==note){bar(note);s('adi_note',note)}
-  if(!(v>running)||u.indexOf('https://')!==0)return;
-  if(Number(g('adi_ver'))===v)return ready();
-  if(g('adi_bad')===String(v))return;
-  return get(u).then(function(r){return r.text()}).then(function(h){
-   if(h.indexOf('ADI_BOOT')<0||!/<\/html>\s*$/i.test(h))throw 0;
-   return db('readwrite',function(o){return o.put({html:h},'app')}).then(function(){s('adi_ver',v);s('adi_try',null);ready()})});
+  return update(String(c.download_url||''));
  }).catch(function(){});
 }
 setTimeout(check,2500);
