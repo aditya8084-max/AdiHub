@@ -25,7 +25,7 @@ if(!window.__adiBooted&&Number(g('adi_ver'))>VERSION){
 }
 var running=window.__adiBooted?g('adi_sha'):null;
 function bar(text,btn,act){var old=document.getElementById('adiUpd');if(old)old.remove();
- var d=document.createElement('div');d.id='adiUpd';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2147483000;display:flex;gap:12px;align-items:center;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#1f2147;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 10px 30px #0006';
+ var d=document.createElement('div');d.id='adiUpd';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2147483600;display:flex;gap:12px;align-items:center;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#1f2147;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 10px 30px #0006';
  var t=document.createElement('span');t.style.flex='1';t.textContent=text;d.appendChild(t);
  [[btn,act],['✕',function(){}]].forEach(function(p){if(!p[0])return;var b=document.createElement('button');b.textContent=p[0];b.style.cssText='background:none;border:0;color:#fde68a;font-weight:700;font-size:15px';b.onclick=function(){d.remove();p[1]()};d.appendChild(b)});
  document.body.appendChild(d)}
