@@ -3276,9 +3276,15 @@ window.adiReviews=function(host){
  var bcReply=null;
  var btn=el('button',0,'⭐ Reviews');host.querySelector('.tb').appendChild(btn);
  btn.onclick=async function(){var p=panel('Reviews');p.body.textContent='Loading…';
-  try{var d=Object.values(await api(C+'/feedback.json')||{}).sort(function(a,b){return b.at-a.at});p.body.textContent='';
-   p.body.appendChild(el('p',0,d.length?'Average '+(d.reduce(function(a,r){return a+(+r.s||0)},0)/d.length).toFixed(1)+' ★ · '+d.length+' review':'Abhi koi review nahi.'));
-   d.forEach(function(r){var c=el('div',0,'★'.repeat(Math.max(0,Math.min(5,r.s|0)))+'  @'+r.u+' · '+new Date(r.at).toLocaleDateString()+'\n'+(r.x||''));c.style.cssText='white-space:pre-wrap;background:#1c1940;border-radius:14px;padding:12px;margin:8px 0';p.body.appendChild(c)})
+  try{var o=await api(C+'/feedback.json')||{};
+   var draw=function(){var d=Object.keys(o).map(function(k){return{k:k,r:o[k]}}).sort(function(a,b){return b.r.at-a.r.at});p.body.textContent='';
+    p.body.appendChild(el('p',0,d.length?'Average '+(d.reduce(function(a,x){return a+(+x.r.s||0)},0)/d.length).toFixed(1)+' ★ · '+d.length+' review':'Abhi koi review nahi.'));
+    d.forEach(function(x){var r=x.r,c=el('div',0,'★'.repeat(Math.max(0,Math.min(5,r.s|0)))+'  @'+r.u+' · '+new Date(r.at).toLocaleDateString()+'\n'+(r.x||''));c.style.cssText='white-space:pre-wrap;background:#1c1940;border-radius:14px;padding:12px;margin:8px 0';
+     var del=el('button',0,'🗑 Delete');del.type='button';del.style.cssText='display:block;margin-top:10px;padding:7px 14px;border:0;border-radius:10px;background:#7f1d1d;color:#fff;font-weight:700';
+     del.onclick=async function(){if(!confirm('@'+r.u+' ka review hamesha ke liye delete karein?'))return;del.disabled=true;del.textContent='Delete ho raha hai…';
+      try{await api(C+'/feedback/'+encodeURIComponent(x.k)+'.json','DELETE');delete o[x.k];draw()}catch(e){del.disabled=false;del.textContent='Delete nahi hua, dobara try karein'}};
+     c.appendChild(del);p.body.appendChild(c)})};
+   draw()
   }catch(e){p.body.textContent='Load nahi hua.'}}};
 function hdrAv(){var h=$('acav');if(!h)return;if(!cur||cur.b){h.style.display='none';return}h.style.display='grid';h.style.color='';
  if(cur.u){h.textContent=(dn(cur.u)[0]||'?').toUpperCase();h.style.background=hue(cur.u);AGDP.paint(h,cur.u)}else{h.textContent='👥';h.style.background=hue(cur.id)}}
@@ -4280,6 +4286,9 @@ function openChat(c){fresh();cur=c;hist=c.hist||[];m.innerHTML='';$('#c').hidden
 function list(){
  var h=$('#hl');h.textContent='';var l=load();
  if(!l.length)h.textContent='Abhi koi purani chat nahi hai.';
+ if(l.length){var all=document.createElement('button');all.type='button';all.textContent='🗑 Sab chat delete karein';all.style.cssText='display:block;width:100%;margin:0 0 10px;padding:11px;border:1px solid #dc2626;border-radius:12px;background:transparent;color:#ef4444;font-weight:700;text-align:center';
+  all.onclick=function(){if(busy)return;if(all.dataset.ok!=='1'){all.dataset.ok='1';all.textContent='Pakka? Dobara dabayein';setTimeout(function(){all.dataset.ok='';all.textContent='🗑 Sab chat delete karein'},3000);return}
+   store([]);fresh();$('#hp').hidden=false;list()};h.appendChild(all)}
  l.forEach(function(c){
   var row=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');
   o.type=x.type='button';var t=document.createElement('span'),dt=document.createElement('small');t.textContent=c.title;dt.textContent=new Date(c.id).toLocaleDateString('en-IN',{day:'numeric',month:'short'});o.appendChild(t);o.appendChild(dt);o.className=cur&&cur.id===c.id?'sel':'';var BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';x.innerHTML=BIN;x.className='del';x.setAttribute('aria-label','Chat delete karein');
