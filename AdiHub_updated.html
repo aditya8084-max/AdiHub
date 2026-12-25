@@ -2744,7 +2744,7 @@ function dvOpen(){
  document.body.appendChild(d);d.querySelector('iframe').srcdoc=DVSRC;window.adiReviews&&adiReviews(d);
  const fb=document.createElement('button');fb.type='button';fb.textContent='🎨 App Theme';fb.onclick=()=>window.__adiFestPanel();d.querySelector('.tb').appendChild(fb);
  const lb=document.createElement('button');lb.type='button';lb.textContent='📝 Dashboard Line';lb.onclick=()=>window.__adiLinePanel();d.querySelector('.tb').appendChild(lb);
- const kb=document.createElement('button');kb.type='button';kb.textContent='🔒 AdiBot Lock';kb.onclick=()=>dvLock(d);d.querySelector('.tb').appendChild(kb);const cb=document.createElement('button');cb.type='button';cb.textContent='🗑 Content Delete';cb.onclick=()=>window.__adiContent(d);d.querySelector('.tb').appendChild(cb);const pb=document.createElement('button');pb.type='button';pb.textContent='📢 Start Popup';pb.onclick=()=>window.__adiPopAdmin(d);d.querySelector('.tb').appendChild(pb);try{localStorage.setItem('mth_isdev','1')}catch(e){}d.querySelector('.tb').style.flexWrap='wrap';
+ const kb=document.createElement('button');kb.type='button';kb.textContent='🔒 AdiBot Lock';kb.onclick=()=>dvLock(d);d.querySelector('.tb').appendChild(kb);const pb=document.createElement('button');pb.type='button';pb.textContent='📢 Start Popup';pb.onclick=()=>window.__adiPopAdmin(d);d.querySelector('.tb').appendChild(pb);try{localStorage.setItem('mth_isdev','1')}catch(e){}d.querySelector('.tb').style.flexWrap='wrap';
  try{history.pushState({mthSheet:1},'')}catch(e){}
  d.querySelector('#dv_x').onclick=()=>{d.remove();try{skipPop++;history.back()}catch(e){skipPop=0}};
 }
@@ -3273,41 +3273,7 @@ window.adiReviews=function(host){
    Object.keys(del).filter(function(u){return del[u]&&del[u].at>1&&!all[u]}).sort().forEach(trash);
    q.oninput=function(){var w=q.value.trim().toLowerCase().replace(/^@/,'');Array.from(L.children).forEach(function(c){c.style.display=c.dataset.u.indexOf(w)<0?'none':'flex'})}
   }catch(e){p.body.textContent='Load nahi hua. Net check karein.'}};
- var bcReply=null;var bc=el('button',0,'📢 Broadcast');host.querySelector('.tb').appendChild(bc);
- bc.onclick=function(){
-  var p=panel('📢 Sabko file bhejo'),f=el('input'),cap=el('input'),go=el('button',0,'Upload karo & sabko dikhao'),st=el('p',0,'Max 30 MB. Adi Chat → Announcements me sabko dikhegi.'),L=el('div'),h=el('h3',0,'Abhi live files');
-  f.type='file';cap.placeholder='Caption (optional)';cap.maxLength=200;
-  cap.style.cssText='width:100%;box-sizing:border-box;margin:10px 0;padding:12px;border-radius:14px;border:0;background:#1c1940;color:#fff;font:inherit';
-  go.style.cssText='border:0;border-radius:20px;padding:12px 22px;background:#7b62ff;color:#fff;font-weight:700';
-  async function paintL(){L.textContent='';
-   try{var d=await api(C+'/bcast/meta.json')||{},ks=Object.keys(d).sort().reverse();
-    ks.forEach(function(k){var m=d[k],r=el('div'),un=el('button',0,'↩ Unsend (sabke liye hatao)');
-     r.style.cssText='background:#1c1940;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere';
-     r.appendChild(el('div',0,'📄 '+m.n+' · '+fsz(m.s)));r.appendChild(el('small',0,new Date(m.at).toLocaleString()));
-     un.style.cssText='display:block;margin-top:8px;background:#d63a3a';
-     un.onclick=async function(){if(!confirm('Ye file sabke Adi Chat se hata dein?'))return;un.disabled=true;
-      try{await api(C+'/bcast/meta/'+k+'.json','DELETE');api(C+'/bcast/data/'+k+'.json','DELETE').catch(function(){});api(C+'/bcast/replies/'+k+'.json','DELETE').catch(function(){});r.remove()}catch(e){un.disabled=false;err(e)}};
-     r.appendChild(un);
-     var tg=el('button',0,m.r?'💬 Reply: ON (band karo)':'💬 Reply: OFF (chalu karo)'),vw=el('button',0,'👁 Replies'),bx=el('div');tg.style.cssText=vw.style.cssText='margin:8px 8px 0 0';
-     tg.onclick=async function(){tg.disabled=true;try{await api(C+'/bcast/meta/'+k+'/r.json','PUT',!m.r);paintL()}catch(e){tg.disabled=false;err(e)}};
-     vw.onclick=async function(){bx.textContent='Load…';try{var rs=await api(C+'/bcast/replies/'+k+'.json')||{};bx.textContent=Object.keys(rs).length?'':'Koi reply nahi.';
-       Object.keys(rs).sort().forEach(function(q){var line=el('div',0,'@'+rs[q].f+': '+rs[q].x+' '),del=el('button',0,'🗑');line.style.marginTop='6px';
-        del.onclick=async function(){if(!confirm('Ye reply delete karu?'))return;try{await api(C+'/bcast/replies/'+k+'/'+q+'.json','DELETE');line.remove()}catch(e){err(e)}};line.appendChild(del);bx.appendChild(line)})}catch(e){bx.textContent='Load nahi hua.'}};
-     r.append(tg,vw,bx);L.appendChild(r)});
-    if(!ks.length)L.appendChild(el('p',0,'Abhi koi file live nahi hai.'))
-   }catch(e){L.textContent='Load nahi hua.'}}
-  go.onclick=async function(){
-   var fl=f.files[0];if(!fl)return alert('Pehle file chuno.');
-   if(!fl.size)return alert('File khali hai.');if(fl.size>31457280)return alert('File 30 MB se chhoti honi chahiye.');
-   go.disabled=true;var CH=1572864,k=Math.ceil(fl.size/CH),id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-   try{for(var i=0;i<k;i++){
-     var part=await new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=no;r.readAsDataURL(fl.slice(i*CH,(i+1)*CH))});
-     await api(C+'/bcast/data/'+id+'/'+i+'.json','PUT',part);st.textContent='Upload ho raha hai '+(i+1)+'/'+k+' …'}
-    await api(C+'/bcast/meta/'+id+'.json','PUT',{n:fl.name.slice(0,120),t:fl.type||'application/octet-stream',s:fl.size,k:k,x:cap.value.trim(),r:!!(bcReply&&bcReply.checked),at:{'.sv':'timestamp'}});
-    st.textContent='✅ Bhej diya! Ab sabko Adi Chat → Announcements me dikhegi.';f.value='';cap.value='';paintL()
-   }catch(e){api(C+'/bcast/data/'+id+'.json','DELETE').catch(function(){});st.textContent='❌ Upload fail ('+(e&&e.message||e)+'). Net ya Firebase rules check karo.'}
-   go.disabled=false};
-  var rl=el('label',0,' Is post par reply ON rakho'),rc=el('input');rc.type='checkbox';rl.prepend(rc);rl.style.cssText='display:block;margin:0 0 10px';p.body.append(f,cap,rl,go,st,h,L);bcReply=rc;paintL()};
+ var bcReply=null;
  var btn=el('button',0,'⭐ Reviews');host.querySelector('.tb').appendChild(btn);
  btn.onclick=async function(){var p=panel('Reviews');p.body.textContent='Loading…';
   try{var d=Object.values(await api(C+'/feedback.json')||{}).sort(function(a,b){return b.at-a.at});p.body.textContent='';
@@ -4332,58 +4298,6 @@ setInterval(function(){var u=null;try{u=localStorage.getItem('acct_user')}catch(
  var q=document.getElementById('q'),e=document.elementFromPoint(innerWidth/2,innerHeight/2);
  var home=!!(u&&q&&q.offsetParent&&e&&(e===document.body||e===document.documentElement||e.closest('.wrap')));
  $('#fab').hidden=!home||$('#w').classList.contains('on')},300);
-})();
-</script>
-<script>
-/* ===== Developer: AdiGram / AdiChat content delete ===== */
-(function(){
-var R='https://adihub-fb26a-default-rtdb.firebaseio.com',G=R+'/adigram',C=R+'/adichat';
-async function api(u,m){var r=await fetch(u,{method:m||'GET',cache:'no-store'});if(!r.ok)throw r.status;return r.json()}
-function el(t,x,css){var e=document.createElement(t);if(x)e.textContent=x;if(css)e.style.cssText=css;return e}
-var BT='padding:9px 13px;border-radius:10px;border:0;font:700 13px system-ui,sans-serif;cursor:pointer;margin:0 6px 6px 0;';
-function when(a){return a?new Date(a).toLocaleString('en-IN'):''}
-function drop(u){return api(u+'.json','DELETE').catch(function(){})}
-async function each(o,fn){for(var k of Object.keys(o||{}))await fn(k,o[k])}
-var TABS={
- 'AdiGram Post/Reel':async function(add,n){
-  var o=await api(G+'/posts.json?orderBy=%22%24key%22&limitToLast='+n)||{};
-  Object.keys(o).sort().reverse().forEach(function(k){var p=o[k];add({who:p.u,at:p.at,type:p.t==='r'?'Reel':'Post',text:p.cap,src:p.img||p.th,
-   del:async function(){await api(G+'/posts/'+k+'.json','DELETE');if(p.n)await drop(G+'/media/'+k)}})});
-  return Object.keys(o).length>=n},
- 'AdiGram Story':async function(add){
-  await each(await api(G+'/story.json'),function(u,s){Object.keys(s).forEach(function(k){var x=s[k];add({who:u,at:x.at,type:'Story',text:x.tx,src:x.img,
-   del:function(){return api(G+'/story/'+u+'/'+k+'.json','DELETE')}})})})},
- 'AdiChat Photo/Video':async function(add){
-  await each(await api(C+'/msg.json?shallow=true'),async function(c){
-   await each(await api(C+'/msg/'+c+'.json'),function(k,m){if(!m||!(m.m||m.v))return;add({who:m.f,at:m.at,type:(m.v?'Video':'Photo/File')+' · chat '+c,
-    del:async function(){await api(C+'/msg/'+c+'/'+k+'.json','DELETE');if(m.m)await drop(C+'/media/'+m.m);if(m.v)await drop(C+'/vid/'+m.v)}})})})},
- 'AdiChat Status':async function(add){
-  await each(await api(C+'/story.json'),function(u,s){Object.keys(s).forEach(function(k){var x=s[k];add({who:u,at:x.at,type:'Status',text:x.x||x.tx,
-   del:async function(){await api(C+'/story/'+u+'/'+k+'.json','DELETE');if(x.m)await drop(C+'/media/'+x.m)}})})})}
-};
-window.__adiContent=function(d){
- var old=d.querySelector('#dv_ct');if(old){old.remove();return}
- var o=el('div','','position:absolute;inset:0;z-index:6;overflow:auto;padding:14px;background:#0b1715;color:#fff;font:14px/1.5 system-ui,sans-serif');o.id='dv_ct';
- var x=el('button','← Band karo',BT),bar=el('div'),list=el('div'),run=0;x.onclick=function(){o.remove()};
- o.append(x,el('h3','🗑 Content Delete'),bar,list);d.appendChild(o);
- async function show(name,n){
-  var my=++run,items=[];list.textContent='Load ho raha hai…';
-  try{var more=await TABS[name](function(i){items.push(i)},n)}catch(e){if(my===run)list.textContent='Load nahi hua ('+e+'). Net ya Firebase rules check karo.';return}
-  if(my!==run)return;list.textContent=items.length?'':'Kuch nahi mila.';
-  items.sort(function(a,b){return (b.at||0)-(a.at||0)}).forEach(function(i){
-   var c=el('div','','padding:12px;margin-bottom:10px;border-radius:14px;background:#fff;color:#10231f;overflow-wrap:anywhere');
-   c.append(el('b',i.who+' · '+i.type),el('div',when(i.at),'font-size:12px;opacity:.6'));
-   if(i.text)c.append(el('div',i.text));
-   if(i.src){var im=el('img','','display:block;max-width:100%;max-height:180px;border-radius:10px;margin:8px 0');im.src=i.src;c.append(im)}
-   var b=el('button','🗑 Delete',BT+'background:#dc2626;color:#fff;margin-top:8px');
-   b.onclick=async function(){if(!confirm(i.who+' ka ye '+i.type+' hamesha ke liye delete karu?'))return;b.disabled=true;
-    try{await i.del();c.remove()}catch(e){b.disabled=false;b.textContent='Delete nahi hua, dobara try karo'}};
-   c.append(b);list.append(c)});
-  if(more){var m=el('button','Aur load karo',BT);m.onclick=function(){show(name,n+30)};list.append(m)}
- }
- Object.keys(TABS).forEach(function(name){var b=el('button',name,BT);b.onclick=function(){show(name,30)};bar.append(b)});
- show('AdiGram Post/Reel',30);
-};
 })();
 </script>
 <style>
