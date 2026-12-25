@@ -3,7 +3,7 @@
 <script>
 /* ADI_BOOT: poore app ka remote update. CFG mein config file ka Raw link daalein; GitHub update ke liye VERSION na badlein; naya APK / base file banate waqt VERSION badha dein */
 (function(){
-var CFG='https://raw.githubusercontent.com/aditya8084-max/AdiHub/main/adihub-config.json',VERSION=20261226;
+var CFG='https://raw.githubusercontent.com/aditya8084-max/AdiHub/main/adihub-config.json',VERSION=20261227;
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function db(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('adi_update',1);o.onupgradeneeded=function(){o.result.createObjectStore('a')};o.onerror=no;
@@ -43,11 +43,27 @@ function update(u){
  var api='https://api.github.com/repos/'+x.o+'/'+x.r,i=x.p.lastIndexOf('/'),dir=i<0?'':x.p.slice(0,i),name=decodeURIComponent(x.p.slice(i+1));
  return get(api+'/contents/'+dir+(x.b?'?ref='+x.b:'')).then(function(r){return r.json()}).then(function(list){
   var f=list.filter(function(e){return e.name===name})[0];if(!f||f.sha===running)return;
-  if(g('adi_sha')===f.sha){if(g('adi_ver'))return ready();if(g('adi_bad')===g('adi_stamp'))return}
-  return get(api+'/git/blobs/'+f.sha,{Accept:'application/vnd.github.raw+json'}).then(function(r){return r.text()}).then(function(h){
+  if(g('adi_sha')===f.sha){if(g('adi_ver'))return ready();if(g('adi_bad')===g('adi_stamp')&&Date.now()/1000-Number(g('adi_bad'))<3600)return}
+  return get(api+'/git/blobs/'+f.sha,{Accept:'application/vnd.github.raw+json'}).then(function(r){return r.text()}).then(function(h){return save(h,f.sha)});
+ }).catch(function(){return direct(u)});
+}
+function save(h,sha){
    if(h.indexOf('ADI_BOOT')<0||!/<\/html>\s*$/i.test(h))throw 0;
    var v=Math.floor(Date.now()/1000);
-   return db('readwrite',function(o){return o.put({html:h},'app')}).then(function(){s('adi_sha',f.sha);s('adi_stamp',v);s('adi_ver',v);s('adi_try',null);ready()})});
+   return db('readwrite',function(o){return o.put({html:h},'app')}).then(function(){s('adi_sha',sha);s('adi_stamp',v);s('adi_ver',v);s('adi_try',null);ready()});
+}
+/* GitHub API limit (60/ghanta) khatam ho to seedha raw file se update, 30 minute mein ek baar */
+function direct(u){
+ if(!window.crypto||!crypto.subtle||Date.now()-Number(g('adi_raw'))<18e5)return;
+ return get(u).then(function(r){return r.arrayBuffer()}).then(function(buf){
+  var body=new Uint8Array(buf),head=new TextEncoder().encode('blob '+body.length+'\0'),all=new Uint8Array(head.length+body.length);
+  all.set(head);all.set(body,head.length);
+  return crypto.subtle.digest('SHA-1',all).then(function(d){
+   s('adi_raw',Date.now());
+   var sha=Array.from(new Uint8Array(d)).map(function(x){return(x<16?'0':'')+x.toString(16)}).join('');
+   if(sha===running)return;
+   if(g('adi_sha')===sha){if(g('adi_ver'))return ready();if(g('adi_bad')===g('adi_stamp')&&Date.now()/1000-Number(g('adi_bad'))<3600)return}
+   return save(new TextDecoder().decode(body),sha)});
  });
 }
 function check(){
