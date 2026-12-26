@@ -2362,7 +2362,7 @@ function paintDash(){const el=$('dash');if(!el)return;
  <div class="tiles"><button class="tile q" id="dqb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></i><b>Daily Challenge</b><small>${dq?'Done · kal phir aana':'10 sawal · +XP'}</small></button>
  <button class="tile f" id="ftb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></i><b>Focus Timer</b><small>${FT.end>Date.now()?'Chal raha hai…':'Aaj '+f+' min'}</small></button>
  <button class="tile l" id="lbb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></svg></i><b>Leaderboard</b><small>Friends se aage niklo</small></button><button class="tile r" id="rmb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 5.5"/></svg></i><b>Focus Room</b><small>${RM?'Room chalu hai':'Saath me padho'}</small></button>
- <button class="tile m${typeof AU!=='undefined'&&AU&&!AU.paused?' pl':''}" id="msb" type="button"><span class="mfx"><u>♪</u><u>♫</u><u>♬</u><u>♪</u></span><i class="mvi"><svg viewBox="0 0 52 52" aria-hidden="true"><defs><radialGradient id="mvg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1250"/><stop offset="1" stop-color="#0c0520"/></radialGradient></defs><circle cx="26" cy="26" r="25" fill="url(#mvg)"/><circle cx="26" cy="26" r="21" fill="none" stroke="#ffffff22"/><circle cx="26" cy="26" r="17" fill="none" stroke="#ffffff1a"/><circle cx="26" cy="26" r="13" fill="none" stroke="#ffffff22"/><path d="M8 20A19 19 0 0 1 20 8" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="26" r="9" fill="#ff5fa2"/><circle cx="26" cy="26" r="9" fill="none" stroke="#ffd27a" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="26" cy="26" r="2" fill="#0c0520"/></svg><span class="mhp">${ic('hp')}</span></i><b>Study with Song</b><small id="msbs">${typeof AU!=='undefined'&&AU&&!AU.paused?'♪ Ab chal raha hai':'8 lofi tracks · 8 animated scenes'}</small><span class="meq"><s></s><s></s><s></s><s></s><s></s></span></button><button type="button" onclick="AdiChess()" style="grid-column:1/-1;border:0;border-radius:18px;padding:16px;background:linear-gradient(115deg,#262421,#537a32);color:#fff;font:700 17px system-ui;text-align:left;cursor:pointer">♞ Adi Chess<small style="display:block;font-weight:500;opacity:.8">Bot ya dost ke saath khelo</small></button></div>
+ <button class="tile m${typeof AU!=='undefined'&&AU&&!AU.paused?' pl':''}" id="msb" type="button"><span class="mfx"><u>♪</u><u>♫</u><u>♬</u><u>♪</u></span><i class="mvi"><svg viewBox="0 0 52 52" aria-hidden="true"><defs><radialGradient id="mvg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1250"/><stop offset="1" stop-color="#0c0520"/></radialGradient></defs><circle cx="26" cy="26" r="25" fill="url(#mvg)"/><circle cx="26" cy="26" r="21" fill="none" stroke="#ffffff22"/><circle cx="26" cy="26" r="17" fill="none" stroke="#ffffff1a"/><circle cx="26" cy="26" r="13" fill="none" stroke="#ffffff22"/><path d="M8 20A19 19 0 0 1 20 8" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="26" r="9" fill="#ff5fa2"/><circle cx="26" cy="26" r="9" fill="none" stroke="#ffd27a" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="26" cy="26" r="2" fill="#0c0520"/></svg><span class="mhp">${ic('hp')}</span></i><b>Study with Song</b><small id="msbs">${typeof AU!=='undefined'&&AU&&!AU.paused?'♪ Ab chal raha hai':'8 lofi tracks · 8 animated scenes'}</small><span class="meq"><s></s><s></s><s></s><s></s><s></s></span></button></div>
  <div class="tools"><button id="tdb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i>Planner<small>${todoCount()[0]}/${todoCount()[1]} done</small></button><button id="ntb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5v-16ZM5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 7.5h6"/></svg></i>Notebook<small>${notes().length} notes</small></button><button id="rpb" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Report<small>Is hafte</small></button></div>
  <h5 style="margin-bottom:2px">Is hafte ka XP</h5><div class="wk">${days.map((d,i)=>{const v=a[d[0]]||0;return`<div class="${v?'':'z'} ${i===6?'tdy':''}"><span style="height:${Math.max(4,v/mx*56)}px"></span>${d[1]}</div>`}).join('')}</div>
  <div class="bdg">${badges().map(b=>`<span class="${b[1]?'':'lk'}">${b[0]}</span>`).join('')}</div>
@@ -4606,6 +4606,11 @@ document.head.append(st);
 #chx.game>.mv h6{flex:none}
 #chx.game>.row{margin-bottom:0}
 #chx .wrap .bd{box-shadow:none;border-radius:0}
+#chx .ask{position:fixed;inset:0;max-width:none;margin:0;background:#000b;display:grid;place-items:center;z-index:9}
+#chx .ask>div{background:#1f242c;border:1px solid #ffffff1a;border-radius:16px;padding:20px;width:min(310px,86vw);display:grid;gap:10px;text-align:center}
+#chx .ask h3,#chx .ask p{margin:0}
+#chx button{touch-action:manipulation}
+#chx .bd .pc,#chx .bd .sel .pc{filter:none}
 </style>
 <script>(()=>{
 const N=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],K=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],DI=K.filter(d=>d[0]&&d[1]),OR=K.filter(d=>!(d[0]&&d[1]));
@@ -4641,6 +4646,12 @@ function search(s,d,a,z,q=0){const stand=(s.t=='w'?1:-1)*ev(s);let ms;
  else{ms=moves(s);if(!ms.length)return inCheck(s)?-1e5-d:0}
  for(const m of order(s,ms)){const v=-search(apply(s,m),d-1,-z,-a,d<=0?q+1:0);if(v>=z)return v;a=Math.max(a,v)}return a}
 const rank=(s,d)=>order(s,moves(s)).map(m=>({m,v:-search(apply(s,m),d-1,-1e6,1e6)})).sort((a,z)=>z.v-a.v);
+let W,wid=0,dlg=null;const waiting=new Map();
+function think(st,d){if(W===undefined)try{const src='const N='+JSON.stringify(N)+',K='+JSON.stringify(K)+',DI=K.filter(d=>d[0]&&d[1]),OR=K.filter(d=>!(d[0]&&d[1])),V='+JSON.stringify(V)+';const col='+col+',on='+on+',opp='+opp+',inCheck='+inCheck+',order='+order+',rank='+rank+';'+[att,apply,moves,ev,search].join(';')+';onmessage=e=>postMessage([e.data[0],rank(e.data[1],e.data[2])])';
+  W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  W.onmessage=e=>{const w=waiting.get(e.data[0]);if(w){waiting.delete(e.data[0]);w.ok(e.data[1])}};
+  W.onerror=()=>{W=null;waiting.forEach(w=>setTimeout(()=>w.ok(rank(w.st,w.d))));waiting.clear()}}catch(e){W=null}
+ return new Promise(ok=>{if(!W)return setTimeout(()=>ok(rank(st,d)),60);waiting.set(++wid,{ok,st,d});W.postMessage([wid,st,d])})}
 const G=id=>document.getElementById(id),sq=i=>'abcdefgh'[i&7]+(8-(i>>3)),GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const BOTS=[['🐣','Chintu',1,160],['🦊','Riya',2,40],['🧙','Guruji',3,0]],TH=[['#e8c99b','#9a6238'],['#ebecd0','#739552'],['#e9e7e2','#6f7d8c'],['#d9c8ef','#5f4691']];
 let o={mode:'bot',lv:1,me:'w',time:10,th:1},g,hist,sel,last,log,over,clk,timer,busy,radar,hint,note,flip,ac;
@@ -4704,7 +4715,7 @@ async function board(){clearInterval(timer);const p=prof(),me=who2();root().clas
  const pod=[1,0,2].map(i=>L[i]?`<div class="p${i+1}">${face(L[i],'big',L[i])}<b>@${L[i]}</b><strong>${num(all[L[i]].r,800)}</strong><span class="rk">${i+1}</span></div>`:`<div class="p${i+1}"><span class="fc big">?</span><b>Khali</b><strong>–</strong><span class="rk">${i+1}</span></div>`).join('');
  out=L.length?`<div class="pod">${pod}</div>`+L.slice(3).map((u,i)=>`<div class="li ${u==me?'mine':''}"><span class="n">${i+4}</span>${face(u,'',u)}<div><b>@${u}</b></div><strong>${num(all[u].r,800)}</strong></div>`).join(''):'<p>Pehla online match khel kar list mein aao.</p>'}catch(e){out='<p>Leaderboard load nahi hua. Net check karke dobara kholo.</p>'}
  const el=G('chx-board');if(el&&!g&&!R)el.innerHTML=out}
-function lobby(){rv=null;leave();clearInterval(timer);g=null;busy=0;const s=stats(),m=o.mode;root().className='';
+function lobby(){unask();rv=null;leave();clearInterval(timer);g=null;busy=0;const s=stats(),m=o.mode;root().className='';
 const mode=(k,i,t,d)=>`<button data-a="mode:${k}" class="md ${m==k?'on':''}"><span class="ic">${i}\uFE0E</span><span><b>${t}</b><small>${d}</small></span></button>`;
 const color=`<div class="row">${btn('♔ White','me:w',o.me=='w')}${btn('♚ Black','me:b',o.me=='b')}</div>`;
 root().innerHTML=`<header>${btn('✕','x')}<b>Adi Chess</b>${btn('🏆','lb')}</header><svg width="0" height="0" style="position:absolute">${GRAD}</svg><div id="chx-prof">${profile()}</div>
@@ -4717,13 +4728,16 @@ function go(net){if(o.mode=='online'&&!net)return enter(code6(),true);g=start();
 const key=s=>s.b.join()+s.t+s.c+s.ep;
 function end(msg,win){over=msg;beep(220);if(R)rate(win);clearInterval(timer);if(o.mode=='bot'){const s=stats();s[win?(win==o.me?0:1):2]++;try{localStorage.adiChess=JSON.stringify(s)}catch(e){}}}
 function play(m,net){if(R&&!net){if(g.t!=myCol())return;send({k:'mv',r:R.rid,n:hist.length,m,clk})}const s=g,p=s.b[m.f].toLowerCase(),cap=s.b[m.to]||(p=='p'&&m.to==s.ep);
- let d;if(o.mode=='bot'&&s.t==o.me){const r=rank(s,2),x=r.find(y=>y.m.f==m.f&&y.m.to==m.to&&y.m.p==m.p);d=r[0].v-x.v;note=d<15?'Best chaal':d<60?'Achhi chaal':d<180?'Isse behtar chaal thi':'Blunder! Undo karke dekho'}
- if(d!=null&&hist.length<10&&d<180)note='Opening chal rahi hai';hist.push({s,last,note:note,d});let n=p=='k'&&Math.abs(m.to-m.f)==2?(m.to>m.f?'O-O':'O-O-O'):(p=='p'?(cap?sq(m.f)[0]:''):p.toUpperCase())+(cap?'x':'')+sq(m.to)+(m.p?'='+m.p.toUpperCase():'');
+ const entry={s,last,note,d:undefined};
+ if(o.mode=='bot'&&s.t==o.me){const H=hist,at=H.length;think(s,2).then(r=>{const x=r.find(y=>y.m.f==m.f&&y.m.to==m.to&&y.m.p==m.p);if(hist!==H||H[at]!==entry||!x)return;const d=entry.d=r[0].v-x.v;
+  note=at<10&&d<180?'Opening chal rahi hai':d<15?'Best chaal':d<60?'Achhi chaal':d<180?'Isse behtar chaal thi':'Blunder! Undo karke dekho';draw()})}
+ hist.push(entry);let n=p=='k'&&Math.abs(m.to-m.f)==2?(m.to>m.f?'O-O':'O-O-O'):(p=='p'?(cap?sq(m.f)[0]:''):p.toUpperCase())+(cap?'x':'')+sq(m.to)+(m.p?'='+m.p.toUpperCase():'');
  g=apply(s,m);last=m;sel=hint=null;const ms=moves(g),ch=inCheck(g);n+=ch?(ms.length?'+':'#'):'';log.push(n);beep(ch?880:cap?330:520);
  if(!ms.length)ch?end('Checkmate! '+(s.t=='w'?'White':'Black')+' jeeta',s.t):end('Stalemate, draw');
  else if(g.h>=100||hist.filter(h=>key(h.s)==key(g)).length>=2||(g.b.filter(Boolean).length<=3&&!g.b.some(x=>/[pqr]/i.test(x))))end('Draw');
  draw();bot()}
-function bot(){if(!g||over||o.mode!='bot'||g.t==o.me)return;busy=1;const me=g;setTimeout(()=>{if(g!==me||over)return;const B=BOTS[o.lv],r=rank(g,B[2]).map(x=>({m:x.m,v:x.v+Math.random()*B[3]})).sort((a,z)=>z.v-a.v);busy=0;play(r[0].m)},450)}
+function bot(){if(!g||over||o.mode!='bot'||g.t==o.me)return;busy=1;const me=g,t0=Date.now(),B=BOTS[o.lv];
+ think(me,B[2]).then(res=>setTimeout(()=>{if(g!==me||over)return;const r=res.map(x=>({m:x.m,v:x.v+Math.random()*B[3]})).sort((a,z)=>z.v-a.v);busy=0;play(r[0].m)},Math.max(0,350-(Date.now()-t0))))}
 const tm=t=>{const c=Math.max(0,clk[t]);return o.time?Math.floor(c/60)+':'+String(c%60).padStart(2,'0'):'∞'};
 function bar(t){const all=start().b.filter(x=>col(x)==opp(t)),left=g.b.slice();all.forEach((x,i)=>{const j=left.indexOf(x);if(j>=0){left[j]=0;all[i]=''}});
  const name=R?(t==myCol()?`${myName()} <b class="rt">${prof().r}</b>`:`${opp2().n?'@'+opp2().n:'Dost'} <b class="rt">${opp2().rt}</b>`):o.mode=='bot'?(t==o.me?'🙂 Aap':BOTS[o.lv][0]+' '+BOTS[o.lv][1]):(t=='w'?'White':'Black');
@@ -4737,10 +4751,10 @@ let rv=null;
 const CL=[['📖','Book','#a88865'],['★','Best','#81b64c'],['✓','Excellent','#96bc4b'],['👍','Good','#95b776'],['?!','Inaccuracy','#f7c631'],['?','Mistake','#e58f2a'],['??','Blunder','#fa412d']];
 const who=c=>R?(c==myCol()?'Aap':'Dost'):o.mode=='bot'?(c==o.me?'Aap':BOTS[o.lv][1]):(c=='w'?'White':'Black');
 function analyse(){if(!hist.length)return;const H=hist,S=[...H.map(x=>x.s),g],list=[];let i=0;rv={at:-1,list};
- const step=()=>{if(!rv||rv.list!==list||hist!==H)return;const s=S[i],m=i+1<H.length?H[i+1].last:last,r=rank(s,2),x=r.find(y=>y.m.f==m.f&&y.m.to==m.to&&y.m.p==m.p),d=r[0].v-x.v,
+ const step=()=>{if(!rv||rv.list!==list||hist!==H)return;const s=S[i],m=i+1<H.length?H[i+1].last:last;think(s,2).then(r=>{if(!rv||rv.list!==list||hist!==H)return;const x=r.find(y=>y.m.f==m.f&&y.m.to==m.to&&y.m.p==m.p),d=r[0].v-x.v,
   book=i<10&&OP.some(p=>(p[0]+' ').startsWith(log.slice(0,i+1).join(' ')+' '));
   list.push({s,m,best:r[0].m,d,c:book?0:d<1?1:d<30?2:d<60?3:d<120?4:d<250?5:6,e:Math.max(-900,Math.min(900,(s.t=='w'?1:-1)*x.v)),n:log[i]});
-  if(++i<H.length){root().innerHTML=`<div class="code">${Math.round(i/H.length*100)}%</div><p>Game analyse ho raha hai…</p>`;setTimeout(step)}else{rv.done=1;drawRv()}};step()}
+  if(++i<H.length){root().innerHTML=`<div class="code">${Math.round(i/H.length*100)}%</div><p>Game analyse ho raha hai…</p>`;step()}else{rv.done=1;drawRv()}})};step()}
 function graph(){const L=rv.list,w=100/L.length,y=e=>25-e/36;
  return`<svg class="gr" viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="#eee" d="M0 50V25 ${L.map((x,i)=>'L'+(i+1)*w+' '+y(x.e)).join(' ')}V50z"/><path stroke="#888" stroke-width=".3" d="M0 25h100"/>${L.map((x,i)=>`<rect data-a="rv:${i}" x="${i*w}" width="${w}" height="50" fill="${rv.at==i?'#81b64c99':x.c>4?CL[x.c][2]+'55':'#0000'}"/>`).join('')}</svg>`}
 function drawRv(){if(!rv||!rv.done)return;const L=rv.list,i=rv.at;root().className='game rvw';
@@ -4765,9 +4779,11 @@ function draw(){if(!g)return;if(rv)return drawRv();root().className='game';const
  const pct=Math.max(5,Math.min(95,50+ev(g)/20));
  root().innerHTML=`<header>${btn('‹','menu')}<b>${over||note}</b>${btn('✕','x')}</header>${bar(opp(view))}<div class="ev" title="Kaun aage hai"><span style="width:${pct}%"></span></div><div class="wrap"><div class="bd" style="--l:${TH[o.th][0]};--d:${TH[o.th][1]}">${h}</div></div><svg width="0" height="0" style="position:absolute">${GRAD}</svg>${bar(view)}
 <div class="mv">${opening()?`<h6>${opening()}</h6>`:''}${log.map((m,i)=>(i%2?'':`<s>${i/2+1}.</s>`)+`<span>${m}</span>`).join('')||'Chaalein yahan dikhengi'}</div>
-${R?`<div class="row">${['👋 Hi','🔥 Wah!','😅 Oops','👏 GG'].map(x=>btn(x,'say:'+x)).join('')}</div><div class="row bar">${over?tool('Rematch','re'):tool('Draw','draw')+tool('Resign','res')}${tool('Copy','copy')}</div>`:`<div class="row bar">${over&&hist.length?tool('Review','review'):''}${tool('Undo','undo')}${tool('Hint','hint')}${tool('Khatra','radar',radar)}${o.mode=='friend'?tool('Flip','flip',flip):''}${tool('Copy','copy')}${tool('Naya','go')}</div>`}`;const v=root().querySelector('.mv');v.scrollTop=v.scrollHeight;v.scrollLeft=v.scrollWidth;root().insertAdjacentHTML('beforeend',card());
+${R?`<div class="row">${['👋 Hi','🔥 Wah!','😅 Oops','👏 GG'].map(x=>btn(x,'say:'+x)).join('')}</div><div class="row bar">${over?tool('Rematch','re'):tool('Draw','draw')+tool('Resign','res')}${tool('Copy','copy')}</div>`:`<div class="row bar">${over&&hist.length?tool('Review','review'):''}${tool('Undo','undo')}${tool('Hint','hint')}${tool('Khatra','radar',radar)}${o.mode=='friend'?tool('Flip','flip',flip):''}${tool('Copy','copy')}${tool('Naya','go')}</div>`}`;const v=root().querySelector('.mv');v.scrollTop=v.scrollHeight;v.scrollLeft=v.scrollWidth;root().insertAdjacentHTML('beforeend',card());if(dlg)root().appendChild(dlg);
  if(last&&last!==shown){shown=last;const e=root().querySelector(`[data-a="sq:${last.to}"]`),p=e&&e.querySelector('svg'),s=root().querySelector(`[data-a="sq:${last.f}"]`);if(p&&p.animate){const x=s.getBoundingClientRect(),y=e.getBoundingClientRect();e.style.overflow='visible';e.style.zIndex=2;p.animate([{transform:`translate(${x.left-y.left}px,${x.top-y.top}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})}}}
 function tap(a){const[k,v]=a.split(':');
+ if(k=='yes'){const f=dlg?.fn;unask();return f&&f()}if(k=='no')return unask();if(dlg)return;
+ if(live()&&(k=='x'||k=='menu'||k=='go'))return quit(()=>{over=over||'Match chhoda';tap(a)});
  if(k=='x'){layer.close();window.AL?.drop(layer);return}
  if(k=='menu')return lobby();if(k=='go')return go();
  if(k=='join'){const c=G('chx-code').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))enter(c,false);else alert('6 akshar ka code daalo');return}
@@ -4777,11 +4793,11 @@ function tap(a){const[k,v]=a.split(':');
  if(k=='lb')return board();
  if(k=='say')return send({k:'chat',x:v});
  if(k=='draw'||k=='re')return send({k,r:R.rid});
- if(k=='res'){if(ask('Resign karna hai?'))send({k:'res',r:R.rid,l:myCol()});return}
+ if(k=='res'){ask('Resign karna hai?','Ye match aap haar jaayenge.','Haan, resign',()=>send({k:'res',r:R.rid,l:myCol()}));return}
  if(['mode','lv','me','time','th'].includes(k)){o[k]=['lv','time','th'].includes(k)?+v:v;return lobby()}
  if(k=='radar')radar=!radar;if(k=='flip')flip=!flip;
  if(k=='copy')navigator.clipboard?.writeText(log.join(' '));
- if(k=='hint'&&!over&&!busy)hint=rank(g,2)[0].m;
+ if(k=='hint'&&!over&&!busy){const me=g;think(g,2).then(r=>{if(g===me&&r[0]){hint=r[0].m;draw()}});return}
  if(k=='undo'&&hist.length&&!busy&&!over){let h=hist.pop();if(o.mode=='bot'&&h.s.t!=o.me&&hist.length)h=hist.pop();g=h.s;last=h.last;log.length=hist.length;sel=hint=null;note='Chaal wapas li';draw();return bot()}
  if(k=='sq'&&!over&&!busy&&(!R||g.t==myCol())){const i=+v,ms=moves(g).filter(m=>m.f==sel&&m.to==i);
   if(ms.length){if(ms[0].p){root().insertAdjacentHTML('beforeend',`<div class="pro">${ms.map(m=>btn(GL[m.p]+'\uFE0E','pr:'+m.p+m.f+'_'+m.to)).join('')}</div>`);return}return play(ms[0])}
@@ -4789,15 +4805,20 @@ function tap(a){const[k,v]=a.split(':');
  if(k=='pr'){const[f,to]=v.slice(1).split('_');return play({f:+f,to:+to,p:v[0]})}
  draw()}
 let mute=0;
-const ask=m=>{mute=Date.now();const r=confirm(m);mute=Date.now();return r};
+const live=()=>g&&!over&&!rv&&(hist.length||R);
+function unask(){dlg?.remove();dlg=null}
+function ask(title,text,yes,fn){unask();dlg=Object.assign(document.createElement('div'),{className:'ask'});
+ dlg.innerHTML=`<div role="alertdialog" aria-modal="true"><h3>${title}</h3><p>${text}</p><button data-a="yes" class="go">${yes}</button><button data-a="no">Khelte raho</button></div>`;dlg.fn=fn;root().appendChild(dlg)}
+function quit(then){const go_=()=>{if(R&&g&&!over){const me=myCol();send({k:'res',r:R.rid,l:me});end('Resign',opp(me))}then()};
+ if(!live())return then();ask('Match chhodna hai?',R?'Chhodne par ye match aap haar jaayenge.':'Ye game save nahi hoga.','Haan, chhodo',go_)}
 const layer={back(){const el=G('chx');if(!el)return false;mute=Date.now();
   const pro=el.querySelector('.pro');if(pro){pro.remove();return true}
   if(rv){tap('rvx');return true}
   if(el.querySelector('.res')){tap('shut');return true}
   if(G('chx-prof'))return false;
-  if(R&&g&&!over&&!ask('Match chhod kar menu mein jaana hai?'))return true;
-  lobby();return true},
- close(){leave();clearInterval(timer);g=null;G('chx')?.remove()}};
+  if(dlg){unask();return true}
+  quit(lobby);return true},
+ close(){unask();leave();clearInterval(timer);g=null;G('chx')?.remove()}};
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||!G('chx'))return;setTimeout(()=>{if(!document.hidden&&Date.now()-mute>800&&G('chx'))history.back()},100)});
 window.AdiChessJoin=c=>{window.AdiChess();o.mode='online';enter(c,false)};
 window.AdiChess=()=>{setTimeout(()=>{if(G('chx'))window.AL?.open(layer)},150);lobby();restore();root().requestFullscreen?.().catch(()=>{});root().onclick=e=>{if(!document.fullscreenElement)root().requestFullscreen?.().catch(()=>{});const b=e.target.closest('[data-a]');if(b)tap(b.dataset.a)}};
