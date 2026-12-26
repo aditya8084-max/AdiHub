@@ -4171,7 +4171,22 @@ $('#sh').onclick=function(e){
  var t=e.target.closest('button');if(!t)return;var k=t.dataset.k,f=$('#fl');
  f.accept=k==='f'?'application/pdf,.txt,.csv,.md':'image/*';
  if(k==='c')f.setAttribute('capture','environment');else f.removeAttribute('capture');
- f.multiple=k==='p';$('#sh').hidden=true;f.click()};
+ f.multiple=k==='p';$('#sh').hidden=true;if(k==='c'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)return openCam();f.click()};
+var camBusy=false;
+function openCam(){
+ if(camBusy)return;camBusy=true;
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1600},height:{ideal:1200}},audio:false}).then(function(st){
+  var o=document.createElement('div');o.id='cam';o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;flex-direction:column;pointer-events:auto';
+  var v=document.createElement('video');v.autoplay=v.muted=true;v.playsInline=true;v.style.cssText='flex:1;min-height:0;width:100%;object-fit:contain';v.srcObject=st;
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))';
+  function mk(t,bg){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='flex:1;border:0;border-radius:14px;padding:15px;font:700 16px system-ui;color:#fff;background:'+bg;row.appendChild(b);return b}
+  var no=mk('Band karein','#333'),ok=mk('Photo lein','#4f46e5');
+  var layer={back:function(){return false},close:function(){st.getTracks().forEach(function(t){t.stop()});o.remove();camBusy=false}};
+  function shut(){layer.close();if(window.AL)window.AL.drop(layer)}
+  no.onclick=shut;
+  ok.onclick=function(){if(!v.videoWidth)return;var k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);attach('photo.jpg','image/jpeg',c.toDataURL('image/jpeg',.85));shut()};
+  o.appendChild(v);o.appendChild(row);$('#w').appendChild(o);if(window.AL)window.AL.open(layer);
+ }).catch(function(){camBusy=false;add('Camera nahi khula. Phone settings mein camera permission dein, ya photo kheench kar "Photos" se bhejein.','a')})}
 function showPre(){
  var pre=$('#pre');pre.textContent='';pre.hidden=!files.length;
  files.forEach(function(x){var c=document.createElement('button');c.type='button';c.style.margin='0 6px 6px 0';
@@ -4611,6 +4626,7 @@ document.head.append(st);
 #chx .ask h3,#chx .ask p{margin:0}
 #chx button{touch-action:manipulation}
 #chx .bd .pc,#chx .bd .sel .pc{filter:none}
+@media (max-width:320px) and (max-height:320px){#chx::after{content:"♞\A Adi Chess\A Tap karke wapas aao";white-space:pre;position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:#14171c;color:#eef1f4;font:700 14px/1.6 system-ui,sans-serif}}
 </style>
 <script>(()=>{
 const N=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],K=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],DI=K.filter(d=>d[0]&&d[1]),OR=K.filter(d=>!(d[0]&&d[1]));
@@ -4661,13 +4677,23 @@ const root=()=>G('chx')||document.body.appendChild(Object.assign(document.create
 const btn=(t,a,on)=>`<button data-a="${a}" class="${on?'on':''}">${t}</button>`;
 const GRAD='<linearGradient id="chxw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#f1e2c0"/><stop offset="1" stop-color="#c8a96f"/></linearGradient><linearGradient id="chxb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b5b55"/><stop offset=".5" stop-color="#352a28"/><stop offset="1" stop-color="#0f0b0b"/></linearGradient>';
 let R=null,ES=null;const NT='https://ntfy.sh/adichess-';
-const uid=(()=>{let v;try{v=localStorage.adiChessId}catch(e){}v=v||Math.random().toString(36).slice(2,10);try{localStorage.adiChessId=v}catch(e){}return v})();
+const uid=Math.random().toString(36).slice(2,10);
 const code6=()=>Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
-function send(d,n=0){const c=R&&R.c;if(!c)return;d.from=uid;fetch(NT+c,{method:'POST',body:JSON.stringify(d)}).then(x=>{if(!x.ok)throw 0}).catch(()=>{if(R&&R.c==c&&n<5){note='Net slow hai, dobara bhej rahe hain';draw();setTimeout(()=>send(d,n+1),3000)}})}
-function leave(){if(ES)ES.close();ES=R=null}
+const RM=c=>'https://adihub-fb26a-default-rtdb.firebaseio.com/adichat/chessroom/'+c+'.json';
+let ES2=null,got=new Set(),wait=0;
+function send(d,n=0){const c=R&&R.c;if(!c)return;d.from=uid;d.mid=d.mid||Math.random().toString(36).slice(2,12);const body=JSON.stringify(d),post=u=>fetch(u,{method:'POST',body}).then(x=>{if(!x.ok)throw 0});
+ Promise.any([post(RM(c)),post(NT+c)]).catch(()=>{if(R&&R.c==c&&n<5){status('Net slow hai, dobara bhej rahe hain…');setTimeout(()=>send(d,n+1),3000)}else status('Server se connect nahi ho paya. Net check karke dobara try karo.')})}
+function status(t){if(g){note=t;return draw()}const e=G('chx-st');if(e)e.textContent=t}
+function take(d){if(!d||!d.k)return;if(d.mid){if(got.has(d.mid))return;got.add(d.mid)}hand(d)}
+function listen(c){got=new Set();
+ ES=new EventSource(NT+c+'/sse?since=all');ES.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event=='message')take(JSON.parse(m.message))}catch(x){}};
+ ES2=new EventSource(RM(c));const on=e=>{try{const m=JSON.parse(e.data);if(!m||!m.data)return;(m.path=='/'?Object.keys(m.data).sort().map(k=>m.data[k]):[m.data]).forEach(take)}catch(x){}};
+ ES2.addEventListener('put',on);ES2.addEventListener('patch',on)}
+function leave(){if(ES)ES.close();if(ES2)ES2.close();clearTimeout(wait);ES=ES2=R=null}
 function enter(c,host){leave();clearInterval(timer);g=null;R={c,host,rid:0,yes:{}};
  root().innerHTML=`<header>${btn('‹','menu')}<b>Room</b>${btn('✕','x')}</header><div class="code">${c}</div><p>${host?'Ye code dost ko bhejo. Uske aate hi game shuru hoga.':'Room se jud rahe hain…'}</p>${host?`<a class="go" target="_blank" href="https://wa.me/?text=${encodeURIComponent('Adi Chess khelo! Room code: '+c+' (AdiHub > Adi Chess > Online dost)')}">WhatsApp par bhejo</a><input id="chx-find" placeholder="Username search karke invite karo"><div id="chx-list">Loading…</div>`:''}`;root().className='';if(host)users();
- ES=new EventSource(NT+c+'/sse?since=all');ES.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event=='message')hand(JSON.parse(m.message))}catch(x){}};
+ root().insertAdjacentHTML('beforeend','<p id="chx-st"></p>');listen(c);
+ if(!host)wait=setTimeout(()=>{if(!R||R.c!=c||g)return;status('Room nahi mila. Code check karo aur dost se kaho ki room wali screen khuli rakhe.');G('chx-st').insertAdjacentHTML('afterend',btn('Dobara jodo','retry'))},12000);
  if(host)send({k:'new',col:o.me,time:o.time,n:who2(),rt:prof().r})}
 const myCol=()=>(R.host==(R.rid%2==0))?R.col:opp(R.col);
 function hand(d){if(!R)return;
@@ -4724,7 +4750,7 @@ ${m=='bot'?`<h4>Opponent</h4><div class="row">${BOTS.map((b,i)=>btn(b[0]+'<br>'+
 <h4>Time control</h4><div class="row">${[0,3,5,10].map(t=>btn(t?t+' min':'∞','time:'+t,o.time==t)).join('')}</div><h4>Board</h4><div class="row">${TH.map((t,i)=>`<button data-a="th:${i}" class="sw ${o.th==i?'on':''}" style="background:conic-gradient(${t[1]} 25%,${t[0]} 0 50%,${t[1]} 0 75%,${t[0]} 0)" aria-label="Board theme ${i+1}"></button>`).join('')}</div>
 <div class="cta">${btn(m=='online'?'Room banao aur invite karo':'Game shuru karo','go').replace('class=""','class="go"')}</div>`}
 function go(net){if(o.mode=='online'&&!net)return enter(code6(),true);g=start();rv=null;hist=[];log=[];sel=last=hint=null;over='';busy=0;note=o.mode=='bot'?BOTS[o.lv][1]+': Aao, dekhte hain!':R?(myCol()=='w'?'Aapki chaal':'Dost ki chaal'):'White ki chaal';clk={w:o.time*60,b:o.time*60};clearInterval(timer);
- if(o.time)timer=setInterval(()=>{if(over||!hist.length)return;--clk[g.t];if(R){if(clk[g.t]==0&&g.t==myCol()||clk[g.t]==-10)send({k:'res',r:R.rid,l:g.t,time:1})}else if(clk[g.t]<=0){end((g.t=='w'?'Black':'White')+' time par jeeta',opp(g.t))}if(!root().querySelector('.pro'))draw()},1000);draw();bot()}
+ if(o.time)timer=setInterval(()=>{if(over||!hist.length||(!R&&(document.hidden||(innerWidth<=320&&innerHeight<=320))))return;--clk[g.t];if(R){if(clk[g.t]==0&&g.t==myCol()||clk[g.t]==-10)send({k:'res',r:R.rid,l:g.t,time:1})}else if(clk[g.t]<=0){end((g.t=='w'?'Black':'White')+' time par jeeta',opp(g.t))}if(!root().querySelector('.pro'))draw()},1000);draw();bot()}
 const key=s=>s.b.join()+s.t+s.c+s.ep;
 function end(msg,win){over=msg;beep(220);if(R)rate(win);clearInterval(timer);if(o.mode=='bot'){const s=stats();s[win?(win==o.me?0:1):2]++;try{localStorage.adiChess=JSON.stringify(s)}catch(e){}}}
 function play(m,net){if(R&&!net){if(g.t!=myCol())return;send({k:'mv',r:R.rid,n:hist.length,m,clk})}const s=g,p=s.b[m.f].toLowerCase(),cap=s.b[m.to]||(p=='p'&&m.to==s.ep);
@@ -4790,7 +4816,7 @@ function tap(a){const[k,v]=a.split(':');
  if(k=='inv')return invite(v,root().querySelector(`[data-a="${a}"]`));
  if(k=='shut'){closed=hist;return draw()}
  if(k=='review')return analyse();if(k=='rv'){if(rv){rv.at=+v;drawRv()}return}if(k=='rvx'){if(rv.at<0){rv=null;closed=hist;draw()}else{rv.at=-1;drawRv()}return}
- if(k=='lb')return board();
+ if(k=='lb')return board();if(k=='retry')return enter(R.c,false);
  if(k=='say')return send({k:'chat',x:v});
  if(k=='draw'||k=='re')return send({k,r:R.rid});
  if(k=='res'){ask('Resign karna hai?','Ye match aap haar jaayenge.','Haan, resign',()=>send({k:'res',r:R.rid,l:myCol()}));return}
