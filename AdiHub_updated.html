@@ -1971,6 +1971,11 @@ B.push({k:'resizer',nopro:1,fl:'Free · Use karo',nm:'Image Resizer',ic:'🖼️
  pro:['resizer_pro','resizer_pro_exp','resizer_pro_src'],unl:[],free:'Poora app free use karo',
  kw:'image resizer photo resize compress kb passport signature crop background remove tools'});
 B.splice(B.findIndex(b=>b.k==='movies'),1);
+B.push({k:'chess',nopro:1,fl:'Free · Khelo',nm:'Adi Chess',ic:'♞',tag:'GAMES',tc:'#6f9a43',chip:'ONLINE · BOT',ban:'Adi Chess<em>Online dost · Computer · Ek phone par</em>',g:'linear-gradient(135deg,#14171c,#2f4421 60%,#7fa650)',
+ title:'Adi Chess',sub:'Rated match · Computer · Room code',
+ ft:[['♞','Dost ko invite karo ya room code se khelo'],['🏆','Rating aur leaderboard'],['🔍','Game review aur hint']],
+ pro:['chess_pro','chess_pro_exp','chess_pro_src'],unl:[],free:'Poora game free khelo',
+ kw:'chess shatranj game games board khel play friends room online'});
 const BY=Object.fromEntries(B.map(b=>[b.k,b]));
 const PRICE=10,MRP=399,OFF=((MRP-PRICE)/MRP*100).toFixed(1);
 const pOf=b=>b.price||PRICE,offOf=b=>((MRP-pOf(b))/MRP*100).toFixed(1);
@@ -2005,9 +2010,11 @@ function withPol(h,k){const t='<style id="adi-polish">'+(k==='ludo'||k==='snake'
 const BIC={"ssc": "<path d=\"M3 21h18M5 21V10M9.7 21V10M14.3 21V10M19 21V10M12 3 3 8h18l-9-5Z\"/>", "jee": "<circle cx=\"12\" cy=\"12\" r=\"1.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/>", "c10": "<path d=\"M2 9l10-5 10 5-10 5L2 9ZM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6\"/>", "arts": "<path d=\"M12 6.5C10 5 7 4.5 3 4.5V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2ZM12 6.5V20\"/>", "movies": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M7 6l2 4M12 6l2 4M17 6l2 4\"/>", "ludo": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><circle cx=\"9\" cy=\"9\" r=\"1\"/><circle cx=\"15\" cy=\"9\" r=\"1\"/><circle cx=\"9\" cy=\"15\" r=\"1\"/><circle cx=\"15\" cy=\"15\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "sketch": "<path d=\"M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10.5\" cy=\"7\" r=\"1\"/><circle cx=\"15.5\" cy=\"7.5\" r=\"1\"/>", "player": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8.5v7l5.5-3.5L10 8.5Z\"/>", "aditube": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4M10.5 8.5v4l3.5-2-3.5-2Z\"/>"};
 const LOGO={"ssc": "<path d=\"M12 2 2 7.8h20L12 2Z\" fill=\"url(#lgx-gold)\"/><circle cx=\"12\" cy=\"5.7\" r=\"1.3\" fill=\"#fff\" opacity=\".9\"/><rect x=\"4\" y=\"9.6\" width=\"2.7\" height=\"8.4\" rx=\".9\" fill=\"url(#lgx-blue)\"/><rect x=\"8.6\" y=\"9.6\" width=\"2.7\" height=\"8.4\" rx=\".9\" fill=\"url(#lgx-blue)\"/><rect x=\"13.2\" y=\"9.6\" width=\"2.7\" height=\"8.4\" rx=\".9\" fill=\"url(#lgx-blue)\"/><rect x=\"17.8\" y=\"9.6\" width=\"2.7\" height=\"8.4\" rx=\".9\" fill=\"url(#lgx-blue)\"/><rect x=\"2\" y=\"19.2\" width=\"20\" height=\"2.8\" rx=\"1\" fill=\"url(#lgx-violet)\"/>", "jee": "<ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4.2\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"1.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4.2\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"1.5\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4.2\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"1.5\" transform=\"rotate(120 12 12)\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\" fill=\"url(#lgx-gold)\"/><circle cx=\"22\" cy=\"12\" r=\"1.3\" fill=\"#22d3ee\"/><circle cx=\"7\" cy=\"3.3\" r=\"1.3\" fill=\"#a78bfa\"/><circle cx=\"17\" cy=\"3.3\" r=\"1.3\" fill=\"#f472b6\"/>", "c10": "<path d=\"M2 9.2 12 4l10 5.2-10 5.2L2 9.2Z\" fill=\"url(#lgx-blue)\"/><path d=\"M6 12v4.2c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1V12l-6 3.1L6 12Z\" fill=\"url(#lgx-violet)\"/><path d=\"M21 10v5.5\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"21\" cy=\"17.3\" r=\"1.5\" fill=\"url(#lgx-gold)\"/>", "arts": "<path d=\"M12 6.8C10 5.2 7 4.6 3 4.6v13.8c4 0 7 .6 9 2.1Z\" fill=\"url(#lgx-pink)\"/><path d=\"M12 6.8c2-1.6 5-2.2 9-2.2v13.8c-4 0-7 .6-9 2.1Z\" fill=\"url(#lgx-orange)\"/><path d=\"M5.6 8.4c1.7.1 3.2.4 4.4 1M5.6 11.4c1.7.1 3.2.4 4.4 1M14 9.4c1.2-.6 2.7-.9 4.4-1M14 12.4c1.2-.6 2.7-.9 4.4-1\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\".8\" fill=\"none\"/>", "movies": "<rect x=\"3\" y=\"9.5\" width=\"18\" height=\"11.5\" rx=\"2.4\" fill=\"url(#lgx-rose)\"/><path d=\"M2.6 5.9 19.8 2.4l.9 3.9L3.5 9.8Z\" fill=\"url(#lgx-gold)\"/><path d=\"M6 5.2 6.9 9.1M10.3 4.3 11.2 8.2M14.6 3.5 15.5 7.4M18.9 2.6 19.8 6.5\" stroke=\"#fff\" stroke-width=\"1.7\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M10.2 12.6v5.2l4.4-2.6Z\" fill=\"#fff\"/>", "ludo": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4.6\" fill=\"url(#lgx-violet)\"/><circle cx=\"8.6\" cy=\"8.6\" r=\"1.5\" fill=\"#ef4444\"/><circle cx=\"15.4\" cy=\"8.6\" r=\"1.5\" fill=\"#22c55e\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"#fff\"/><circle cx=\"8.6\" cy=\"15.4\" r=\"1.5\" fill=\"#facc15\"/><circle cx=\"15.4\" cy=\"15.4\" r=\"1.5\" fill=\"#38bdf8\"/>", "snake": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"#fbe3a2\"/><path d=\"M7.2 18.4c-2.6-1.6-.9-4.1 1.4-4.1 3 0 3.6-3.6 1-4.2-2.3-.5-2.2-3.4.2-3.4 1.6 0 2.6.9 3.4 2\" fill=\"none\" stroke=\"#16a36a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"14.7\" cy=\"6.4\" r=\"1.9\" fill=\"#16a36a\"/><circle cx=\"15.3\" cy=\"6\" r=\".55\" fill=\"#fff\"/><path d=\"M14.6 18.6l3.8-7M17 19.4l3.4-6.4M15.9 16.2l2.7 1.4M17.3 13.4l2.6 1.2\" fill=\"none\" stroke=\"#b4651c\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>", "sketch": "<path d=\"M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z\" fill=\"url(#lgx-sand)\"/><circle cx=\"7.6\" cy=\"11\" r=\"1.5\" fill=\"#ef4444\"/><circle cx=\"10.6\" cy=\"7.2\" r=\"1.5\" fill=\"#2563eb\"/><circle cx=\"15.4\" cy=\"7.6\" r=\"1.5\" fill=\"#16a34a\"/><circle cx=\"17.8\" cy=\"11.4\" r=\"1.4\" fill=\"#db2777\"/>", "player": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"url(#lgx-sunset)\"/><path d=\"M10 8v8l6.4-4Z\" fill=\"#fff\"/>", "aditube": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4.4\" fill=\"url(#lgx-red)\"/><path d=\"M10 9v6l5.6-3Z\" fill=\"#fff\"/>"};
 LOGO.resizer="\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#0b6e75\"/>\u003ccircle cx=\"8.5\" cy=\"9\" r=\"1.8\" fill=\"#ffd166\"/>\u003cpath d=\"M5 18l5-6 3 3.5 2.5-2.5L20 18Z\" fill=\"#fff\"/>";
+LOGO.chess='<rect x="2" y="2" width="20" height="20" rx="5" fill="#6f9a43"/><path fill="#fff" d="M8 19c0-4 4-5 4-7l-3 1c-1 1-3 1-3-1 0-2 2-5 4-6l1-2 2 2c4 1 5 7 4 13z"/>';
 function bico(b){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(LOGO[b.k]||LOGO.ssc)+'</svg>'}
 const CKS="<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>";
 function launch(k){try{bump()}catch(e){}
+ if(k==='chess'){hist=[k,...hist.filter(x=>x!==k)].slice(0,5);s('hub_hist',JSON.stringify(hist));s('hub_last',k);s('hub_goal',k);goal=k;closeSheet();paint();window.AdiChess();return}
  hist=[k,...hist.filter(x=>x!==k)].slice(0,5);s('hub_hist',JSON.stringify(hist));s('hub_last',k);s('hub_goal',k);
  $('ld').classList.add('on');
  const ss=MTH.session();if(ss){s('name',ss.name);s('jee_name',ss.name)}
@@ -4591,6 +4598,14 @@ document.head.append(st);
 #chx.game>.pl{width:calc(100% - 8px)}
 #chx.game>.mv,#chx.game .bar{background:#1c2128}
 #chx .res>div{background:#1f242c;border:1px solid #ffffff1a}
+#chx .wrap .bd{padding:0;margin:0}
+#chx.game{padding-left:0;padding-right:0}
+#chx.game>.wrap{flex:none;padding:0}
+#chx.game>header+.pl{margin-top:auto}
+#chx.game>.mv{flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;min-height:38px;margin-bottom:auto}
+#chx.game>.mv h6{flex:none}
+#chx.game>.row{margin-bottom:0}
+#chx .wrap .bd{box-shadow:none;border-radius:0}
 </style>
 <script>(()=>{
 const N=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],K=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],DI=K.filter(d=>d[0]&&d[1]),OR=K.filter(d=>!(d[0]&&d[1]));
@@ -4703,7 +4718,7 @@ const key=s=>s.b.join()+s.t+s.c+s.ep;
 function end(msg,win){over=msg;beep(220);if(R)rate(win);clearInterval(timer);if(o.mode=='bot'){const s=stats();s[win?(win==o.me?0:1):2]++;try{localStorage.adiChess=JSON.stringify(s)}catch(e){}}}
 function play(m,net){if(R&&!net){if(g.t!=myCol())return;send({k:'mv',r:R.rid,n:hist.length,m,clk})}const s=g,p=s.b[m.f].toLowerCase(),cap=s.b[m.to]||(p=='p'&&m.to==s.ep);
  let d;if(o.mode=='bot'&&s.t==o.me){const r=rank(s,2),x=r.find(y=>y.m.f==m.f&&y.m.to==m.to&&y.m.p==m.p);d=r[0].v-x.v;note=d<15?'Best chaal':d<60?'Achhi chaal':d<180?'Isse behtar chaal thi':'Blunder! Undo karke dekho'}
- hist.push({s,last,note:note,d});let n=p=='k'&&Math.abs(m.to-m.f)==2?(m.to>m.f?'O-O':'O-O-O'):(p=='p'?(cap?sq(m.f)[0]:''):p.toUpperCase())+(cap?'x':'')+sq(m.to)+(m.p?'='+m.p.toUpperCase():'');
+ if(d!=null&&hist.length<10&&d<180)note='Opening chal rahi hai';hist.push({s,last,note:note,d});let n=p=='k'&&Math.abs(m.to-m.f)==2?(m.to>m.f?'O-O':'O-O-O'):(p=='p'?(cap?sq(m.f)[0]:''):p.toUpperCase())+(cap?'x':'')+sq(m.to)+(m.p?'='+m.p.toUpperCase():'');
  g=apply(s,m);last=m;sel=hint=null;const ms=moves(g),ch=inCheck(g);n+=ch?(ms.length?'+':'#'):'';log.push(n);beep(ch?880:cap?330:520);
  if(!ms.length)ch?end('Checkmate! '+(s.t=='w'?'White':'Black')+' jeeta',s.t):end('Stalemate, draw');
  else if(g.h>=100||hist.filter(h=>key(h.s)==key(g)).length>=2||(g.b.filter(Boolean).length<=3&&!g.b.some(x=>/[pqr]/i.test(x))))end('Draw');
@@ -4750,10 +4765,10 @@ function draw(){if(!g)return;if(rv)return drawRv();root().className='game';const
  const pct=Math.max(5,Math.min(95,50+ev(g)/20));
  root().innerHTML=`<header>${btn('‹','menu')}<b>${over||note}</b>${btn('✕','x')}</header>${bar(opp(view))}<div class="ev" title="Kaun aage hai"><span style="width:${pct}%"></span></div><div class="wrap"><div class="bd" style="--l:${TH[o.th][0]};--d:${TH[o.th][1]}">${h}</div></div><svg width="0" height="0" style="position:absolute">${GRAD}</svg>${bar(view)}
 <div class="mv">${opening()?`<h6>${opening()}</h6>`:''}${log.map((m,i)=>(i%2?'':`<s>${i/2+1}.</s>`)+`<span>${m}</span>`).join('')||'Chaalein yahan dikhengi'}</div>
-${R?`<div class="row">${['👋 Hi','🔥 Wah!','😅 Oops','👏 GG'].map(x=>btn(x,'say:'+x)).join('')}</div><div class="row bar">${over?tool('Rematch','re'):tool('Draw','draw')+tool('Resign','res')}${tool('Copy','copy')}</div>`:`<div class="row bar">${over&&hist.length?tool('Review','review'):''}${tool('Undo','undo')}${tool('Hint','hint')}${tool('Khatra','radar',radar)}${o.mode=='friend'?tool('Flip','flip',flip):''}${tool('Copy','copy')}${tool('Naya','go')}</div>`}`;const v=root().querySelector('.mv');v.scrollTop=v.scrollHeight;root().insertAdjacentHTML('beforeend',card());
+${R?`<div class="row">${['👋 Hi','🔥 Wah!','😅 Oops','👏 GG'].map(x=>btn(x,'say:'+x)).join('')}</div><div class="row bar">${over?tool('Rematch','re'):tool('Draw','draw')+tool('Resign','res')}${tool('Copy','copy')}</div>`:`<div class="row bar">${over&&hist.length?tool('Review','review'):''}${tool('Undo','undo')}${tool('Hint','hint')}${tool('Khatra','radar',radar)}${o.mode=='friend'?tool('Flip','flip',flip):''}${tool('Copy','copy')}${tool('Naya','go')}</div>`}`;const v=root().querySelector('.mv');v.scrollTop=v.scrollHeight;v.scrollLeft=v.scrollWidth;root().insertAdjacentHTML('beforeend',card());
  if(last&&last!==shown){shown=last;const e=root().querySelector(`[data-a="sq:${last.to}"]`),p=e&&e.querySelector('svg'),s=root().querySelector(`[data-a="sq:${last.f}"]`);if(p&&p.animate){const x=s.getBoundingClientRect(),y=e.getBoundingClientRect();e.style.overflow='visible';e.style.zIndex=2;p.animate([{transform:`translate(${x.left-y.left}px,${x.top-y.top}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})}}}
 function tap(a){const[k,v]=a.split(':');
- if(k=='x'){leave();clearInterval(timer);g=null;G('chx').remove();return}
+ if(k=='x'){layer.close();window.AL?.drop(layer);return}
  if(k=='menu')return lobby();if(k=='go')return go();
  if(k=='join'){const c=G('chx-code').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))enter(c,false);else alert('6 akshar ka code daalo');return}
  if(k=='inv')return invite(v,root().querySelector(`[data-a="${a}"]`));
@@ -4762,7 +4777,7 @@ function tap(a){const[k,v]=a.split(':');
  if(k=='lb')return board();
  if(k=='say')return send({k:'chat',x:v});
  if(k=='draw'||k=='re')return send({k,r:R.rid});
- if(k=='res'){if(confirm('Resign karna hai?'))send({k:'res',r:R.rid,l:myCol()});return}
+ if(k=='res'){if(ask('Resign karna hai?'))send({k:'res',r:R.rid,l:myCol()});return}
  if(['mode','lv','me','time','th'].includes(k)){o[k]=['lv','time','th'].includes(k)?+v:v;return lobby()}
  if(k=='radar')radar=!radar;if(k=='flip')flip=!flip;
  if(k=='copy')navigator.clipboard?.writeText(log.join(' '));
@@ -4773,7 +4788,18 @@ function tap(a){const[k,v]=a.split(':');
   sel=col(g.b[i])==g.t?i:null}
  if(k=='pr'){const[f,to]=v.slice(1).split('_');return play({f:+f,to:+to,p:v[0]})}
  draw()}
+let mute=0;
+const ask=m=>{mute=Date.now();const r=confirm(m);mute=Date.now();return r};
+const layer={back(){const el=G('chx');if(!el)return false;mute=Date.now();
+  const pro=el.querySelector('.pro');if(pro){pro.remove();return true}
+  if(rv){tap('rvx');return true}
+  if(el.querySelector('.res')){tap('shut');return true}
+  if(G('chx-prof'))return false;
+  if(R&&g&&!over&&!ask('Match chhod kar menu mein jaana hai?'))return true;
+  lobby();return true},
+ close(){leave();clearInterval(timer);g=null;G('chx')?.remove()}};
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||!G('chx'))return;setTimeout(()=>{if(!document.hidden&&Date.now()-mute>800&&G('chx'))history.back()},100)});
 window.AdiChessJoin=c=>{window.AdiChess();o.mode='online';enter(c,false)};
-window.AdiChess=()=>{lobby();restore();root().requestFullscreen?.().catch(()=>{});root().onclick=e=>{const b=e.target.closest('[data-a]');if(b)tap(b.dataset.a)}};
+window.AdiChess=()=>{setTimeout(()=>{if(G('chx'))window.AL?.open(layer)},150);lobby();restore();root().requestFullscreen?.().catch(()=>{});root().onclick=e=>{if(!document.fullscreenElement)root().requestFullscreen?.().catch(()=>{});const b=e.target.closest('[data-a]');if(b)tap(b.dataset.a)}};
 })();</script>
 </body></html>
