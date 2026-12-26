@@ -4465,4 +4465,84 @@ document.head.append(st);
 #acrp{flex:none;margin:0 10px;padding-right:46px;cursor:default;background:#171a30}
 #acrp button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;cursor:pointer}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap">
+<style id="adihub-gurukul">
+/* AdiHub "Gurukul": mehraab, kesariya aur neel */
+html:root{--bg:#fbf3e6;--card:#fffdf8;--ink:#2a1650;--mute:#78658f;--line:#ecdcc0;--pri:#6a2bd9;--sel:#f1e8ff;--gold:#c98a12;--saf:#ff7a1a;--sh:0 14px 30px -18px rgba(90,40,20,.45)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#130b28;--card:#1f1440;--ink:#fbf1df;--mute:#b7a7d4;--line:#3b2a68;--pri:#b794ff;--sel:#2c1d58;--gold:#f2bd45;--sh:0 16px 34px -18px #000}}
+html:root[data-theme="dark"]{--bg:#130b28;--card:#1f1440;--ink:#fbf1df;--mute:#b7a7d4;--line:#3b2a68;--pri:#b794ff;--sel:#2c1d58;--gold:#f2bd45;--sh:0 16px 34px -18px #000}
+html body{color:var(--ink);background:radial-gradient(600px 340px at 100% 0,color-mix(in srgb,var(--saf) 22%,transparent),transparent 70%),radial-gradient(500px 380px at 0 45%,color-mix(in srgb,var(--pri) 16%,transparent),transparent 70%),var(--bg)}
+#gkHero{position:relative;overflow:hidden;margin:0 0 16px;padding:24px 20px 20px;color:#fff6e4;border-radius:999px 999px 24px 24px/90px 90px 24px 24px;background:linear-gradient(160deg,#3b1578,#7a1f6b 60%,#c2410c);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;text-align:center}
+#gkHero b{display:block;font:400 28px/1.3 'Yatra One',Hind,serif}
+#gkHero span{font-size:13px;opacity:.85}
+html body h2.sec{display:flex;align-items:center;gap:10px;font:400 25px 'Yatra One',Hind,serif}
+html body h2.sec:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+html body .dash h5,html body .bc h3,html body .promo b,html body .brandbar b{font-family:'Yatra One',Hind,serif;font-weight:400}
+html body .brandbar,html body .card,html body .dash,html body .bc{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));box-shadow:var(--sh)}
+html body .brandbar{border-radius:999px;padding:9px 14px}
+html body .card,html body .dash,html body .bc{border-radius:24px}
+html body .dash{border-top:4px solid var(--gold)}
+html body .sr,html body .ib{background:var(--card)!important;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))!important;border-radius:999px!important}
+html body .gl{background:linear-gradient(110deg,#4c1d95,#86198f);color:#fff;border:1px solid var(--gold);border-radius:999px;box-shadow:var(--sh)}
+html body .gl small,html body .gl b,html body .gl .chg{color:#fff;opacity:1}
+html body .gl .gi{background:#fff6e4;box-shadow:0 0 0 2px var(--gold)}
+html body .tl{gap:9px}
+html body .tl button{background:linear-gradient(var(--card),var(--sel));border:1.5px solid color-mix(in srgb,var(--gold) 65%,var(--line));border-radius:999px 999px 16px 16px/44px 44px 16px 16px;padding-top:18px;box-shadow:var(--sh);transition:transform .12s}
+html body .tl button:active,html body .go:active{transform:scale(.95)}
+html body .bc .bn{border-bottom:3px solid var(--gold)}
+html body .go{background:linear-gradient(120deg,#ff9a1f,#e11d74);color:#fff;border:0;border-radius:999px;box-shadow:0 10px 20px -10px #e11d74}
+html body #pm.promo{background:linear-gradient(120deg,#0f5e55,#3b1578);color:#fff;border:1px solid var(--gold);border-radius:24px}
+</style>
+<script>
+(function(){
+var sec=document.querySelector('.wrap .hd');if(!sec||document.getElementById('gkHero'))return;
+var d=new Date(),h=d.getHours(),g=h<12?'Suprabhat':h<17?'Namaste':'Shubh sandhya';
+var el=document.createElement('div');el.id='gkHero';
+el.innerHTML='<b>'+g+' 🪔</b><span>'+d.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long'})+' · Aaj kuch naya seekhein</span>';
+sec.parentNode.insertBefore(el,sec);
+})();
+</script>
+<style id="adihub-orbit">
+html body #gkHero{min-height:270px;padding-top:30px}
+.gkO{position:relative;width:150px;height:150px;margin:24px auto 0;border-radius:50%;border:1px dashed #f2bd45aa;animation:gkSpin 18s linear infinite}
+.gkO:before{content:"";position:absolute;inset:28px;border-radius:50%;border:1px solid #ffffff33}
+.gkO i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;transform:rotate(var(--a)) translateY(-75px) rotate(calc(var(--a) * -1))}
+.gkO i s{display:grid;place-items:center;width:100%;height:100%;text-decoration:none;font-style:normal;font-size:19px;border-radius:50%;background:#fff6e4;box-shadow:0 0 16px #f2bd45;animation:gkSpin 18s linear infinite reverse}
+.gkC{position:absolute;left:50%;bottom:58px;width:66px;height:66px;margin-left:-33px;display:grid;place-items:center;font-size:32px;border-radius:50%;background:radial-gradient(circle,#ffd97a,#ff7a1a 70%,transparent 72%);animation:gkGlow 2.4s ease-in-out infinite}
+@keyframes gkSpin{to{rotate:360deg}}
+@keyframes gkGlow{50%{scale:1.15}}
+html body .tl{perspective:600px}
+html body .tl button:nth-child(odd){transform:rotateY(9deg)}
+html body .tl button:nth-child(even){transform:rotateY(-9deg)}
+html body .tl button:active{transform:rotateY(0) scale(.93)}
+@media (prefers-reduced-motion:reduce){.gkO,.gkO i s,.gkC{animation:none}}
+</style>
+<script>
+(function(){
+var h=document.getElementById('gkHero');if(!h||h.querySelector('.gkO'))return;
+var o=document.createElement('div');o.className='gkO';o.setAttribute('aria-hidden','true');
+o.innerHTML=['📚','🧮','🔬','🌏','✍️','🏆'].map(function(e,n){return'<i style="--a:'+n*60+'deg"><s>'+e+'</s></i>'}).join('');
+var c=document.createElement('div');c.className='gkC';c.textContent='🪔';c.setAttribute('aria-hidden','true');
+h.appendChild(o);h.appendChild(c);
+h.querySelector('b').textContent=h.querySelector('b').textContent.replace(' 🪔','');
+c.style.bottom='62px';
+})();
+</script>
+<style id="adihub-all">
+/* andar ki screens bhi Gurukul andaaz me */
+html body #adsp,html body #ld{background:radial-gradient(circle at 50% 40%,#7a1f6b,#130b28 70%)}
+html body #ld b,html body #ld span{color:#fbf1df}
+html body #ld b{font-family:'Yatra One',Hind,serif;font-weight:400}
+html body .bar h2,html body .sheet h2,html body .sheet h3{font-family:'Yatra One',Hind,serif;font-weight:400}
+html body .bar h2{border-bottom:3px solid var(--gold);padding-bottom:2px}
+html body .btn{border-radius:999px;border-color:var(--gold);color:var(--ink)}
+html body .btn.fill{background:linear-gradient(120deg,#6a2bd9,#e11d74);color:#fff;border-color:transparent}
+html body .tg{border-radius:999px;border:1px solid var(--gold)}
+html body .sheet{border-radius:44px 44px 0 0;border-top:3px solid var(--gold)}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus,html body textarea:focus,html body select:focus{outline:2px solid var(--gold);outline-offset:2px}
+html body .empty{border:2px dashed var(--gold);border-radius:999px 999px 24px 24px/80px 80px 24px 24px;padding:36px 16px}
+html body ::selection{background:#ffcf5c;color:#2a1650}
+html body ::-webkit-scrollbar{width:6px;height:6px}
+html body ::-webkit-scrollbar-thumb{background:linear-gradient(#ff7a1a,#6a2bd9);border-radius:9px}
+</style>
 </body></html>
