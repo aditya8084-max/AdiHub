@@ -5174,8 +5174,28 @@ function locate(){if(!navigator.geolocation){$('wxm').textContent='Location nahi
  navigator.geolocation.getCurrentPosition(function(g){load({name:'Meri location',lat:g.coords.latitude.toFixed(3),lon:g.coords.longitude.toFixed(3)})},function(){$('wxm').textContent='Location nahi mili. Permission dein ya shehar likhein.'},{timeout:10000})}
 $('wxb').onclick=function(){$('wxp').style.display='block';var p=get('wx_place');p?load(p):locate()};
 $('wxx').onclick=function(){$('wxp').style.display='none'};
-$('wxs').onclick=search;$('wxl').onclick=locate;
-$('wxq').onkeydown=function(e){if(e.key==='Enter')search()};
+/* type karte hi jagahon ki list */
+var st=document.createElement('style');st.textContent='#wxsg{display:none;max-width:560px;margin:10px auto 0;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px;background:#0d1130f2;border:1px solid #ffffff24;box-shadow:0 18px 40px #0008}#wxsg button{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 16px;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff14;border-radius:0;color:#f2f4ff;font:600 15px Sora,system-ui,sans-serif}#wxsg button>i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#3b82f655,#8b5cf655)}#wxsg span{flex:1;min-width:0}#wxsg mark{background:none;color:#7db4ff}#wxsg small{display:block;margin-top:2px;font-size:12px;font-weight:500;opacity:.65}#wxsg .on:after{content:"✓";color:#7db4ff;font-size:18px}#wxsg p{margin:0;padding:16px;font-size:13px;opacity:.75}body.wxsg #hbt{display:none!important}';document.head.appendChild(st);
+var sg=document.createElement('div');sg.id='wxsg';$('wxq').parentNode.after(sg);$('wxq').setAttribute('autocomplete','off');
+var wait,turn=0,found=[];
+function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function close(){clearTimeout(wait);turn++;sg.style.display='none';document.body.classList.remove('wxsg')}
+function show(h){sg.innerHTML=h;sg.style.display='block';document.body.classList.add('wxsg')}
+function mark(n,t){return n.toLowerCase().indexOf(t.toLowerCase())===0?'<mark>'+esc(n.slice(0,t.length))+'</mark>'+esc(n.slice(t.length)):esc(n)}
+function suggest(){var t=$('wxq').value.trim();clearTimeout(wait);if(t.length<2){close();return}var my=++turn;
+ wait=setTimeout(function(){show('<p>Khoj rahe hain…</p>');
+  json('https://geocoding-api.open-meteo.com/v1/search?count=20&name='+encodeURIComponent(t)).then(function(r){if(my!==turn)return;
+   found=(r.results||[]).sort(function(x,y){return(y.country_code==='IN')-(x.country_code==='IN')});var cur=get('wx_place')||{};
+   show('<button type="button" data-i="-1"><i>📍</i><span>Meri current location</span></button>'+(found.length?found.map(function(p,i){
+    var sub=[p.admin2,p.admin1,p.country].filter(function(v,k,all){return v&&all.indexOf(v)===k}).join(', ');
+    return '<button type="button" data-i="'+i+'"'+(Math.abs(cur.lat-p.latitude)<.01&&Math.abs(cur.lon-p.longitude)<.01?' class="on"':'')+'><i>🏙️</i><span>'+mark(p.name,t)+'<small>'+esc(sub)+'</small></span></button>'}).join(''):'<p>Is naam ki jagah nahi mili. Spelling check karein.</p>'))
+  }).catch(function(){if(my===turn)show('<p>Internet check karein.</p>')})},300)}
+sg.onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;close();$('wxq').blur();
+ if(i<0){$('wxq').value='';locate();return}var p=found[i];$('wxq').value=p.name;load({name:p.name+(p.admin1?', '+p.admin1:''),lat:p.latitude,lon:p.longitude})};
+$('wxq').oninput=suggest;
+$('wxs').onclick=function(){close();search()};$('wxl').onclick=function(){close();locate()};
+$('wxx').addEventListener('click',close);
+$('wxq').onkeydown=function(e){if(e.key==='Enter'){close();search()}};
 setInterval(function(){var u;try{u=localStorage.getItem('acct_user')}catch(e){}$('wxb').style.display=u?'block':'none'},1500);
 })();
 </script>
@@ -5442,6 +5462,16 @@ window.__wxshow=function(c,h,s,info){
 #alr #alq{margin-top:22px}
 body:has(#alp[style*="block"]) #hbt{background:#161b33;border-color:#2a3154}
 body:has(#alp[style*="block"]) #hbt button{color:#98a2c8}body:has(#alp[style*="block"]) #hbt button[aria-selected=true]{background:#5b4ee8;color:#fff}
+#alp .night{--a:#1b2054;--b:#3b2a6b;--c:#a5b4fc}#alp .dawn{--a:#5b2a63;--b:#b4533f;--c:#ffc46b}#alp .day{--a:#0e4f78;--b:#1b7f96;--c:#7ee7f2}#alp .dusk{--a:#3d2465;--b:#8c355f;--c:#ff9bb0}
+#alp .al-next{background:linear-gradient(170deg,var(--a),var(--b));border-color:#ffffff26}#alp .al-next small{color:#e4e7fb}
+#alp .al-row{border-left:4px solid var(--c);flex-wrap:wrap;gap:4px 12px}#alp .al-row.off{border-left-color:#343c63}#alp .al-row.ed{border-color:var(--c);background:#1a1f3b}
+#alp .al-row>div{cursor:pointer}#alp .al-act{display:flex;width:100%;justify-content:flex-end;gap:4px;border-top:1px solid #232a4a}
+#alp .al-dots{display:flex;gap:4px;margin-top:8px}#alp .al-dots i{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font:600 10px 'Sora',sans-serif;color:#6b7398;background:#1b2038}
+#alp .al-dots i.on{background:var(--c);color:#10132a}#alp .off .al-dots{opacity:.4}
+#alp #alt{border:0;background:linear-gradient(170deg,var(--a),var(--b));height:96px;font-size:40px;border-radius:20px}
+#alp .al-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}#alp .al-days button{padding:0;aspect-ratio:1;border-radius:50%;font-size:11px;min-width:0}
+#alp .al-days button[aria-pressed=true]{background:linear-gradient(150deg,#ffc46b,#ff7a8a);border-color:transparent;color:#1a1030;box-shadow:none}
+#alp .al-seg button{font-size:12px}#alp #aln2{display:block;width:100%}#alp .al-cancel{display:block;width:100%;margin-top:8px;background:none}
 </style>
 <button id="alb" type="button">⏰ Alarm</button>
 <section id="alp"></section><section id="alr" role="alertdialog" aria-label="Alarm"></section>
@@ -5454,12 +5484,21 @@ var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check
 var tones={siren:['Siren','sawtooth',[600,900,1200,900]],beep:['Tez Beep','square',[1000,0,1000,0]],bell:['Ghanti','triangle',[880,660,880,660]],soft:['Subah (halka)','sine',[523,659,784,1047]]};
 var N=window.WebToApk&&window.WebToApk.scheduleNotificationEx&&window.WebToApk.getAlarmSupport?window.WebToApk:null;
 function aid(a){if(!a.id){a.id='al'+Date.now()+Math.floor(Math.random()*1000);save('al_list',list)}return a.id}
-function sync(ask){if(!N)return;var s=N.getAlarmSupport();
+var ALL=[0,1,2,3,4,5,6];
+function days(a){return a.d||ALL}
+function ids(a){var id=aid(a);return [id].concat(ALL.map(function(i){return id+'_'+i}))}
+function mins(t){var p=t.split(':');return p[0]*60+ +p[1]}
+/* agle n mauke, chune hue dino ke hisaab se */
+function nexts(a,n){var out=[],p=a.t.split(':'),now=new Date();for(var i=0;i<60&&out.length<n;i++){var d=new Date();d.setDate(d.getDate()+i);d.setHours(+p[0],+p[1],0,0);
+ if(d>now&&(!days(a).length||days(a).indexOf(d.getDay())>=0))out.push(d)}return out}
+function expire(){list.forEach(function(a){if(a.on&&!days(a).length&&a.at&&Date.now()>a.at+600000){a.on=false;save('al_list',list)}})}
+function sync(ask){expire();if(!N)return;var s=N.getAlarmSupport();
  if(s!=='ready'){if(ask){if(s==='needs_exact_alarm')N.requestExactAlarms();else if(s==='needs_notification_permission')N.requestNotificationPermission();else alert('APK banate waqt Alarm clock permission tick karein.')}return}
- list.forEach(function(a){var id=aid(a);if(!a.on){N.cancelNotification(id);return}
-  var p=a.t.split(':'),d=new Date();d.setHours(+p[0],+p[1],0,0);if(d<=new Date())d.setDate(d.getDate()+1);
-  N.scheduleNotificationEx(id,JSON.stringify({at:d.getTime(),alarm:true,repeat:'daily',title:'Jaago AdiHub',body:'Uthiye! '+a.t}))})}
-function hush(a){if(N&&a&&a.id&&N.isAlarmRinging&&N.isAlarmRinging(a.id))N.stopAlarm(a.id)}
+ list.forEach(function(a){var all=ids(a);all.forEach(function(i){N.cancelNotification(i)});if(!a.on)return;
+  var daily=days(a).length===7;
+  nexts(a,daily||!days(a).length?1:7).forEach(function(d,i){var o={at:d.getTime(),alarm:true,title:a.name||'Jaago AdiHub',body:'Uthiye! '+a.t};if(daily)o.repeat='daily';
+   N.scheduleNotificationEx(daily?all[0]:all[i+1],JSON.stringify(o))})})}
+function hush(a){if(N&&a&&a.id&&N.isAlarmRinging)ids(a).forEach(function(i){if(N.isAlarmRinging(i))N.stopAlarm(i)})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ringing)sync()});
 setTimeout(sync,1500);
 function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
@@ -5468,75 +5507,51 @@ function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){v
 function play(k){quiet();unlock();timer=tone(k||'siren');if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
 function quiet(){clearInterval(timer)}
 function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
-var IC={walk:'<circle cx="13" cy="4" r="2"/><path d="M9 21l3-6-2-3 1-5 3 3 3 1M11 7L7 9l-1 4M13 15l2 6"/>',
- math:'<path d="M5 8h6M8 5v6M14 8h5M5 16l5 5M10 16l-5 5M14 16h5M14 20h5"/>',
- mem:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
- shake:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>'};
-var NAMES={walk:'Step chalo',math:'Ganit',mem:'Yaad rakho',shake:'Hilao'},STEPS=[10,20,30,50,100];
-var F={t:'06:00',m:'walk',l:1,n:30};
+var F={t:'06:00',d:ALL.slice(),name:''},edit=null;
+var DN=['Ra','So','Ma','Bu','Gu','Shu','Sha'],ORD=[1,2,3,4,5,6,0],SETS={'Rozana':ALL,'Som–Shukra':[1,2,3,4,5],'Weekend':[0,6]};
+function same(x,y){return x.slice().sort().join()===y.slice().sort().join()}
 function f12(t){var p=t.split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+'<small>'+(h<12?'AM':'PM')+'</small>'}
-function about(a){return 'Rozana · '+(a.m==='walk'?(a.n||30)+' step':NAMES[a.m])}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function about(a){var d=days(a);if(!d.length)return'Sirf ek baar';for(var k in SETS)if(same(d,SETS[k]))return k;return ORD.filter(function(i){return d.indexOf(i)>=0}).map(function(i){return DN[i]}).join(', ')}
+function sky(t){var h=+t.split(':')[0];return h<5||h>=20?'night':h<10?'dawn':h<17?'day':'dusk'}
+function skip(a){var n=new Date();if(mins(a.t)<=n.getHours()*60+n.getMinutes())a.day=n.toDateString();else delete a.day;
+ if(!days(a).length){var x=nexts(a,1)[0];a.at=x&&x.getTime()}}
+function dots(d){return '<span class="al-dots">'+ORD.map(function(i){return '<i'+(d.indexOf(i)>=0?' class="on"':'')+'>'+DN[i][0]+'</i>'}).join('')+'</span>'}
+function reset(){edit=null;F={t:'06:00',d:ALL.slice(),name:''}}
+function redraw(){var y=P.scrollTop;render();P.scrollTop=y}
 function render(){
- var d=new Date(),now=d.getHours()*60+d.getMinutes(),next=null,left=1441;
- list.forEach(function(a){if(!a.on)return;var p=a.t.split(':'),m=(p[0]*60+ +p[1]-now+1440)%1440||1440;if(m<left){left=m;next=a}});
+ expire();
+ var next=null,when=null;list.forEach(function(a){if(!a.on)return;var d=nexts(a,1)[0];if(d&&(!when||d<when)){when=d;next=a}});
+ var left=when?Math.ceil((when-Date.now())/60000):0,dd=Math.floor(left/1440),hh=Math.floor(left%1440/60);
  var note=!N?'Alarm tabhi bajega jab app khuli aur screen on ho. Zaroori din phone ka alarm bhi lagayein.':N.getAlarmSupport()==='ready'?'App band ho tab bhi alarm bajega.':'Alarm ke liye phone me permission dein, phir yeh panel dobara kholein.';
- var walk=F.m==='walk';
- function pick(key,v,label){return '<button type="button" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(F[key]==v)+'">'+label+'</button>'}
  P.innerHTML='<div class="al-top"><h2>Jaago AdiHub</h2><button id="alx" aria-label="Band karein">'+ico('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'+
- '<div class="al-next">'+(next?'<small>Agla alarm</small><strong>'+f12(next.t)+'</strong><span class="al-pill">'+Math.floor(left/60)+' ghante '+(left%60)+' min baad</span>':'<strong>--:--</strong><span class="al-pill">Koi alarm chalu nahi</span>')+'<small>'+note+'</small></div>'+
+ '<div class="al-next '+(next?sky(next.t):'night')+'">'+(next?'<small>'+esc(next.name||'Agla alarm')+'</small><strong>'+f12(next.t)+'</strong><span class="al-pill">'+(dd?dd+' din ':'')+hh+' ghante '+(left%60)+' min baad</span>':'<strong>--:--</strong><span class="al-pill">Koi alarm chalu nahi</span>')+'<small>'+note+'</small></div>'+
  (list.length?'<h3>Aapke alarm</h3>':'')+
- list.map(function(a,i){return '<div class="al-row'+(a.on?'':' off')+'"><div><b>'+f12(a.t)+'</b><small>'+about(a)+'</small></div><button class="al-sw" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm chalu ya band" data-on="'+i+'"><i></i></button><button class="al-del" data-del="'+i+'" aria-label="Hatayein">'+ico('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')+'</button></div>'}).join('')+
- '<h3>Naya alarm</h3><div class="al-card"><input type="time" id="alt" aria-label="Samay" value="'+F.t+'">'+
- '<div class="al-lab">Band karne ka mission</div><div class="al-grid">'+Object.keys(NAMES).map(function(k){return pick('m',k,ico(IC[k])+NAMES[k])}).join('')+'</div>'+
- '<div class="al-lab">'+(walk?'Kitne step chalne hain':'Mushkil')+'</div><div class="al-seg">'+(walk?STEPS.map(function(n){return pick('n',n,n)}):['Aasaan','Medium','Mushkil'].map(function(n,i){return pick('l',i+1,n)})).join('')+'</div>'+
- '<button class="al-main" id="aladd">Alarm lagayein</button><div class="al-two" style="grid-template-columns:1fr"><button id="altry">'+ico('<path d="M7 4l13 8-13 8z"/>')+'Mission try</button></div></div>';
- $('alx').onclick=function(){P.style.display='none'};
- $('alt').onchange=function(){F.t=this.value};
- function form(){return{t:$('alt').value,m:F.m,l:+F.l,n:+F.n,on:true}}
- $('aladd').onclick=function(){var a=form();if(!a.t)return;list.push(a);save('al_list',list);askMotion();sync(true);render()};
- $('altry').onclick=function(){askMotion();ring(form(),true)};
- P.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){F.t=$('alt').value;F[b.dataset.k]=b.dataset.v;var y=P.scrollTop;render();P.scrollTop=y}});
- P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;save('al_list',list);sync(true);render()}});
- P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(N&&x.id){hush(x);N.cancelNotification(x.id)}save('al_list',list);render()}})}
+ list.map(function(a,i){return '<div class="al-row '+sky(a.t)+(a.on?'':' off')+(edit===a?' ed':'')+'"><div data-ed="'+i+'" role="button" tabindex="0" aria-label="Alarm badlein"><b>'+f12(a.t)+'</b><small>'+(a.name?esc(a.name)+', ':'')+about(a)+'</small>'+dots(days(a))+'</div><button class="al-sw" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm chalu ya band" data-on="'+i+'"><i></i></button><span class="al-act"><button class="al-del" data-ed="'+i+'" aria-label="Badlein">'+ico('<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>')+'</button><button class="al-del" data-del="'+i+'" aria-label="Hatayein">'+ico('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')+'</button></span></div>'}).join('')+
+ '<h3 id="alh">'+(edit?'Alarm badlein':'Naya alarm')+'</h3><div class="al-card"><input type="time" id="alt" class="'+sky(F.t)+'" aria-label="Samay" value="'+F.t+'">'+
+ '<div class="al-lab">Kis din bajega</div><div class="al-days">'+ORD.map(function(i){return '<button type="button" data-day="'+i+'" aria-pressed="'+(F.d.indexOf(i)>=0)+'">'+DN[i]+'</button>'}).join('')+'</div>'+
+ '<div class="al-seg">'+Object.keys(SETS).map(function(k){return '<button type="button" data-set="'+k+'" aria-pressed="'+same(F.d,SETS[k])+'">'+k+'</button>'}).join('')+'</div>'+
+ (F.d.length?'':'<small>Koi din nahi chuna, alarm sirf ek baar bajega.</small>')+
+ '<div class="al-lab">Alarm ka naam</div><input id="aln2" maxlength="30" placeholder="Jaise: Padhai" value="'+esc(F.name)+'">'+
+ '<button class="al-main" id="aladd">'+(edit?'Badlaav save karein':'Alarm lagayein')+'</button>'+(edit?'<button id="alc2" class="al-cancel">Rehne dein</button>':'')+'</div>';
+ $('alx').onclick=function(){reset();P.style.display='none'};
+ $('alt').onchange=function(){F.t=this.value||F.t;this.className=sky(F.t)};
+ $('aln2').oninput=function(){F.name=this.value};
+ $('aladd').onclick=function(){F.t=$('alt').value;if(!F.t)return;var a=edit||{};if(edit)hush(a);a.t=F.t;a.d=F.d.slice();a.name=F.name.trim();a.on=true;skip(a);if(!edit)list.push(a);save('al_list',list);reset();sync(true);render();P.scrollTop=0};
+ if(edit)$('alc2').onclick=function(){reset();redraw()};
+ P.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){var v=+b.dataset.day,i=F.d.indexOf(v);if(i<0)F.d.push(v);else F.d.splice(i,1);redraw()}});
+ P.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){F.d=SETS[b.dataset.set].slice();redraw()}});
+ P.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){edit=list[b.dataset.ed];F={t:edit.t,d:days(edit).slice(),name:edit.name||''};render();$('alh').scrollIntoView({behavior:'smooth'})}});
+ P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;if(a.on)skip(a);else hush(a);save('al_list',list);sync(true);redraw()}});
+ P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(edit===x)reset();if(N&&x.id){hush(x);ids(x).forEach(function(i){N.cancelNotification(i)})}save('al_list',list);redraw()}})}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function hhmm(){return new Date().toTimeString().slice(0,5)}
 function keep(v){try{v?localStorage.setItem('al_ring',JSON.stringify(v)):localStorage.removeItem('al_ring')}catch(e){}}
-function ring(a,demo){ringing={a:a,demo:demo,left:3};if(!demo)keep({a:a,at:Date.now()});
- R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>Mission poora karke hi alarm band hoga</small><div id="alms"></div>'+(demo?'<button id="alq">Practice band karein</button>':'');
+function ring(a,demo){ringing={a:a,demo:demo};if(!demo)keep({a:a,at:Date.now()});
+ R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>Uthne ka samay ho gaya</small><button class="al-main" id="alq">Alarm band karein</button>';
  play('siren');if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
- if(demo)$('alq').onclick=done;({walk:walk,math:math,mem:mem,shake:shake})[a.m]()}
-/* sensor: gravity ka average nikaal kar jhatka naapo, har phone par chale */
-var motionFn=null;
-function stopMotion(){if(motionFn){window.removeEventListener('devicemotion',motionFn);motionFn=null}}
-function askMotion(){var D=window.DeviceMotionEvent;if(D&&D.requestPermission)D.requestPermission().catch(function(){})}
-function motion(me,onJolt){var base=null,seen=false,moved=Date.now(),m=$('alms');stopMotion();
- m.insertAdjacentHTML('beforeend','<button type="button" id="alsk" style="display:none;margin-top:14px">Sensor nahi chal raha? Ganit karein</button><button type="button" id="alperm" style="display:none;margin-top:14px">Sensor chalu karein</button>');
- function toMath(){stopMotion();clearInterval(iv);me.a=Object.assign({},me.a,{m:'math'});math()}
- $('alsk').onclick=toMath;
- if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission){$('alperm').style.display='inline-block';$('alperm').onclick=function(){askMotion();this.style.display='none'}}
- motionFn=function(e){if(ringing!==me)return;var g=e.accelerationIncludingGravity;if(!g||g.x===null)g=e.acceleration;if(!g||g.x===null)return;
-  var v=Math.hypot(g.x,g.y,g.z);seen=true;if(base===null)base=v;base=base*.9+v*.1;if(onJolt(v-base))moved=Date.now()};
- window.addEventListener('devicemotion',motionFn);
- var start=Date.now(),iv=setInterval(function(){if(ringing!==me||me.a.m==='math'){clearInterval(iv);return}
-  if(!seen&&Date.now()-start>6000&&!(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission))toMath();
-  else if(Date.now()-moved>20000&&$('alsk'))$('alsk').style.display='inline-block'},1000)}
-function walk(){var me=ringing,need=+me.a.n||30,n=0,last=0,s=0,up=false;
- $('alms').innerHTML='<div class="al-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="alarc" cx="60" cy="60" r="52" style="stroke-dashoffset:327"/></svg><div><b id="aln">'+need+'</b><small>step baaki</small></div></div><p>Phone haath mein lekar chaliye</p>';
- motion(me,function(d){s=s*.5+d*.5;
-  if(up){if(s<.2)up=false;return false}
-  if(s<=1||Date.now()-last<300)return false;
-  up=true;last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);$('alarc').style.strokeDashoffset=327*(1-Math.min(1,n/need));if(n>=need)done();return true})}
-function math(){var l=ringing.a.l,op=['+','−','×'][rnd(0,2)],x=rnd(3,[20,60,150][l-1]),y=rnd(2,[15,50,99][l-1]);if(op==='×'){x=rnd(2,6*l);y=rnd(2,9)}if(op==='−'&&y>x){var t=x;x=y;y=t}
- var ans=op==='+'?x+y:op==='−'?x-y:x*y,v='',m=$('alms');
- m.innerHTML='<div class="al-q">'+x+' '+op+' '+y+'</div><div class="al-q" id="alv">?</div><small>'+ringing.left+' sawaal baaki</small><div class="al-pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(function(k){return '<button>'+k+'</button>'}).join('')+'</div>';
- m.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.textContent;if(k==='✓'){if(v!==''&&+v===ans&&--ringing.left<1)done();else math();return}v=k==='⌫'?v.slice(0,-1):(v+k).slice(0,5);$('alv').textContent=v||'?'}})}
-function mem(){var n=2+ringing.a.l*2,set=[],got=0,open=false,m=$('alms');while(set.length<n){var r=rnd(0,11);if(set.indexOf(r)<0)set.push(r)}
- m.innerHTML='<p>Neele tiles yaad rakhiye</p><div class="al-pad">'+Array(13).join('<button>&nbsp;</button>')+'</div>';var t=m.querySelectorAll('button');set.forEach(function(i){t[i].className='on'});
- setTimeout(function(){set.forEach(function(i){t[i].className=''});open=true},2500);
- t.forEach(function(b,i){b.onclick=function(){if(!open||b.className)return;if(set.indexOf(i)<0){mem();return}b.className='on';if(++got===n)done()}})}
-function shake(){var me=ringing,need=(+me.a.l||1)*20,n=0,last=0;$('alms').innerHTML='<div class="al-q" id="aln">'+need+'</div><p>Zor se hilaiye</p>';
- motion(me,function(d){if(Math.abs(d)<5||Date.now()-last<200)return false;last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);if(n>=need)done();return true})}
-function done(){var r=ringing;ringing=null;stopMotion();quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
+ $('alq').onclick=done}
+function done(){var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
 function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
  var i=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
 /* app band karke alarm se bacha na ja sake */
@@ -5545,7 +5560,7 @@ setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d
  $('alb').style.display=localStorage.getItem('acct_user')?'block':'none';
  if(N&&document.hidden)return;
  if(ringing){if(!ringing.demo)hush(ringing.a);return}if(check&&Date.now()>=check.at){wake();return}
- list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day){a.day=day;save('al_list',list);hush(a);ring(a);return true}})},1000);
+ list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day&&(!days(a).length||days(a).indexOf(d.getDay())>=0)){a.day=day;if(!days(a).length)a.on=false;save('al_list',list);hush(a);ring(a);sync();return true}})},1000);
 $('alb').onclick=function(){unlock();P.style.display='block';render()};
 })();
 </script>
