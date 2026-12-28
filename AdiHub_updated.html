@@ -5268,14 +5268,27 @@ new MutationObserver(function(){var b=parseInt(h.textContent);if(b)p.style.setPr
 </script>
 <style>
 #wxb,#ahb{visibility:hidden!important;pointer-events:none}
-#hbb{position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99991;display:none;border:0;border-radius:28px;padding:13px 18px;background:#14417f;color:#fff;font:700 14px system-ui,sans-serif;box-shadow:0 8px 20px -8px #000a}
+#hbb{position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99991;display:none;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 12px #0009);transition:transform .15s}
+#hbb svg{display:block;width:100%;height:100%}#hbb:active{transform:scale(.92)}
+#hbb .orb{transform-origin:32px 32px;animation:hbbspin 9s linear infinite}#hbb .pl{stroke-dasharray:60;animation:hbbpulse 3s ease-in-out infinite}
+@keyframes hbbspin{to{transform:rotate(360deg)}}@keyframes hbbpulse{0%{stroke-dashoffset:60}45%,100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#hbb .orb,#hbb .pl{animation:none}}
 #hbt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:100000;display:none;gap:4px;width:min(320px,calc(100% - 32px));padding:5px;border-radius:30px;background:#fff;border:1px solid #d5dde8;box-shadow:0 12px 30px -10px #0008}
 #hbt button{flex:1;border:0;border-radius:24px;padding:12px;background:none;color:#42526b;font:700 14px system-ui,sans-serif}
 #hbt button[aria-selected=true]{background:#14417f;color:#fff}
 #alb{display:none!important}#hbt{z-index:100015!important}
 #wxp,#ahp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 </style>
-<button id="hbb" type="button">Mausam aur Health</button>
+<button id="hbb" type="button" aria-label="Mausam, Health aur Alarm"><svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="hbbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563a8"/><stop offset=".55" stop-color="#1b2a63"/><stop offset="1" stop-color="#0e1533"/></linearGradient><linearGradient id="hbbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#8b7cf6"/><stop offset="1" stop-color="#38d6c8"/></linearGradient></defs>
+<circle cx="32" cy="32" r="30" fill="url(#hbbg)" stroke="url(#hbbr)" stroke-width="2.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 33a10 10 0 0 1 20 0" stroke="#ffd45e" stroke-width="3.5"/>
+<path d="M32 13v4M18.500 19.500l3 3M45.500 19.500l-3 3" stroke="#ffd45e" stroke-width="3"/>
+<path class="pl" d="M13 40h11l4-7 6 15 4.500-8H51" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="orb"><circle cx="32" cy="2.500" r="2.500" fill="#7ff5e8"/></g>
+</svg></button>
 <nav id="hbt" role="tablist"><button type="button" role="tab" data-t="wx">Mausam</button><button type="button" role="tab" data-t="ah">Health</button><button type="button" role="tab" data-t="al">Alarm</button></nav>
 <script>
 (function(){
@@ -5287,7 +5300,6 @@ function sync(){var w=$('wxp').style.display==='block',h=$('ahp').style.display=
  try{u=localStorage.getItem('acct_user')}catch(e){}
  tabs[1].style.display=hasH()?'':'none';
  bar.style.display=w||h||a?'flex':'none';btn.style.display=u&&!w&&!h&&!a?'block':'none';
- var bt=hasH()?'Mausam · Health · Alarm':'Mausam · Alarm';if(btn.textContent!==bt)btn.textContent=bt;
  tabs.forEach(function(x){x.setAttribute('aria-selected',x.dataset.t===(a?'al':h?'ah':'wx'))})}
 btn.onclick=function(){open(last)};
 tabs.forEach(function(x){x.onclick=function(){open(x.dataset.t)}});
@@ -5386,55 +5398,49 @@ window.__wxshow=function(c,h,s,info){
  if(tip&&tip.previousElementSibling&&tip.innerHTML.indexOf('<br>')>=0)tip.innerHTML=tip.innerHTML.split('<br>').map(function(t){return '<div class="wxtip">'+t+'</div>'}).join('')}
 })();
 </script>
-<style id="hbcard">
-#hbb{width:min(310px,calc(100% - 28px));padding:16px 18px 14px!important;border-radius:22px!important;text-align:left;background:linear-gradient(150deg,#1d4f91,#12294d 55%,#0d1a33)!important;border:1px solid #ffffff26!important;box-shadow:0 18px 36px -16px #0b1730cc!important;font-family:'Sora',system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
-#hbb:active{transform:scale(.98)}#hbb span{display:block}
-#hbb .top{display:flex;align-items:center;gap:12px}#hbb .ic{font-size:38px;line-height:1}
-#hbb .tp{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}
-#hbb .ds{font-size:13px;font-weight:600;line-height:1.4}#hbb small{display:block;font-size:11px;font-weight:500;color:#a9bfe0}
-#hbb .st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:12px;border-top:1px solid #ffffff1f}
-#hbb .st>span+span{border-left:1px solid #ffffff1f;padding-left:14px}#hbb .st b{display:block;font-size:16px;margin-top:3px;white-space:nowrap}
-</style>
-<script>
-(function(){
-var b=document.getElementById('hbb'),wx='⛅ Mausam dekhein',at=0,busy=false,key='';
-function txt(i){var e=document.getElementById(i),t=e?e.textContent.trim():'';return t&&t!=='–'?t:''}
-function draw(){
- if(!b.querySelector('.top'))b.innerHTML='<span class="top"><span class="ic"></span><span class="tp"></span><span class="ds"></span></span><span class="st">'+['Kadam','Dil (bpm)','Neend'].map(function(n){return '<span><small>'+n+'</small><b></b></span>'}).join('')+'</span>';
- var q=function(x){return b.querySelector(x)},w=wx.split(' ');
- q('.ic').textContent=w[0];q('.tp').textContent=w.length>2?w[1]:'';
- q('.ds').textContent=w.length>2?w.slice(2).join(' '):'Mausam dekhein';
- var city='';try{city=JSON.parse(localStorage.getItem('wx_place')).name.split(',')[0]}catch(e){}
- if(city){var sm=document.createElement('small');sm.textContent=city;q('.ds').appendChild(sm)}
- var v=[txt('ahs'),txt('ahh').replace(' bpm',''),txt('ahl')];
- [].forEach.call(b.querySelectorAll('.st b'),function(e,i){e.textContent=v[i]||'–'})}
-function load(){
- var p;try{p=JSON.parse(localStorage.getItem('wx_place'))}catch(e){}
- if(!p||busy)return;var k=p.lat+','+p.lon;if(k===key&&Date.now()-at<900000)return;busy=true;
- fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&current=temperature_2m,weather_code,is_day').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  var c=d.current,n=c.weather_code,w=n===0?[c.is_day?'☀️':'🌙','Saaf']:n<4?['⛅','Baadal']:n<50?['🌫️','Kohra']:n<70||(n>79&&n<85)?['🌧️','Baarish']:n<90?['❄️','Barf']:['⛈️','Toofan'];
-  wx=w[0]+' '+Math.round(c.temperature_2m)+'° '+w[1];key=k;at=Date.now();draw()}).catch(function(){}).then(function(){busy=false})}
-draw();load();setInterval(function(){draw();load()},3000);
-})();
-</script>
 <style id="alcss">
-#alb{position:fixed;left:14px;bottom:calc(232px + env(safe-area-inset-bottom,0px));z-index:99991;border:0;border-radius:24px;padding:12px 18px;font:700 14px system-ui;color:#1b1035;background:linear-gradient(135deg,#ffd36e,#ff7a7a);box-shadow:0 10px 24px -10px #ff7a7a}
-#alp,#alr{position:fixed;inset:0;z-index:100010;display:none;overflow:auto;box-sizing:border-box;color:#f4f6ff;font-family:'Sora',system-ui,sans-serif;background:radial-gradient(120% 60% at 50% 0,#24407a,#0e1730 55%,#080c18);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(100px + env(safe-area-inset-bottom,0px))}
-#alr{z-index:100020;text-align:center;background:linear-gradient(170deg,#f59e6b,#5b3a8e 45%,#0c1022)}
-#alp *,#alr *{box-sizing:border-box}#alp>*,#alr>*{max-width:460px;margin-left:auto;margin-right:auto}
-#alp button,#alr button,#alp input,#alp select{font:600 15px system-ui,sans-serif;color:#fff;background:#ffffff14;border:1px solid #ffffff24;border-radius:14px;padding:12px}
-#alp select option{color:#000}#alp small{display:block;color:#a9b4d6;line-height:1.5}
-#alp h2{font-size:24px;margin:0}#alp .top{display:flex;justify-content:space-between;align-items:center;gap:10px}#alp #alx{width:44px;height:44px;padding:0;border-radius:50%}
-#alp .c{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:22px;padding:16px;margin-top:14px}
-#alp .hero{text-align:center;background:linear-gradient(135deg,#ffffff1f,#ffffff08);padding:22px 16px}#alp .hero strong{display:block;font-size:44px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
-#alp .it{display:flex;align-items:center;gap:10px}#alp .it>div{flex:1}#alp .it b{font-size:30px;font-variant-numeric:tabular-nums}#alp .it.off b{opacity:.4}
-#alp .sw{width:54px;height:32px;padding:3px;border-radius:99px}#alp .sw i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}#alp .sw[aria-checked=true]{background:#f5a524}#alp .sw[aria-checked=true] i{transform:translateX(22px)}
-#alp label{display:block;font-size:12px;color:#a9b4d6;margin-top:12px}#alp label>*{display:block;width:100%;margin-top:5px}#alp #alt{font-size:38px;text-align:center;color-scheme:dark}
-#alp .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#alp .go{width:100%;margin-top:14px;padding:15px;border:0;color:#201400;background:linear-gradient(135deg,#ffd166,#f59e42)}
-#alr .clk{font-size:68px;font-weight:800;margin-top:20px;animation:alp 1s ease-in-out infinite}@keyframes alp{50%{transform:scale(1.07)}}
-#alr .q{font-size:40px;font-weight:800;margin:24px 0 14px}
-#alr .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#alr .pad button{font-size:24px;padding:16px}#alr .pad button.on{background:#22d3ee}
+#alb{position:fixed;left:14px;bottom:calc(232px + env(safe-area-inset-bottom,0px));z-index:99991}
+#alp,#alr{position:fixed;inset:0;z-index:100010;display:none;overflow:auto;box-sizing:border-box;color:#f2f4ff;font-family:'Sora',system-ui,sans-serif;background:radial-gradient(90% 45% at 50% -5%,#312e6b,transparent 70%),#0a0d1c;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(100px + env(safe-area-inset-bottom,0px))}
+#alr{z-index:100020;text-align:center;padding-bottom:32px}
+#alp *,#alr *{box-sizing:border-box}#alp>*,#alr>*{max-width:440px;margin-left:auto;margin-right:auto}
+#alp button,#alr button,#alp select,#alp input{font:600 14px 'Sora',system-ui,sans-serif;color:#f2f4ff;background:#171c34;border:1px solid #2a3154;border-radius:14px;padding:12px;margin-top:0;cursor:pointer}
+#alp svg,#alr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#alp small,#alr small{display:block;font-size:12px;font-weight:500;color:#98a2c8;line-height:1.5}
+#alp h2{font-size:21px;font-weight:700;margin:0;letter-spacing:-.02em}#alp h3{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#98a2c8;margin:24px auto 10px}
+#alp .al-top{display:flex;justify-content:space-between;align-items:center}
+#alp #alx{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center}
+#alp .al-next{margin-top:18px;padding:24px 20px;text-align:center;border-radius:26px;border:1px solid #3b3f7a;background:linear-gradient(160deg,#242a63,#141936)}
+#alp .al-next strong{display:block;font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1.15;margin:6px 0;font-variant-numeric:tabular-nums}
+#alp .al-next strong small,#alp .al-row b small{display:inline;font-size:15px;margin-left:5px;letter-spacing:0}
+#alp .al-pill{display:inline-block;margin:4px 0 10px;padding:6px 14px;border-radius:99px;background:#ffffff14;font-size:12px;font-weight:600}
+#alp .al-row{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:10px;border-radius:20px;background:#12162b;border:1px solid #232a4a}
+#alp .al-row>div{flex:1;min-width:0}#alp .al-row b{display:block;font-size:29px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#alp .al-row.off b{color:#6b7398}
+#alp .al-sw{width:50px;height:30px;padding:2px;border-radius:99px}#alp .al-sw i{display:block;width:24px;height:24px;border-radius:50%;background:#8a93b8;transition:transform .2s}
+#alp .al-sw[aria-checked=true]{background:#6d5df6;border-color:#6d5df6}#alp .al-sw[aria-checked=true] i{background:#fff;transform:translateX(20px)}
+#alp .al-del{width:38px;height:38px;padding:0;display:grid;place-items:center;background:none;border:0;color:#7d86ad}
+#alp .al-card{padding:18px;border-radius:24px;background:#12162b;border:1px solid #232a4a}
+#alp #alt{display:block;width:100%;height:76px;text-align:center;font-size:36px;font-weight:700;color-scheme:dark;background:#0c1022}
+#alp .al-lab{font-size:12px;font-weight:600;color:#98a2c8;margin:18px 0 8px}
+#alp .al-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#alp .al-grid button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px;font-size:11.5px}
+#alp .al-seg{display:flex;gap:6px}#alp .al-seg button{flex:1;padding:11px 0}
+#alp button[aria-pressed=true]{background:#2b2766;border-color:#8b7cf6;color:#fff;box-shadow:0 0 0 1px #8b7cf6 inset}
+#alp select{display:block;width:100%}#alp select option{color:#000}
+#alp .al-file{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:12px;border:1px dashed #39416d;border-radius:14px;font-size:13px;color:#c3cae8}
+#alp .al-main,#alr .al-main{display:block;width:100%;margin-top:18px;padding:16px;font-size:15px;font-weight:700;border:0;border-radius:16px;background:linear-gradient(135deg,#7c6cf8,#4f46e5)}
+#alp .al-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#alp .al-two button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;padding:13px 4px;white-space:nowrap}
+#alr .al-clk{font-size:64px;font-weight:700;letter-spacing:-.04em;margin-top:12px;font-variant-numeric:tabular-nums}
+#alr .al-q{font-size:38px;font-weight:700;margin:18px auto 10px}
+#alr .al-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}#alr .al-pad button{font-size:24px;padding:16px;min-height:62px}#alr .al-pad button.on{background:#22d3ee}
+#alr .al-ring{position:relative;width:230px;height:230px;margin:22px auto 14px}#alr .al-ring svg{width:100%;height:100%;transform:rotate(-90deg);stroke-width:9}
+#alr .al-ring circle{stroke:#232a4a}#alr .al-ring circle+circle{stroke:#38d6c8;stroke-dasharray:327;transition:stroke-dashoffset .3s}
+#alr .al-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}#alr .al-ring b{font-size:64px;font-weight:700;line-height:1.1}
+#alr .al-wake{margin-top:14vh;padding:22px;border-radius:26px;background:#fff;color:#111633}#alr .al-wake b{display:block;font-size:17px}#alr .al-wake .al-clk{margin:14px 0 6px}
+#alr .al-wake .al-main{background:#e5374b}
+#alr #alq{margin-top:22px}
+body:has(#alp[style*="block"]) #hbt{background:#161b33;border-color:#2a3154}
+body:has(#alp[style*="block"]) #hbt button{color:#98a2c8}body:has(#alp[style*="block"]) #hbt button[aria-selected=true]{background:#5b4ee8;color:#fff}
 </style>
 <button id="alb" type="button">⏰ Alarm</button>
 <section id="alp"></section><section id="alr" role="alertdialog" aria-label="Alarm"></section>
@@ -5443,7 +5449,7 @@ draw();load();setInterval(function(){draw();load()},3000);
 function $(i){return document.getElementById(i)}
 function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check=null,song=null,sleep=null;
+var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check=null,song=null;
 var tones={siren:['Siren','sawtooth',[600,900,1200,900]],beep:['Tez Beep','square',[1000,0,1000,0]],bell:['Ghanti','triangle',[880,660,880,660]],soft:['Subah (halka)','sine',[523,659,784,1047]]};
 function db(mode,fn){var o=indexedDB.open('al_db',1);o.onupgradeneeded=function(){o.result.createObjectStore('s')};o.onsuccess=function(){fn(o.result.transaction('s',mode).objectStore('s'))}}
 var N=window.WebToApk&&window.WebToApk.scheduleNotificationEx&&window.WebToApk.getAlarmSupport?window.WebToApk:null;
@@ -5462,49 +5468,73 @@ document.addEventListener('click',unlock);
 function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){var f=t[2][i++%4];if(!f||!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
 function play(k){quiet();unlock();if(k==='song'&&song){audio=new Audio(URL.createObjectURL(song));audio.loop=true;audio.play().catch(function(){timer=tone('siren')})}else timer=tone(k);if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
 function quiet(){clearInterval(timer);if(audio){audio.pause();audio=null}}
-function opt(o){return Object.keys(o).map(function(k){return '<option value="'+k+'">'+o[k]+'</option>'}).join('')}
+function opt(o,sel){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+o[k]+'</option>'}).join('')}
+function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
+var IC={walk:'<circle cx="13" cy="4" r="2"/><path d="M9 21l3-6-2-3 1-5 3 3 3 1M11 7L7 9l-1 4M13 15l2 6"/>',
+ math:'<path d="M5 8h6M8 5v6M14 8h5M5 16l5 5M10 16l-5 5M14 16h5M14 20h5"/>',
+ mem:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ shake:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>'};
+var NAMES={walk:'Step chalo',math:'Ganit',mem:'Yaad rakho',shake:'Hilao'},STEPS=[10,20,30,50,100];
+var F={t:'06:00',m:'walk',l:1,n:30,s:'siren'};
+function f12(t){var p=t.split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+'<small>'+(h<12?'AM':'PM')+'</small>'}
+function about(a){return 'Rozana · '+(a.m==='walk'?(a.n||30)+' step':NAMES[a.m])}
 function render(){
  var s={};Object.keys(tones).forEach(function(k){s[k]=tones[k][0]});s.song='Mera gaana';
- var logs=load('al_noise');
- function f12(t){var p=t.split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+' <small style="display:inline">'+(h<12?'AM':'PM')+'</small>'}
  var d=new Date(),now=d.getHours()*60+d.getMinutes(),next=null,left=1441;
  list.forEach(function(a){if(!a.on)return;var p=a.t.split(':'),m=(p[0]*60+ +p[1]-now+1440)%1440||1440;if(m<left){left=m;next=a}});
  var note=!N?'Alarm tabhi bajega jab app khuli aur screen on ho. Zaroori din phone ka alarm bhi lagayein.':N.getAlarmSupport()==='ready'?'App band ho tab bhi alarm bajega.':'Alarm ke liye phone me permission dein, phir yeh panel dobara kholein.';
- P.innerHTML='<div class="top"><h2>⏰ Jaago AdiHub</h2><button id="alx" aria-label="Band karein">✕</button></div>'+
- '<div class="c hero">'+(next?'<small>Agla alarm</small><strong>'+f12(next.t)+'</strong><small>'+Math.floor(left/60)+' ghante '+(left%60)+' min baad</small>':'<strong>😴</strong><small>Koi alarm chalu nahi</small>')+'<small style="margin-top:10px">'+note+'</small></div>'+
- list.map(function(a,i){return '<div class="c it'+(a.on?'':' off')+'"><div><b>'+f12(a.t)+'</b><small>Rozana · '+({math:'Ganit',mem:'Yaad rakho',shake:'Hilao'})[a.m]+'</small></div><button class="sw" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm chalu ya band" data-on="'+i+'"><i></i></button><button data-del="'+i+'" aria-label="Hatayein">🗑</button></div>'}).join('')+
- '<div class="c"><b>Naya alarm</b><label>Samay<input type="time" id="alt" value="06:00"></label><div class="two"><label>Mission<select id="alm">'+opt({math:'🧮 Ganit',mem:'🧠 Yaad rakho',shake:'📳 Hilao'})+'</select></label><label>Mushkil<select id="all">'+opt({1:'Aasaan',2:'Medium',3:'Mushkil'})+'</select></label></div><label>Awaaz (app khuli ho tab)<select id="als">'+opt(s)+'</select></label><label>Apna gaana<input type="file" id="alf" accept="audio/*"></label><button class="go" id="aladd">Alarm lagayein</button><div class="two" style="margin-top:10px"><button id="altest">🔊 Awaaz sunein</button><button id="altry">🎯 Mission try</button></div></div>'+
- '<div class="c"><b>🌙 Raat ki awaazein</b><small>Mic se tez awaaz (jaise kharrate) ka samay note hota hai. Ye neend ya kharrate ki jaanch nahi hai. Screen on aur charger laga rakhein.</small><button class="go" id="alsl">'+(sleep?'Rokein':'Sona shuru')+'</button><small style="margin-top:8px">'+(logs.length?logs.slice(-8).join(', '):'Koi record nahi')+'</small></div>';
+ var walk=F.m==='walk';
+ function pick(key,v,label){return '<button type="button" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(F[key]==v)+'">'+label+'</button>'}
+ P.innerHTML='<div class="al-top"><h2>Jaago AdiHub</h2><button id="alx" aria-label="Band karein">'+ico('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'+
+ '<div class="al-next">'+(next?'<small>Agla alarm</small><strong>'+f12(next.t)+'</strong><span class="al-pill">'+Math.floor(left/60)+' ghante '+(left%60)+' min baad</span>':'<strong>--:--</strong><span class="al-pill">Koi alarm chalu nahi</span>')+'<small>'+note+'</small></div>'+
+ (list.length?'<h3>Aapke alarm</h3>':'')+
+ list.map(function(a,i){return '<div class="al-row'+(a.on?'':' off')+'"><div><b>'+f12(a.t)+'</b><small>'+about(a)+'</small></div><button class="al-sw" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm chalu ya band" data-on="'+i+'"><i></i></button><button class="al-del" data-del="'+i+'" aria-label="Hatayein">'+ico('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')+'</button></div>'}).join('')+
+ '<h3>Naya alarm</h3><div class="al-card"><input type="time" id="alt" aria-label="Samay" value="'+F.t+'">'+
+ '<div class="al-lab">Band karne ka mission</div><div class="al-grid">'+Object.keys(NAMES).map(function(k){return pick('m',k,ico(IC[k])+NAMES[k])}).join('')+'</div>'+
+ '<div class="al-lab">'+(walk?'Kitne step chalne hain':'Mushkil')+'</div><div class="al-seg">'+(walk?STEPS.map(function(n){return pick('n',n,n)}):['Aasaan','Medium','Mushkil'].map(function(n,i){return pick('l',i+1,n)})).join('')+'</div>'+
+ '<div class="al-lab">Awaaz (app khuli ho tab)</div><select id="als">'+opt(s,F.s)+'</select><label class="al-file">'+ico('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')+'<span>Apna gaana chunein</span><input type="file" id="alf" accept="audio/*" hidden></label>'+
+ '<button class="al-main" id="aladd">Alarm lagayein</button><div class="al-two"><button id="altest">'+ico('<path d="M4 9v6h4l5 4V5L8 9H4zM17 9a5 5 0 010 6"/>')+'Awaaz sunein</button><button id="altry">'+ico('<path d="M7 4l13 8-13 8z"/>')+'Mission try</button></div></div>';
  $('alx').onclick=function(){P.style.display='none'};
- $('alf').onchange=function(){var f=this.files[0];if(!f)return;song=f;db('readwrite',function(st){st.put(f,'song')});$('als').value='song'};
- $('altest').onclick=function(){play($('als').value);setTimeout(function(){if(!ringing)quiet()},3000)};
- function form(){return{t:$('alt').value,m:$('alm').value,l:+$('all').value,s:$('als').value,on:true}}
+ $('alt').onchange=function(){F.t=this.value};$('als').onchange=function(){F.s=this.value};
+ $('alf').onchange=function(){var f=this.files[0];if(!f)return;song=f;db('readwrite',function(st){st.put(f,'song')});F.s='song';render()};
+ $('altest').onclick=function(){play(F.s);setTimeout(function(){if(!ringing)quiet()},3000)};
+ function form(){return{t:$('alt').value,m:F.m,l:+F.l,n:+F.n,s:F.s,on:true}}
  $('aladd').onclick=function(){var a=form();if(!a.t)return;list.push(a);save('al_list',list);sync(true);render()};
  $('altry').onclick=function(){ring(form(),true)};
- $('alsl').onclick=night;
+ P.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){F.t=$('alt').value;F[b.dataset.k]=b.dataset.v;var y=P.scrollTop;render();P.scrollTop=y}});
  P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;save('al_list',list);sync(true);render()}});
  P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(N&&x.id){hush(x);N.cancelNotification(x.id)}save('al_list',list);render()}})}
-function night(){
- if(sleep){clearInterval(sleep.i);sleep.st.getTracks().forEach(function(t){t.stop()});sleep=null;render();return}
- unlock();navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var an=ac.createAnalyser(),d=new Uint8Array(an.fftSize),last=0;ac.createMediaStreamSource(st).connect(an);save('al_noise',[]);
-  if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
-  sleep={st:st,i:setInterval(function(){an.getByteTimeDomainData(d);var m=0;d.forEach(function(v){m=Math.max(m,Math.abs(v-128))});if(m>30&&!ringing&&Date.now()-last>60000){last=Date.now();var x=load('al_noise');x.push(new Date().toTimeString().slice(0,5));save('al_noise',x.slice(-50))}},500)};render()}).catch(function(){alert('Mic ki permission nahi mili.')})}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
-function ring(a,demo){ringing={a:a,demo:demo,left:3};R.style.display='block';R.innerHTML='<div class="clk">'+new Date().toTimeString().slice(0,5)+'</div><p>Uthiye! Mission poora karke hi alarm band hoga.</p><div id="alms"></div>'+(demo?'<button id="alq">Practice band karein</button>':'');play(a.s);if(demo)$('alq').onclick=done;({math:math,mem:mem,shake:shake})[a.m]()}
+function hhmm(){return new Date().toTimeString().slice(0,5)}
+function keep(v){try{v?localStorage.setItem('al_ring',JSON.stringify(v)):localStorage.removeItem('al_ring')}catch(e){}}
+function ring(a,demo){ringing={a:a,demo:demo,left:3};if(!demo)keep({a:a,at:Date.now()});
+ R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>Mission poora karke hi alarm band hoga</small><div id="alms"></div>'+(demo?'<button id="alq">Practice band karein</button>':'');
+ play(a.s);if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
+ if(demo)$('alq').onclick=done;({walk:walk,math:math,mem:mem,shake:shake})[a.m]()}
+function walk(){var me=ringing,need=+me.a.n||30,n=0,last=0,avg=9.8,up=false,seen=false,m=$('alms');
+ m.innerHTML='<div class="al-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="alarc" cx="60" cy="60" r="52" style="stroke-dashoffset:327"/></svg><div><b id="aln">'+need+'</b><small>step baaki</small></div></div><p>Phone haath mein lekar chaliye</p>';
+ window.ondevicemotion=function(e){var g=e.accelerationIncludingGravity;if(ringing!==me){return}if(!g||g.x===null)return;seen=true;
+  avg=avg*.6+Math.hypot(g.x,g.y,g.z)*.4;
+  if(!up&&avg>11){up=true;if(Date.now()-last>350){last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);$('alarc').style.strokeDashoffset=327*(1-Math.min(1,n/need));if(n>=need){window.ondevicemotion=null;done()}}}
+  else if(up&&avg<10.2)up=false};
+ /* sensor hi na ho to alarm atke nahi */
+ setTimeout(function(){if(ringing===me&&!seen){window.ondevicemotion=null;me.a={m:'math',l:me.a.l,s:me.a.s};math()}},6000)}
 function math(){var l=ringing.a.l,op=['+','−','×'][rnd(0,2)],x=rnd(3,[20,60,150][l-1]),y=rnd(2,[15,50,99][l-1]);if(op==='×'){x=rnd(2,6*l);y=rnd(2,9)}if(op==='−'&&y>x){var t=x;x=y;y=t}
  var ans=op==='+'?x+y:op==='−'?x-y:x*y,v='',m=$('alms');
- m.innerHTML='<div class="q">'+x+' '+op+' '+y+'</div><div class="q" id="alv">?</div><small>'+ringing.left+' sawaal baaki</small><div class="pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(function(k){return '<button>'+k+'</button>'}).join('')+'</div>';
+ m.innerHTML='<div class="al-q">'+x+' '+op+' '+y+'</div><div class="al-q" id="alv">?</div><small>'+ringing.left+' sawaal baaki</small><div class="al-pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(function(k){return '<button>'+k+'</button>'}).join('')+'</div>';
  m.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.textContent;if(k==='✓'){if(v!==''&&+v===ans&&--ringing.left<1)done();else math();return}v=k==='⌫'?v.slice(0,-1):(v+k).slice(0,5);$('alv').textContent=v||'?'}})}
 function mem(){var n=2+ringing.a.l*2,set=[],got=0,open=false,m=$('alms');while(set.length<n){var r=rnd(0,11);if(set.indexOf(r)<0)set.push(r)}
- m.innerHTML='<p>Neele tiles yaad rakhiye</p><div class="pad">'+Array(13).join('<button>&nbsp;</button>')+'</div>';var t=m.querySelectorAll('button');set.forEach(function(i){t[i].className='on'});
+ m.innerHTML='<p>Neele tiles yaad rakhiye</p><div class="al-pad">'+Array(13).join('<button>&nbsp;</button>')+'</div>';var t=m.querySelectorAll('button');set.forEach(function(i){t[i].className='on'});
  setTimeout(function(){set.forEach(function(i){t[i].className=''});open=true},2500);
  t.forEach(function(b,i){b.onclick=function(){if(!open||b.className)return;if(set.indexOf(i)<0){mem();return}b.className='on';if(++got===n)done()}})}
-function shake(){var need=ringing.a.l*20,n=0,last=0,me=ringing,m=$('alms');m.innerHTML='<div class="q" id="aln">'+need+'</div><p>Zor se hilaiye</p>';
+function shake(){var need=ringing.a.l*20,n=0,last=0,me=ringing,m=$('alms');m.innerHTML='<div class="al-q" id="aln">'+need+'</div><p>Zor se hilaiye</p>';
  var fb=setTimeout(function(){if(ringing===me&&!n){me.a={m:'math',l:me.a.l,s:me.a.s};math()}},8000);
  window.ondevicemotion=function(e){var g=e.accelerationIncludingGravity;if(ringing!==me||!g||Math.hypot(g.x,g.y,g.z)<18||Date.now()-last<250)return;last=Date.now();n++;clearTimeout(fb);if($('aln'))$('aln').textContent=need-n;if(n>=need){window.ondevicemotion=null;done()}}}
-function done(){var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo)check={a:r.a,at:Date.now()+300000}}
-function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<p>Jaag gaye?</p><div class="clk" id="alc">100</div><button id="aly">Haan, main jaag gaya</button>';play('beep');setTimeout(quiet,4000);
+function done(){var r=ringing;ringing=null;window.ondevicemotion=null;quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
+function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
  var i=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
+/* app band karke alarm se bacha na ja sake */
+setTimeout(function(){var p;try{p=JSON.parse(localStorage.getItem('al_ring'))}catch(e){}if(p&&!ringing&&Date.now()-p.at<1800000)ring(p.a)},1500);
 setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d.toDateString();
  $('alb').style.display=localStorage.getItem('acct_user')?'block':'none';
  if(N&&document.hidden)return;
