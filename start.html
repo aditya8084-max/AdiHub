@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdiHub</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#02081e">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#02081e;font-family:sans-serif}img{width:160px}a{color:#00baff;font-size:22px}</style>
+</head>
+<body>
+<img src="icon-512.png" alt="AdiHub">
+<a href="index.html">Open AdiHub</a>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw1.js').catch(function(){});
+if(matchMedia('(display-mode: standalone)').matches)location.replace('index.html');
+</script>
+</body>
+</html>
