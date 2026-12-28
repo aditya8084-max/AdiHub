@@ -915,7 +915,7 @@ body button[onclick="adiFeedback()"]::after{content:"Rating aur feedback dein";f
 <div class="wrap">
  <div class="brandbar"><span class="bmk"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="url(#amB)"/><path d="M14 35 24 12l10 23" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 27.6h10.8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="36.5" cy="11.5" r="3" fill="#fde047"/></svg></span><span class="bw"><b>AdiHub</b><small>Padhai · Games · Tools</small></span></div>
  <button class="acc" id="acb" type="button" hidden aria-label="My account"><span class="av" id="acv">A</span><span><b id="acn">Name</b><small id="acu">@user</small></span><span class="chg">Profile ›</span></button>
- <div class="hd"><label class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search apps, exams, games…" autocomplete="off" aria-label="Search"></label><button class="ib" id="th" type="button" aria-label="Theme badlo">🌗</button></div>
+ <div class="hd"><label class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search karo…" autocomplete="off" aria-label="Search"></label><button class="ib" id="th" type="button" aria-label="Theme badlo">🌗</button></div>
  <button class="gl" id="gl" type="button" aria-label="Section badlo"><span class="gi" id="gi">🏛️</span><span><small>Active section</small><b id="gn">SSC</b></span><span class="chg">Change ›</span></button>
  <div id="calcq" hidden></div>
  <div class="tl" id="tl"></div>
@@ -4980,7 +4980,16 @@ window.AdiChess=()=>{setTimeout(()=>{if(G('chx'))window.AL?.open(layer)},150);lo
 #ahw i,#ahw .hit i{width:18px;border-radius:5px 5px 2px 2px;background:#2b4f8f}#ahw .hit i{background:#22c3ee}
 #ahb{background:#1769e0;box-shadow:0 4px 14px #0008;border:0}
 </style>
-<button id="ahb">Health</button>
+<style>
+#ahb{width:48px;height:48px;padding:0!important;border-radius:50%!important;background:linear-gradient(135deg,#f43f5e,#ec4899)!important;box-shadow:0 8px 20px -6px #f43f5ecc!important;border:1px solid #ffffff40!important}
+#ahb svg{display:block;margin:auto}
+.gl{border-radius:24px!important;padding-top:14px!important;padding-bottom:14px!important;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 30px -18px #6366f1!important}
+.tl{gap:10px!important}
+.tl button{border-radius:22px!important;box-shadow:inset 0 1px 0 #ffffff1f,0 12px 22px -16px var(--a)!important}
+.sec{font-size:26px!important}
+.bc{border-radius:28px!important;box-shadow:0 22px 40px -26px #000c,0 0 0 1px #ffffff12!important}
+</style>
+<button id="ahb" type="button" aria-label="Health" title="Health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12H8l2-3 3 6 2-3h5.5"/></svg></button>
 <section id="ahp">
 <header><div><h2>Health summary</h2><small id="ahdate"></small></div><button id="ahx" aria-label="Band karein">✕</button></header>
 <div class="ahh0"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="#22c3ee" opacity=".16"/><circle id="ar1" class="p" cx="100" cy="100" r="88" pathLength="100" style="color:#22c3ee"/><circle cx="100" cy="100" r="68" stroke="#4ade9a" opacity=".16"/><circle id="ar2" class="p" cx="100" cy="100" r="68" pathLength="100" style="color:#4ade9a"/><circle cx="100" cy="100" r="48" stroke="#f5a742" opacity=".16"/><circle id="ar3" class="p" cx="100" cy="100" r="48" pathLength="100" style="color:#f5a742"/></svg><div class="ahc0"><span id="ahs">–</span><span id="ahg">kadam</span></div></div>
@@ -4989,8 +4998,13 @@ window.AdiChess=()=>{setTimeout(()=>{if(G('chx'))window.AL?.open(layer)},150);lo
 <div class="ahg2"><div class="ahcard">Heart rate<b id="ahh">–</b><svg viewBox="0 0 120 36" preserveAspectRatio="none"><path id="ahecg" d="M0 20H28L34 20 39 6 46 32 52 14 57 20H84L89 12 95 27 100 20H120"/></svg></div>
 <div class="ahcard">Neend<b id="ahl">–</b><svg viewBox="0 0 120 36" preserveAspectRatio="none"><path fill="#7b5cff" opacity=".7" d="M0 36V18Q15 4 30 18T60 18 90 18 120 18V36Z"/></svg></div></div>
 <div class="ahcard" style="margin-top:12px">Pichhle 7 din · <span id="ahavg"></span><div id="ahw"></div></div>
+<div class="ahg2" style="margin-top:12px"><div class="ahcard">Weight<b id="ahwt">–</b></div><div class="ahcard">Exercise (aaj)<b id="ahex">–</b></div></div>
+<div class="ahcard" style="margin-top:12px">Data add karein
+<select id="ahty" aria-label="Data type" style="width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2b4f8f;background:#0f172b;color:#fff;font-size:16px"><option value="steps">Steps (kadam)</option><option value="distance">Distance (km)</option><option value="calories">Active calories (kcal)</option><option value="heartRate">Heart rate (bpm)</option><option value="sleep">Sleep (ghante)</option><option value="weight">Weight (kg)</option><option value="exercise">Exercise (minute)</option></select>
+<input id="ahval" type="number" inputmode="decimal" placeholder="Value likhein" aria-label="Value" style="width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2b4f8f;background:#0f172b;color:#fff;font-size:16px">
+<button id="ahsave" style="width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2b4f8f;background:#0f172b;color:#fff;font-size:16px">Save</button><small id="ahmsg"></small></div>
 <p style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button id="ahr2">Refresh</button><button id="aht">Goal badlein</button></p>
-<small style="color:#8fb4e8">Ye data Health Connect se padha jata hai. AdiHub ise save ya upload nahi karta. Ye medical salah nahi hai.</small>
+<small style="color:#8fb4e8">Ye data Health Connect se padha jata hai. AdiHub ise upload nahi karta; sirf aapka add kiya data Health Connect me save hota hai. Ye medical salah nahi hai.</small>
 </section>
 <script>
 (function(){
@@ -5024,12 +5038,30 @@ async function load(){
   var max=Math.max.apply(null,v.concat(1));
   $('ahavg').textContent='Ausat '+Math.round(v.reduce(function(a,b){return a+b},0)/7).toLocaleString('en-IN')+' kadam';
   $('ahw').innerHTML=v.map(function(c,i){return '<div'+(c>=g?' class="hit"':'')+'>'+c+'<i style="height:'+Math.round(c/max*90)+'px"></i>'+days[i].d.toLocaleDateString('en-IN',{weekday:'short'})+'</div>'}).join('');
+  var wt=null,ex=null;
+  try{var q=await H().requestPermissions({read:['weight','exercise']});if(q.ok){var y=new Date(now-90*864e5);wt=await get('weight',y,now);ex=await get('exercise',d0,now)}}catch(e){}
+  $('ahwt').textContent=wt&&wt.avg?wt.avg.toFixed(1)+' kg':'–';
+  $('ahex').textContent=ex&&ex.minutes?Math.round(ex.minutes)+' min':'–';
   n.textContent=st===null?'Data nahi mila. Health Connect ki permission check karein.':'';
  }catch(e){n.textContent='Data load nahi hua. Refresh dabayein.'}finally{busy=false}
 }
 $('ahb').onclick=function(){$('ahdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});$('ahp').style.display='block';load()};
 $('ahx').onclick=function(){$('ahp').style.display='none'};
 $('ahr2').onclick=load;
+$('ahsave').onclick=async function(){
+ var t=$('ahty').value,v=+$('ahval').value,m=$('ahmsg'),btn=this;
+ if(!(v>0)||(t==='sleep'&&v>24)||(t==='exercise'&&v>1440)){m.textContent='Sahi value likhein.';return}
+ var end=new Date(),len=t==='sleep'?v*36e5:t==='exercise'?v*6e4:6e4,rec={start:new Date(end-len),end:end};
+ var key={steps:'count',distance:'meters',calories:'kilocalories',heartRate:'bpm',weight:'kilograms'}[t];
+ if(key)rec[key]=t==='distance'?v*1000:t==='steps'?Math.round(v):v;
+ btn.disabled=true;m.textContent='Save ho raha hai…';
+ try{
+  var p=await H().requestPermissions({write:[t]});
+  if(!p.ok){m.textContent='Write permission nahi mili.';return}
+  var r=await H().write(t,rec);
+  if(r&&r.ok){m.textContent='Save ho gaya.';$('ahval').value='';load()}else m.textContent='Save nahi hua. '+(r&&r.error||'');
+ }catch(e){m.textContent='Save nahi hua: '+e.message}finally{btn.disabled=false}
+};
 $('aht').onclick=function(){var list=[4000,6000,8000,10000],g=list[(list.indexOf(goal())+1)%4];try{localStorage.setItem('ah_goal',g)}catch(e){}load()};
 })();
 </script>
