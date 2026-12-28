@@ -5432,6 +5432,7 @@ window.__wxshow=function(c,h,s,info){
 #alp .al-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#alp .al-two button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;padding:13px 4px;white-space:nowrap}
 #alr .al-clk{font-size:64px;font-weight:700;letter-spacing:-.04em;margin-top:12px;font-variant-numeric:tabular-nums}
 #alr .al-q{font-size:38px;font-weight:700;margin:18px auto 10px}
+#alr button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #alr .al-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}#alr .al-pad button{font-size:24px;padding:16px;min-height:62px}#alr .al-pad button.on{background:#22d3ee}
 #alr .al-ring{position:relative;width:230px;height:230px;margin:22px auto 14px}#alr .al-ring svg{width:100%;height:100%;transform:rotate(-90deg);stroke-width:9}
 #alr .al-ring circle{stroke:#232a4a}#alr .al-ring circle+circle{stroke:#38d6c8;stroke-dasharray:327;transition:stroke-dashoffset .3s}
@@ -5449,9 +5450,8 @@ body:has(#alp[style*="block"]) #hbt button{color:#98a2c8}body:has(#alp[style*="b
 function $(i){return document.getElementById(i)}
 function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check=null,song=null;
+var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check=null;
 var tones={siren:['Siren','sawtooth',[600,900,1200,900]],beep:['Tez Beep','square',[1000,0,1000,0]],bell:['Ghanti','triangle',[880,660,880,660]],soft:['Subah (halka)','sine',[523,659,784,1047]]};
-function db(mode,fn){var o=indexedDB.open('al_db',1);o.onupgradeneeded=function(){o.result.createObjectStore('s')};o.onsuccess=function(){fn(o.result.transaction('s',mode).objectStore('s'))}}
 var N=window.WebToApk&&window.WebToApk.scheduleNotificationEx&&window.WebToApk.getAlarmSupport?window.WebToApk:null;
 function aid(a){if(!a.id){a.id='al'+Date.now()+Math.floor(Math.random()*1000);save('al_list',list)}return a.id}
 function sync(ask){if(!N)return;var s=N.getAlarmSupport();
@@ -5462,24 +5462,21 @@ function sync(ask){if(!N)return;var s=N.getAlarmSupport();
 function hush(a){if(N&&a&&a.id&&N.isAlarmRinging&&N.isAlarmRinging(a.id))N.stopAlarm(a.id)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ringing)sync()});
 setTimeout(sync,1500);
-function getSong(){db('readonly',function(s){var r=s.get('song');r.onsuccess=function(){song=r.result||null}})}getSong();
 function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
 document.addEventListener('click',unlock);
 function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){var f=t[2][i++%4];if(!f||!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
-function play(k){quiet();unlock();if(k==='song'&&song){audio=new Audio(URL.createObjectURL(song));audio.loop=true;audio.play().catch(function(){timer=tone('siren')})}else timer=tone(k);if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
-function quiet(){clearInterval(timer);if(audio){audio.pause();audio=null}}
-function opt(o,sel){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+o[k]+'</option>'}).join('')}
+function play(k){quiet();unlock();timer=tone(k||'siren');if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
+function quiet(){clearInterval(timer)}
 function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
 var IC={walk:'<circle cx="13" cy="4" r="2"/><path d="M9 21l3-6-2-3 1-5 3 3 3 1M11 7L7 9l-1 4M13 15l2 6"/>',
  math:'<path d="M5 8h6M8 5v6M14 8h5M5 16l5 5M10 16l-5 5M14 16h5M14 20h5"/>',
  mem:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
  shake:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>'};
 var NAMES={walk:'Step chalo',math:'Ganit',mem:'Yaad rakho',shake:'Hilao'},STEPS=[10,20,30,50,100];
-var F={t:'06:00',m:'walk',l:1,n:30,s:'siren'};
+var F={t:'06:00',m:'walk',l:1,n:30};
 function f12(t){var p=t.split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+'<small>'+(h<12?'AM':'PM')+'</small>'}
 function about(a){return 'Rozana · '+(a.m==='walk'?(a.n||30)+' step':NAMES[a.m])}
 function render(){
- var s={};Object.keys(tones).forEach(function(k){s[k]=tones[k][0]});s.song='Mera gaana';
  var d=new Date(),now=d.getHours()*60+d.getMinutes(),next=null,left=1441;
  list.forEach(function(a){if(!a.on)return;var p=a.t.split(':'),m=(p[0]*60+ +p[1]-now+1440)%1440||1440;if(m<left){left=m;next=a}});
  var note=!N?'Alarm tabhi bajega jab app khuli aur screen on ho. Zaroori din phone ka alarm bhi lagayein.':N.getAlarmSupport()==='ready'?'App band ho tab bhi alarm bajega.':'Alarm ke liye phone me permission dein, phir yeh panel dobara kholein.';
@@ -5492,15 +5489,12 @@ function render(){
  '<h3>Naya alarm</h3><div class="al-card"><input type="time" id="alt" aria-label="Samay" value="'+F.t+'">'+
  '<div class="al-lab">Band karne ka mission</div><div class="al-grid">'+Object.keys(NAMES).map(function(k){return pick('m',k,ico(IC[k])+NAMES[k])}).join('')+'</div>'+
  '<div class="al-lab">'+(walk?'Kitne step chalne hain':'Mushkil')+'</div><div class="al-seg">'+(walk?STEPS.map(function(n){return pick('n',n,n)}):['Aasaan','Medium','Mushkil'].map(function(n,i){return pick('l',i+1,n)})).join('')+'</div>'+
- '<div class="al-lab">Awaaz (app khuli ho tab)</div><select id="als">'+opt(s,F.s)+'</select><label class="al-file">'+ico('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')+'<span>Apna gaana chunein</span><input type="file" id="alf" accept="audio/*" hidden></label>'+
- '<button class="al-main" id="aladd">Alarm lagayein</button><div class="al-two"><button id="altest">'+ico('<path d="M4 9v6h4l5 4V5L8 9H4zM17 9a5 5 0 010 6"/>')+'Awaaz sunein</button><button id="altry">'+ico('<path d="M7 4l13 8-13 8z"/>')+'Mission try</button></div></div>';
+ '<button class="al-main" id="aladd">Alarm lagayein</button><div class="al-two" style="grid-template-columns:1fr"><button id="altry">'+ico('<path d="M7 4l13 8-13 8z"/>')+'Mission try</button></div></div>';
  $('alx').onclick=function(){P.style.display='none'};
- $('alt').onchange=function(){F.t=this.value};$('als').onchange=function(){F.s=this.value};
- $('alf').onchange=function(){var f=this.files[0];if(!f)return;song=f;db('readwrite',function(st){st.put(f,'song')});F.s='song';render()};
- $('altest').onclick=function(){play(F.s);setTimeout(function(){if(!ringing)quiet()},3000)};
- function form(){return{t:$('alt').value,m:F.m,l:+F.l,n:+F.n,s:F.s,on:true}}
- $('aladd').onclick=function(){var a=form();if(!a.t)return;list.push(a);save('al_list',list);sync(true);render()};
- $('altry').onclick=function(){ring(form(),true)};
+ $('alt').onchange=function(){F.t=this.value};
+ function form(){return{t:$('alt').value,m:F.m,l:+F.l,n:+F.n,on:true}}
+ $('aladd').onclick=function(){var a=form();if(!a.t)return;list.push(a);save('al_list',list);askMotion();sync(true);render()};
+ $('altry').onclick=function(){askMotion();ring(form(),true)};
  P.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){F.t=$('alt').value;F[b.dataset.k]=b.dataset.v;var y=P.scrollTop;render();P.scrollTop=y}});
  P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;save('al_list',list);sync(true);render()}});
  P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(N&&x.id){hush(x);N.cancelNotification(x.id)}save('al_list',list);render()}})}
@@ -5509,16 +5503,29 @@ function hhmm(){return new Date().toTimeString().slice(0,5)}
 function keep(v){try{v?localStorage.setItem('al_ring',JSON.stringify(v)):localStorage.removeItem('al_ring')}catch(e){}}
 function ring(a,demo){ringing={a:a,demo:demo,left:3};if(!demo)keep({a:a,at:Date.now()});
  R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>Mission poora karke hi alarm band hoga</small><div id="alms"></div>'+(demo?'<button id="alq">Practice band karein</button>':'');
- play(a.s);if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
+ play('siren');if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
  if(demo)$('alq').onclick=done;({walk:walk,math:math,mem:mem,shake:shake})[a.m]()}
-function walk(){var me=ringing,need=+me.a.n||30,n=0,last=0,avg=9.8,up=false,seen=false,m=$('alms');
- m.innerHTML='<div class="al-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="alarc" cx="60" cy="60" r="52" style="stroke-dashoffset:327"/></svg><div><b id="aln">'+need+'</b><small>step baaki</small></div></div><p>Phone haath mein lekar chaliye</p>';
- window.ondevicemotion=function(e){var g=e.accelerationIncludingGravity;if(ringing!==me){return}if(!g||g.x===null)return;seen=true;
-  avg=avg*.6+Math.hypot(g.x,g.y,g.z)*.4;
-  if(!up&&avg>11){up=true;if(Date.now()-last>350){last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);$('alarc').style.strokeDashoffset=327*(1-Math.min(1,n/need));if(n>=need){window.ondevicemotion=null;done()}}}
-  else if(up&&avg<10.2)up=false};
- /* sensor hi na ho to alarm atke nahi */
- setTimeout(function(){if(ringing===me&&!seen){window.ondevicemotion=null;me.a={m:'math',l:me.a.l,s:me.a.s};math()}},6000)}
+/* sensor: gravity ka average nikaal kar jhatka naapo, har phone par chale */
+var motionFn=null;
+function stopMotion(){if(motionFn){window.removeEventListener('devicemotion',motionFn);motionFn=null}}
+function askMotion(){var D=window.DeviceMotionEvent;if(D&&D.requestPermission)D.requestPermission().catch(function(){})}
+function motion(me,onJolt){var base=null,seen=false,moved=Date.now(),m=$('alms');stopMotion();
+ m.insertAdjacentHTML('beforeend','<button type="button" id="alsk" style="display:none;margin-top:14px">Sensor nahi chal raha? Ganit karein</button><button type="button" id="alperm" style="display:none;margin-top:14px">Sensor chalu karein</button>');
+ function toMath(){stopMotion();clearInterval(iv);me.a=Object.assign({},me.a,{m:'math'});math()}
+ $('alsk').onclick=toMath;
+ if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission){$('alperm').style.display='inline-block';$('alperm').onclick=function(){askMotion();this.style.display='none'}}
+ motionFn=function(e){if(ringing!==me)return;var g=e.accelerationIncludingGravity;if(!g||g.x===null)g=e.acceleration;if(!g||g.x===null)return;
+  var v=Math.hypot(g.x,g.y,g.z);seen=true;if(base===null)base=v;base=base*.9+v*.1;if(onJolt(v-base))moved=Date.now()};
+ window.addEventListener('devicemotion',motionFn);
+ var start=Date.now(),iv=setInterval(function(){if(ringing!==me||me.a.m==='math'){clearInterval(iv);return}
+  if(!seen&&Date.now()-start>6000&&!(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission))toMath();
+  else if(Date.now()-moved>20000&&$('alsk'))$('alsk').style.display='inline-block'},1000)}
+function walk(){var me=ringing,need=+me.a.n||30,n=0,last=0,s=0,up=false;
+ $('alms').innerHTML='<div class="al-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="alarc" cx="60" cy="60" r="52" style="stroke-dashoffset:327"/></svg><div><b id="aln">'+need+'</b><small>step baaki</small></div></div><p>Phone haath mein lekar chaliye</p>';
+ motion(me,function(d){s=s*.5+d*.5;
+  if(up){if(s<.2)up=false;return false}
+  if(s<=1||Date.now()-last<300)return false;
+  up=true;last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);$('alarc').style.strokeDashoffset=327*(1-Math.min(1,n/need));if(n>=need)done();return true})}
 function math(){var l=ringing.a.l,op=['+','−','×'][rnd(0,2)],x=rnd(3,[20,60,150][l-1]),y=rnd(2,[15,50,99][l-1]);if(op==='×'){x=rnd(2,6*l);y=rnd(2,9)}if(op==='−'&&y>x){var t=x;x=y;y=t}
  var ans=op==='+'?x+y:op==='−'?x-y:x*y,v='',m=$('alms');
  m.innerHTML='<div class="al-q">'+x+' '+op+' '+y+'</div><div class="al-q" id="alv">?</div><small>'+ringing.left+' sawaal baaki</small><div class="al-pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(function(k){return '<button>'+k+'</button>'}).join('')+'</div>';
@@ -5527,10 +5534,9 @@ function mem(){var n=2+ringing.a.l*2,set=[],got=0,open=false,m=$('alms');while(s
  m.innerHTML='<p>Neele tiles yaad rakhiye</p><div class="al-pad">'+Array(13).join('<button>&nbsp;</button>')+'</div>';var t=m.querySelectorAll('button');set.forEach(function(i){t[i].className='on'});
  setTimeout(function(){set.forEach(function(i){t[i].className=''});open=true},2500);
  t.forEach(function(b,i){b.onclick=function(){if(!open||b.className)return;if(set.indexOf(i)<0){mem();return}b.className='on';if(++got===n)done()}})}
-function shake(){var need=ringing.a.l*20,n=0,last=0,me=ringing,m=$('alms');m.innerHTML='<div class="al-q" id="aln">'+need+'</div><p>Zor se hilaiye</p>';
- var fb=setTimeout(function(){if(ringing===me&&!n){me.a={m:'math',l:me.a.l,s:me.a.s};math()}},8000);
- window.ondevicemotion=function(e){var g=e.accelerationIncludingGravity;if(ringing!==me||!g||Math.hypot(g.x,g.y,g.z)<18||Date.now()-last<250)return;last=Date.now();n++;clearTimeout(fb);if($('aln'))$('aln').textContent=need-n;if(n>=need){window.ondevicemotion=null;done()}}}
-function done(){var r=ringing;ringing=null;window.ondevicemotion=null;quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
+function shake(){var me=ringing,need=(+me.a.l||1)*20,n=0,last=0;$('alms').innerHTML='<div class="al-q" id="aln">'+need+'</div><p>Zor se hilaiye</p>';
+ motion(me,function(d){if(Math.abs(d)<5||Date.now()-last<200)return false;last=Date.now();n++;$('aln').textContent=Math.max(0,need-n);if(n>=need)done();return true})}
+function done(){var r=ringing;ringing=null;stopMotion();quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
 function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
  var i=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
 /* app band karke alarm se bacha na ja sake */
