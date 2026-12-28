@@ -5564,4 +5564,64 @@ setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d
 $('alb').onclick=function(){unlock();P.style.display='block';render()};
 })();
 </script>
+<script>
+(function(){
+var W=window.WebToApk;if(!W||!W.authenticateBiometric||window.top!==window)return;
+var K='adi_lock',cur=null,n=0,last='',away=0;
+function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h}
+function available(){try{if(!W.isBiometricAvailable)return true;var r=W.isBiometricAvailable();return r!==false&&r!=='false'&&r!==0}catch(e){return false}}
+function verdict(a){
+ var s=a.filter(function(x){return !(typeof x==='string'&&x.indexOf('adiBio')===0)}).map(function(x){return typeof x==='string'?x:JSON.stringify(x)}).join(' ').toLowerCase();
+ last=s;
+ if(/false|fail|error|cancel|denied|unavailable/.test(s))return false;
+ return /\btrue\b|success/.test(s);
+}
+function result(){if(!cur)return;var ok=verdict([].slice.call(arguments)),f=cur;cur=null;f(ok)}
+['onBiometricResult','onBiometricAuth','onBiometricAuthResult','biometricCallback'].forEach(function(k){if(!window[k])window[k]=result});
+window.addEventListener('onBiometricSuccess',function(){result(true)});
+['biometricResult','onBiometricResult'].forEach(function(k){window.addEventListener(k,function(e){result(e.detail)})});
+window.onBiometricSuccess=window.onBiometricSuccess||function(){result(true)};
+window.onBiometricError=window.onBiometricError||function(){result(false)};
+function ask(done){
+ var id='adiBio_'+(++n)+'_'+Date.now();cur=done;window[id]=result;
+ try{W.authenticateBiometric(id,'AdiHub Lock','Fingerprint se unlock karein')}catch(e){cur=null;last=String(e);done(false)}
+}
+var css=document.createElement('style');
+css.textContent='#lk{position:fixed;inset:0;z-index:2147483647;background:#0f1220;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:sans-serif}#lk button{width:240px;padding:13px;border:0;border-radius:12px;background:#6366f1;color:#fff;font-size:16px}#lk button.s{background:#262b3d}#lk input{width:212px;padding:13px;border-radius:12px;border:1px solid #444;background:#1b1f30;color:#fff;font-size:18px;text-align:center}#lkb{position:fixed;left:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99990;width:44px;height:44px;border-radius:50%;border:0;background:#6366f1;font-size:20px}';
+document.head.appendChild(css);
+function screen(html){var d=document.getElementById('lk');if(!d){d=document.createElement('div');d.id='lk';document.body.appendChild(d)}d.innerHTML=html;return d}
+function close(){var d=document.getElementById('lk');if(d)d.remove()}
+function q(id){return document.getElementById(id)}
+function locked(){
+ screen('<div style="font-size:52px">🔒</div><h2>AdiHub Locked</h2><p id="lkm"></p><button id="lkf">👆 Fingerprint se kholein</button><input id="lkp" type="password" inputmode="numeric" maxlength="4" placeholder="Backup PIN"><button class="s" id="lku">PIN se kholein</button>');
+ function go(){ask(function(ok){if(ok)close();else if(q('lkm'))q('lkm').textContent='Verify nahi hua. Dobara try karein ya PIN daalein.'})}
+ q('lkf').onclick=go;
+ q('lku').onclick=function(){if(hash(q('lkp').value)===get().pin)close();else q('lkm').textContent='Galat PIN.'};
+ if(available())go();
+}
+function setup(){
+ var on=get();
+ screen('<h2>🔐 App Lock</h2><p id="lkm">'+(on?'Band karne ke liye PIN daalein.':'4 ank ka backup PIN banayein, phir fingerprint verify karein.')+'</p><input id="lkp" type="password" inputmode="numeric" maxlength="4" placeholder="4 digit PIN"><button id="lko">'+(on?'Lock band karein':'Lock chalu karein')+'</button><button class="s" id="lkx">Wapas</button>');
+ q('lkx').onclick=function(){cur=null;close()};
+ q('lko').onclick=function(){
+  var p=q('lkp').value,m=q('lkm');
+  if(on){if(hash(p)===on.pin){localStorage.removeItem(K);close()}else m.textContent='Galat PIN.';return}
+  if(!/^\d{4}$/.test(p)){m.textContent='Poore 4 ank daalein.';return}
+  if(!available()){m.textContent='Is phone me fingerprint set nahi hai ya support nahi karta.';return}
+  m.textContent='Fingerprint lagayein...';last='';
+  var t=setTimeout(function(){if(q('lkm'))q('lkm').textContent='App se result nahi mila, isliye lock chalu nahi hua.'},20000);
+  ask(function(ok){clearTimeout(t);if(!q('lkm'))return;
+   if(ok){localStorage.setItem(K,JSON.stringify({pin:hash(p)}));m.textContent='✅ Lock chalu ho gaya.'}
+   else m.textContent='Verify nahi hua, lock chalu nahi hua. Code: '+(last||'khali')});
+ };
+}
+var b=document.createElement('button');b.id='lkb';b.type='button';b.textContent='🔐';b.setAttribute('aria-label','App Lock');b.onclick=setup;document.body.appendChild(b);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden)away=Date.now();
+ else if(away&&Date.now()-away>30000&&get()&&!q('lkf'))locked();
+});
+if(get())locked();
+})();
+</script>
 </body></html>
