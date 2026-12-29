@@ -5297,7 +5297,7 @@ new MutationObserver(function(){var b=parseInt(h.textContent);if(b)p.style.setPr
 #hbt button{flex:1;border:0;border-radius:24px;padding:12px;background:none;color:#42526b;font:700 14px system-ui,sans-serif}
 #hbt button[aria-selected=true]{background:#14417f;color:#fff}
 #alb{display:none!important}#hbt{z-index:100015!important}
-#wxp,#ahp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#wxp,#ahp,#alp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 </style>
 <button id="hbb" type="button" aria-label="Mausam, Health aur Alarm"><svg viewBox="0 0 64 64" aria-hidden="true">
 <defs><linearGradient id="hbbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563a8"/><stop offset=".55" stop-color="#1b2a63"/><stop offset="1" stop-color="#0e1533"/></linearGradient><linearGradient id="hbbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#8b7cf6"/><stop offset="1" stop-color="#38d6c8"/></linearGradient></defs>
@@ -5309,16 +5309,16 @@ new MutationObserver(function(){var b=parseInt(h.textContent);if(b)p.style.setPr
 </g>
 <g class="orb"><circle cx="32" cy="2.500" r="2.500" fill="#7ff5e8"/></g>
 </svg></button>
-<nav id="hbt" role="tablist"><button type="button" role="tab" data-t="wx">Mausam</button><button type="button" role="tab" data-t="ah">Health</button><button type="button" role="tab" data-t="al">Alarm</button></nav>
+<nav id="hbt" role="tablist"><button type="button" role="tab" data-t="ah">Health</button><button type="button" role="tab" data-t="al">Alarm</button><button type="button" role="tab" data-t="wx">Mausam</button></nav>
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
-var bar=$('hbt'),btn=$('hbb'),tabs=bar.querySelectorAll('button'),last='wx';
+var bar=$('hbt'),btn=$('hbb'),tabs=bar.querySelectorAll('button'),last='ah';
 function hasH(){return !!(window.AppMint&&AppMint.health)}
-function open(t){if(t==='ah'&&!hasH())t='wx';last=t;$('wxp').style.display='none';$('ahp').style.display='none';$('alp').style.display='none';$(t+'b').click()}
+function open(t){if(t==='ah'&&!hasH())t='al';last=t;$('wxp').style.display='none';$('ahp').style.display='none';$('alp').style.display='none';$(t+'b').click()}
 function sync(){var w=$('wxp').style.display==='block',h=$('ahp').style.display==='block',a=!!$('alp')&&$('alp').style.display==='block',u;
  try{u=localStorage.getItem('acct_user')}catch(e){}
- tabs[1].style.display=hasH()?'':'none';
+ tabs[0].style.display=hasH()?'':'none';
  bar.style.display=w||h||a?'flex':'none';btn.style.display=u&&!w&&!h&&!a?'block':'none';
  tabs.forEach(function(x){x.setAttribute('aria-selected',x.dataset.t===(a?'al':h?'ah':'wx'))})}
 btn.onclick=function(){open(last)};
@@ -5512,8 +5512,12 @@ body:has(#alp[style*="block"]) #hbt button{color:#98a2c8}body:has(#alp[style*="b
 (function(){
 function $(i){return document.getElementById(i)}
 function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
+function clean(l){return (Array.isArray(l)?l:[]).filter(function(a){return a&&/^\d{1,2}:\d\d/.test(a.t)}).map(function(a){
+ if(a.d!==undefined&&!Array.isArray(a.d))delete a.d;else if(a.d)a.d=a.d.map(Number).filter(function(i){return i>=0&&i<7});
+ a.name=a.name?String(a.name):'';if(['none','math','steps','shake','memory','type'].indexOf(a.m)<0)a.m='none';
+ a.lv=[1,2,3].indexOf(+a.lv)<0?1:+a.lv;if(['siren','beep','bell','soft'].indexOf(a.snd)<0)a.snd='siren';return a})}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var P=$('alp'),R=$('alr'),list=load('al_list'),ac,timer,audio,ringing=null,check=null;
+var P=$('alp'),R=$('alr'),list=clean(load('al_list')),ac,timer,audio,ringing=null,check=null;
 var tones={siren:['Siren','sawtooth',[600,900,1200,900]],beep:['Tez Beep','square',[1000,0,1000,0]],bell:['Ghanti','triangle',[880,660,880,660]],soft:['Subah (halka)','sine',[523,659,784,1047]]};
 var N=window.WebToApk&&window.WebToApk.scheduleNotificationEx&&window.WebToApk.getAlarmSupport?window.WebToApk:null;
 function aid(a){if(!a.id){a.id='al'+Date.now()+Math.floor(Math.random()*1000);save('al_list',list)}return a.id}
@@ -5556,11 +5560,17 @@ function skip(a){var n=new Date();if(mins(a.t)<=n.getHours()*60+n.getMinutes())a
 function dots(d){return '<span class="al-dots">'+ORD.map(function(i){return '<i'+(d.indexOf(i)>=0?' class="on"':'')+'>'+DN[i][0]+'</i>'}).join('')+'</span>'}
 function reset(){edit=null;F={t:'06:00',d:ALL.slice(),name:'',m:'math',lv:1,snd:'siren'}}
 function redraw(){var y=P.scrollTop;render();P.scrollTop=y}
-function render(){
+function render(){try{paint()}catch(err){
+ P.innerHTML='<h2>Alarm khul nahi paya</h2><small></small><button class="al-main" id="alfix">Saved alarm mita kar dobara kholein</button><button class="al-cancel" id="alx">Band karein</button>';
+ P.querySelector('small').textContent='Error: '+(err&&err.message||err);
+ $('alfix').onclick=function(){list=[];save('al_list',list);reset();render()};$('alx').onclick=function(){P.style.display='none'}}}
+function paint(){
  expire();
+
  var next=null,when=null;list.forEach(function(a){if(!a.on)return;var d=nexts(a,1)[0];if(d&&(!when||d<when)){when=d;next=a}});
  var left=when?Math.ceil((when-Date.now())/60000):0,dd=Math.floor(left/1440),hh=Math.floor(left%1440/60);
- var note=!N?'Alarm tabhi bajega jab app khuli aur screen on ho. Zaroori din phone ka alarm bhi lagayein.':N.getAlarmSupport()==='ready'?'App band ho tab bhi alarm bajega.':'Alarm ke liye phone me permission dein, phir yeh panel dobara kholein.';
+ var sup='';try{sup=N&&N.getAlarmSupport()}catch(e){}
+ var note=!N?'Alarm tabhi bajega jab app khuli aur screen on ho. Zaroori din phone ka alarm bhi lagayein.':sup==='ready'?'App band ho tab bhi alarm bajega.':'Alarm ke liye phone me permission dein, phir yeh panel dobara kholein.';
  P.innerHTML='<div class="al-top"><h2>Jaago AdiHub</h2><button id="alx" aria-label="Band karein">'+ico('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'+
  '<div class="al-next '+(next?sky(next.t):'night')+'">'+(next?'<small>'+esc(next.name||'Agla alarm')+'</small><strong>'+f12(next.t)+'</strong><span class="al-pill">'+(dd?dd+' din ':'')+hh+' ghante '+(left%60)+' min baad</span>':'<strong>--:--</strong><span class="al-pill">Koi alarm chalu nahi</span>')+'<small>'+note+'</small></div>'+
  (list.length?'<h3>Aapke alarm</h3>':'')+
