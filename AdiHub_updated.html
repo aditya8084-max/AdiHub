@@ -4137,8 +4137,13 @@ function guardGali(q){
   d.textContent=x?'AdiBot gali ki wajah se band hai. Khulne mein '+Math.floor(x/3600)+' ghante '+Math.floor(x%3600/60)+' min '+x%60+' sec baaki.':'Lock khul gaya. Ab tameez se poochiye.';
   if(!x)clearInterval(t)}
  tick();return true}
+function mockGen(text){
+ if(!isPro()&&used()>=FREE)return Promise.reject(new Error('Aaj ke free message poore ho gaye. AdiBot Pro lein ya kal try karein.'));
+ var h={'Content-Type':'application/json'};if(!PROXY){if(!get())return Promise.reject(new Error('AI mode chalu nahi hai.'));h['x-goog-api-key']=get()}
+ return fetch(PROXY||'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',headers:h,body:JSON.stringify({contents:[{role:'user',parts:[{text:text}]}]})}).then(function(r){if(!r.ok)throw new Error('AI se jawab nahi mila ('+r.status+')');return r.json()}).then(function(j){if(!isPro())ls_('adibot_day',today()+':'+(used()+1));return j.candidates[0].content.parts.map(function(p){return p.text||''}).join('')})}
 async function ask(q){
- q=q.trim();if(busy||loading||(!q&&!files.length))return;if(guardGali(q)){clearFile();return}busy=true;var fs=files.slice(),f=fs.length>0;clearFile();q=q||'Is file ko dekh kar samjhaiye.';var imgs=fs.filter(function(x){return /^image\//.test(x.type)}),img=imgs.length,docs=fs.filter(function(x){return !/^image\//.test(x.type)}),names=fs.map(function(x){return x.name}).join(', '),mine=add(q+(docs.length?'\n📎 '+names:''),'u');
+ q=q.trim();if(busy||loading||(!q&&!files.length))return;if(guardGali(q)){clearFile();return}if(window.AdiMock&&!files.length&&/\bmock\b/i.test(q)&&/bana|start|shuru|\bde\b|\bdo\b|chahiye|create|make/i.test(q)){$('#i').value='';add(q,'u');add('Mock test screen khol di hai.','a');AdiMock.open(q,mockGen);return}
+ busy=true;var fs=files.slice(),f=fs.length>0;clearFile();q=q||'Is file ko dekh kar samjhaiye.';var imgs=fs.filter(function(x){return /^image\//.test(x.type)}),img=imgs.length,docs=fs.filter(function(x){return !/^image\//.test(x.type)}),names=fs.map(function(x){return x.name}).join(', '),mine=add(q+(docs.length?'\n📎 '+names:''),'u');
  imgs.slice().reverse().forEach(function(x){var pic=new Image();pic.className='pic';pic.alt='Bheji gayi photo';pic.onload=function(){m.scrollTop=m.scrollHeight};pic.src='data:'+x.type+';base64,'+x.data;mine.prepend(pic)});
  $('#c').hidden=true;$('#i').value='';
  var d=add('Soch raha hoon…','a'),key=get(),blocked=false;
@@ -5650,6 +5655,50 @@ setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d
  if(ringing){if(!ringing.demo&&loud())hush(ringing.a);return}if(check&&Date.now()>=check.at){wake();return}
  list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day&&(!days(a).length||days(a).indexOf(d.getDay())>=0)){a.day=day;if(!days(a).length)a.on=false;save('al_list',list);ring(a);if(loud())hush(a);return true}})},1000);
 $('alb').onclick=function(){unlock();P.style.display='block';render()};
+})();
+</script>
+<script>
+(function(){
+var K='adimock_run',root,T,S,gen;
+var css='#amk{position:fixed;inset:0;z-index:2147483000;background:#f3f5f8;color:#1b2330;font:14px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}#amk *{box-sizing:border-box;margin:0}#amk header{background:#14417f;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-weight:700}#amk .tm{background:#fff;color:#14417f;border-radius:6px;padding:4px 10px;font-variant-numeric:tabular-nums}#amk .tm.low{color:#c62828}#amk main{flex:1;overflow:auto;padding:14px;width:100%;max-width:640px;margin:0 auto}#amk button,#amk input,#amk select{font:inherit;border:1px solid #c6cfdc;border-radius:6px;background:#fff;color:#1b2330;padding:10px 12px}#amk label{display:block;font-weight:600;margin-top:12px}#amk input,#amk select{width:100%;margin-top:4px}#amk .pri{background:#14417f;border-color:#14417f;color:#fff;font-weight:700}#amk .ok{background:#1e7d46;border-color:#1e7d46;color:#fff}#amk .opt{display:flex;gap:10px;width:100%;text-align:left;margin-top:8px}#amk .opt.on{border-color:#14417f;background:#e5eefb}#amk .opt.right{background:#dff3e6;border-color:#1e7d46}#amk .opt.wrong{background:#fde4e4;border-color:#c62828}#amk footer{background:#fff;border-top:1px solid #c6cfdc;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}#amk .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:8px}#amk .pal button{padding:8px 0}#amk .v{background:#c62828;color:#fff}#amk .a{background:#1e7d46;color:#fff}#amk .m{background:#6b3fa0;color:#fff}#amk .cur{outline:3px solid #f5a623}#amk .card{background:#fff;border:1px solid #dde3ec;border-radius:8px;padding:14px;margin-top:10px}#amk small{color:#5b6678}';
+function $(q){return root.querySelector(q)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function save(){try{S?localStorage.setItem(K,JSON.stringify(S)):localStorage.removeItem(K)}catch(e){}}
+function close(){clearInterval(T);root.remove();root=null}
+function shell(title,right,body,foot){root.innerHTML='<style>'+css+'</style><header><span>'+esc(title)+'</span>'+right+'</header><main>'+body+'</main>'+(foot?'<footer>'+foot+'</footer>':'')}
+function on(id,fn){var e=$('#'+id);if(e)e.onclick=fn}
+function sel(id,label,arr,v){return '<label>'+label+'<select id="'+id+'">'+arr.map(function(o){return '<option value="'+o[0]+'"'+(o[0]==v?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+function setup(text){
+ var n=(text.match(/(\d+)\s*(sawal|question|ques|q\b)/i)||[])[1]||10,m=(text.match(/(\d+)\s*(min)/i)||[])[1]||n;
+ var topic=text.replace(/\d+\s*(sawal|questions?|ques|minutes?|mins?|q\b)\w*/ig,'').replace(/\b(mera|mere|liye|ek|ka|ke|ki|mock|test|bana\w*|de|do|start|shuru|karo|chahiye|create|make)\b/ig,'').replace(/[,.]/g,' ').replace(/\s+/g,' ').trim();
+ shell('AdiHub Mock Test','<button id="x">Band</button>','<label>Exam / subject / topic<input id="tp" value="'+esc(topic)+'" placeholder="Jaise: SSC CGL Maths, Percentage"></label><label>Sawal (5 se 30)<input id="n" type="number" min="5" max="30" value="'+n+'"></label><label>Samay (minute)<input id="mn" type="number" min="1" max="180" value="'+m+'"></label>'+sel('lv','Level',[['easy','Aasaan'],['medium','Medium'],['hard','Mushkil']],'medium')+sel('lg','Bhasha',[['Hindi','Hindi'],['English','English'],['Hinglish','Hinglish']],'Hinglish')+sel('ng','Negative marking',[[0,'Nahi'],[0.25,'-0.25'],[0.33,'-0.33'],[0.5,'-0.50']],0.25)+'<p id="er" style="color:#c62828;margin-top:10px"></p><button class="pri" id="go" style="width:100%;margin-top:6px">Paper banayein</button>');
+ on('x',close);
+ on('go',function(){var tp=$('#tp').value.trim(),n=Math.max(5,Math.min(30,+$('#n').value||10)),mn=Math.max(1,+$('#mn').value||n),ng=+$('#ng').value,b=$('#go');if(!tp){$('#er').textContent='Topic likhein.';return}
+  b.disabled=true;b.textContent='Paper ban raha hai…';var me=root;
+  gen('Create '+n+' '+$('#lv').value+' multiple choice questions for: '+tp+'. Language: '+$('#lg').value+'. Each has exactly 4 options and one correct answer; verify every answer. Reply with only a JSON array: [{"q":"question","o":["","","",""],"a":0,"e":"short explanation"}] where a is the index of the correct option.').then(function(t){
+   var L=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).filter(function(x){return x&&x.q&&Array.isArray(x.o)&&x.o.length===4&&[0,1,2,3].indexOf(x.a)>=0}).slice(0,n);if(!L.length)throw new Error('Paper sahi nahi bana, dobara try karein.');
+   if(root!==me)return;S={tp:tp,L:L,ng:ng,mins:mn,i:0,ans:{},mark:{},seen:{}};intro()}).catch(function(e){if(root!==me)return;b.disabled=false;b.textContent='Paper banayein';$('#er').textContent=e.name==='SyntaxError'?'Paper sahi nahi bana, dobara try karein.':e.message})})}
+function intro(){shell(S.tp,'','<div class="card"><b>Nirdesh</b><p>Sawal: '+S.L.length+'<br>Samay: '+S.mins+' minute<br>Sahi: +1, Galat: '+(S.ng?'-'+S.ng:'0')+'</p><p><small>Laal: dekha par jawab nahi. Hara: jawab diya. Baingani: review ke liye. Samay khatam hote hi paper submit ho jayega. Sawal AI ne banaye hain, inme galti ho sakti hai.</small></p></div><button class="pri" id="st" style="width:100%;margin-top:12px">Test shuru karein</button>');
+ on('st',function(){S.end=Date.now()+S.mins*60000;run()})}
+function run(){clearInterval(T);T=setInterval(tick,500);draw()}
+function tick(){if(!S||S.done)return;var l=Math.max(0,Math.ceil((S.end-Date.now())/1000)),e=$('#amktm');if(!l)return finish();if(e){e.textContent=('0'+Math.floor(l/60)).slice(-2)+':'+('0'+l%60).slice(-2);e.className='tm'+(l<60?' low':'')}}
+function cls(i){return S.mark[i]?'m':S.ans[i]!==undefined?'a':S.seen[i]?'v':''}
+function go(i){S.i=(i+S.L.length)%S.L.length;draw()}
+function draw(){var i=S.i,x=S.L[i];S.seen[i]=1;save();
+ shell(S.tp,'<span class="tm" id="amktm"></span>','<div class="card"><small>Sawal '+(i+1)+' / '+S.L.length+'</small><p style="font-size:16px;white-space:pre-wrap">'+esc(x.q)+'</p>'+x.o.map(function(o,k){return '<button class="opt'+(S.ans[i]===k?' on':'')+'" data-o="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+esc(o)+'</span></button>'}).join('')+'</div><div class="card"><b>Question palette</b><div class="pal">'+S.L.map(function(_,k){return '<button data-p="'+k+'" class="'+cls(k)+(k===i?' cur':'')+'">'+(k+1)+'</button>'}).join('')+'</div></div>',
+ '<button id="pv">Pichhla</button><button id="cl">Clear</button><button id="mk">'+(S.mark[i]?'Unmark':'Review')+'</button><button id="ex">Bahar</button><button class="ok" id="sb">Submit</button><button class="pri" id="nx">Save &amp; Next</button>');
+ tick();if(!S||S.done)return;
+ root.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){S.ans[i]=+b.dataset.o;draw()}});
+ root.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){go(+b.dataset.p)}});
+ on('pv',function(){go(i-1)});on('nx',function(){go(i+1)});on('cl',function(){delete S.ans[i];draw()});on('mk',function(){S.mark[i]=!S.mark[i];draw()});
+ on('ex',function(){if(confirm('Bahar jayein? Timer chalta rahega.'))close()});
+ on('sb',function(){if(confirm(Object.keys(S.ans).length+' / '+S.L.length+' jawab diye hain. Submit karein?'))finish()})}
+function finish(){clearInterval(T);S.done=1;var r=0,w=0;S.L.forEach(function(x,i){if(S.ans[i]!==undefined)S.ans[i]===x.a?r++:w++});var sc=+(r-w*S.ng).toFixed(2);
+ shell('Result: '+S.tp,'<button id="x">Band</button>','<div class="card"><p style="font-size:32px;font-weight:700">'+sc+' / '+S.L.length+'</p><p>Sahi '+r+', Galat '+w+', Chhode '+(S.L.length-r-w)+'<br>Accuracy '+(r+w?Math.round(r*100/(r+w)):0)+'%</p></div>'+S.L.map(function(x,i){return '<div class="card"><p style="white-space:pre-wrap"><b>'+(i+1)+'.</b> '+esc(x.q)+'</p>'+x.o.map(function(o,k){return '<div class="opt card'+(k===x.a?' right':S.ans[i]===k?' wrong':'')+'"><b>'+'ABCD'[k]+'</b><span>'+esc(o)+(S.ans[i]===k?' (aapka jawab)':'')+'</span></div>'}).join('')+'<p><small>'+esc(x.e||'')+'</small></p></div>'}).join(''));
+ on('x',close);S=null;save()}
+window.AdiMock={open:function(text,g){gen=g;if(root)close();root=document.createElement('div');root.id='amk';document.body.appendChild(root);
+ var old=null;try{old=JSON.parse(localStorage.getItem(K))}catch(e){}
+ if(old&&old.end){S=old;if(Date.now()<S.end)run();else finish()}else setup(text)}};
 })();
 </script>
 </body></html>
