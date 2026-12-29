@@ -5472,6 +5472,35 @@ body:has(#alp[style*="block"]) #hbt button{color:#98a2c8}body:has(#alp[style*="b
 #alp .al-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}#alp .al-days button{padding:0;aspect-ratio:1;border-radius:50%;font-size:11px;min-width:0}
 #alp .al-days button[aria-pressed=true]{background:linear-gradient(150deg,#ffc46b,#ff7a8a);border-color:transparent;color:#1a1030;box-shadow:none}
 #alp .al-seg button{font-size:12px}#alp #aln2{display:block;width:100%}#alp .al-cancel{display:block;width:100%;margin-top:8px;background:none}
+/* professional theme */
+#alp,#alr{background:#0f1115;color:#eceef2}
+#alp button,#alr button,#alp input{background:#1c1f26;border:1px solid #2b2f38;border-radius:10px;color:#eceef2;box-shadow:none}
+#alp small,#alr small{color:#969cab}
+#alp h2{font-size:20px;letter-spacing:0}#alp h3{font-size:14px;font-weight:600;color:#969cab;margin:28px auto 8px}
+#alp .al-next{background:#171a20;border:1px solid #2b2f38;border-radius:16px;text-align:left;padding:20px}
+#alp .al-next small{color:#969cab}
+#alp .al-next strong{font-size:46px;font-weight:600;font-variant-numeric:tabular-nums}
+#alp .al-pill{background:#1d2a44;color:#9dbdff;border:0;border-radius:6px;font-size:12px;padding:5px 10px}
+#alp .al-row{background:#171a20;border:1px solid #2b2f38;border-radius:14px;margin-top:8px}
+#alp .al-row.off{border-color:#23262e}
+#alp .al-row.ed{background:#171a20;border-color:#4c82f7}
+#alp .al-row b{font-weight:600;font-variant-numeric:tabular-nums}
+#alp .al-dots i{width:20px;height:20px;background:transparent;color:#5d6370}
+#alp .al-dots i.on{background:#1d2a44;color:#9dbdff}
+#alp .al-act{border-top-color:#2b2f38}
+#alp .al-del{background:transparent;border:0;color:#969cab}
+#alp .al-sw[aria-checked=true]{background:#3b73f0;border-color:#3b73f0}
+#alp .al-card{background:#171a20;border:1px solid #2b2f38;border-radius:16px}
+#alp #alt{background:#0f1115;border:1px solid #2b2f38;border-radius:12px;height:80px;font-weight:600;color-scheme:dark}
+#alp .al-days button{border-radius:10px}
+#alp .al-days button[aria-pressed=true],#alp button[aria-pressed=true]{background:#3b73f0;border-color:#3b73f0;color:#fff}
+#alp #aln2{padding:13px 14px;font-weight:500}
+#alp .al-main,#alr .al-main{background:#3b73f0;border:0;border-radius:12px;color:#fff}
+#alp .al-cancel{background:transparent}
+#alp button:focus-visible,#alp input:focus-visible,#alr button:focus-visible{outline:2px solid #9dbdff;outline-offset:2px}
+#alr .al-clk{font-weight:600;font-variant-numeric:tabular-nums;margin-top:18vh}
+#alr .al-wake{background:#171a20;color:#eceef2;border:1px solid #2b2f38;border-radius:16px}
+#alr .al-wake .al-clk{margin-top:14px}
 </style>
 <button id="alb" type="button">⏰ Alarm</button>
 <section id="alp"></section><section id="alr" role="alertdialog" aria-label="Alarm"></section>
@@ -5492,18 +5521,21 @@ function mins(t){var p=t.split(':');return p[0]*60+ +p[1]}
 function nexts(a,n){var out=[],p=a.t.split(':'),now=new Date();for(var i=0;i<60&&out.length<n;i++){var d=new Date();d.setDate(d.getDate()+i);d.setHours(+p[0],+p[1],0,0);
  if(d>now&&(!days(a).length||days(a).indexOf(d.getDay())>=0))out.push(d)}return out}
 function expire(){list.forEach(function(a){if(a.on&&!days(a).length&&a.at&&Date.now()>a.at+600000){a.on=false;save('al_list',list)}})}
-function sync(ask){expire();if(!N)return;var s=N.getAlarmSupport();
+var syncT,syncAsk=false;
+function sync(ask){expire();if(!N)return;syncAsk=syncAsk||!!ask;clearTimeout(syncT);syncT=setTimeout(function(){var q=syncAsk;syncAsk=false;try{nsync(q)}catch(e){}},150)}
+function nsync(ask){if(ringing&&!ringing.demo)return;var s=N.getAlarmSupport();
  if(s!=='ready'){if(ask){if(s==='needs_exact_alarm')N.requestExactAlarms();else if(s==='needs_notification_permission')N.requestNotificationPermission();else alert('APK banate waqt Alarm clock permission tick karein.')}return}
  list.forEach(function(a){var all=ids(a);all.forEach(function(i){N.cancelNotification(i)});if(!a.on)return;
   var daily=days(a).length===7;
   nexts(a,daily||!days(a).length?1:7).forEach(function(d,i){var o={at:d.getTime(),alarm:true,title:a.name||'Jaago AdiHub',body:'Uthiye! '+a.t};if(daily)o.repeat='daily';
    N.scheduleNotificationEx(daily?all[0]:all[i+1],JSON.stringify(o))})})}
-function hush(a){if(N&&a&&a.id&&N.isAlarmRinging)ids(a).forEach(function(i){if(N.isAlarmRinging(i))N.stopAlarm(i)})}
+function hush(a){try{if(N&&a&&a.id&&N.isAlarmRinging)ids(a).forEach(function(i){if(N.isAlarmRinging(i))N.stopAlarm(i)})}catch(e){}}
+function loud(){return !!ac&&ac.state==='running'}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ringing)sync()});
 setTimeout(sync,1500);
-function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
-document.addEventListener('click',unlock);
-function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){var f=t[2][i++%4];if(!f||!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
+function unlock(){try{if(!ac||ac.state==='closed')ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(function(){})}catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(function(n){document.addEventListener(n,unlock,true)});
+function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){var f=t[2][i++%4];if(ac&&ac.state!=='running')unlock();if(!f||!loud())return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
 function play(k){quiet();unlock();timer=tone(k||'siren');if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
 function quiet(){clearInterval(timer)}
 function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
@@ -5535,15 +5567,15 @@ function render(){
  '<div class="al-lab">Alarm ka naam</div><input id="aln2" maxlength="30" placeholder="Jaise: Padhai" value="'+esc(F.name)+'">'+
  '<button class="al-main" id="aladd">'+(edit?'Badlaav save karein':'Alarm lagayein')+'</button>'+(edit?'<button id="alc2" class="al-cancel">Rehne dein</button>':'')+'</div>';
  $('alx').onclick=function(){reset();P.style.display='none'};
- $('alt').onchange=function(){F.t=this.value||F.t;this.className=sky(F.t)};
+ $('alt').oninput=$('alt').onchange=function(){F.t=this.value||F.t;this.className=sky(F.t)};
  $('aln2').oninput=function(){F.name=this.value};
- $('aladd').onclick=function(){F.t=$('alt').value;if(!F.t)return;var a=edit||{};if(edit)hush(a);a.t=F.t;a.d=F.d.slice();a.name=F.name.trim();a.on=true;skip(a);if(!edit)list.push(a);save('al_list',list);reset();sync(true);render();P.scrollTop=0};
+ $('aladd').onclick=function(){F.t=$('alt').value;if(!F.t)return;var a=edit||{};if(edit)hush(a);a.t=F.t;a.d=F.d.slice();a.name=F.name.trim();a.on=true;skip(a);if(!edit)list.push(a);save('al_list',list);reset();render();P.scrollTop=0;sync(true)};
  if(edit)$('alc2').onclick=function(){reset();redraw()};
  P.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){var v=+b.dataset.day,i=F.d.indexOf(v);if(i<0)F.d.push(v);else F.d.splice(i,1);redraw()}});
  P.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){F.d=SETS[b.dataset.set].slice();redraw()}});
  P.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){edit=list[b.dataset.ed];F={t:edit.t,d:days(edit).slice(),name:edit.name||''};render();$('alh').scrollIntoView({behavior:'smooth'})}});
- P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;if(a.on)skip(a);else hush(a);save('al_list',list);sync(true);redraw()}});
- P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(edit===x)reset();if(N&&x.id){hush(x);ids(x).forEach(function(i){N.cancelNotification(i)})}save('al_list',list);redraw()}})}
+ P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;if(a.on)skip(a);else hush(a);save('al_list',list);redraw();sync(true)}});
+ P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(edit===x)reset();save('al_list',list);redraw();if(N&&x.id)setTimeout(function(){hush(x);ids(x).forEach(function(i){try{N.cancelNotification(i)}catch(e){}})},50)}})}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function hhmm(){return new Date().toTimeString().slice(0,5)}
 function keep(v){try{v?localStorage.setItem('al_ring',JSON.stringify(v)):localStorage.removeItem('al_ring')}catch(e){}}
@@ -5551,7 +5583,7 @@ function ring(a,demo){ringing={a:a,demo:demo};if(!demo)keep({a:a,at:Date.now()})
  R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>Uthne ka samay ho gaya</small><button class="al-main" id="alq">Alarm band karein</button>';
  play('siren');if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
  $('alq').onclick=done}
-function done(){var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo){keep(null);check={a:r.a,at:Date.now()+300000}}}
+function done(){var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo){hush(r.a);keep(null);check={a:r.a,at:Date.now()+300000};sync()}}
 function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
  var i=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
 /* app band karke alarm se bacha na ja sake */
@@ -5559,8 +5591,8 @@ setTimeout(function(){var p;try{p=JSON.parse(localStorage.getItem('al_ring'))}ca
 setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d.toDateString();
  $('alb').style.display=localStorage.getItem('acct_user')?'block':'none';
  if(N&&document.hidden)return;
- if(ringing){if(!ringing.demo)hush(ringing.a);return}if(check&&Date.now()>=check.at){wake();return}
- list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day&&(!days(a).length||days(a).indexOf(d.getDay())>=0)){a.day=day;if(!days(a).length)a.on=false;save('al_list',list);hush(a);ring(a);sync();return true}})},1000);
+ if(ringing){if(!ringing.demo&&loud())hush(ringing.a);return}if(check&&Date.now()>=check.at){wake();return}
+ list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day&&(!days(a).length||days(a).indexOf(d.getDay())>=0)){a.day=day;if(!days(a).length)a.on=false;save('al_list',list);ring(a);if(loud())hush(a);return true}})},1000);
 $('alb').onclick=function(){unlock();P.style.display='block';render()};
 })();
 </script>
