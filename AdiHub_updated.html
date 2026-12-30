@@ -2019,7 +2019,7 @@ function launch(k){try{bump()}catch(e){}
  $('ld').classList.add('on');
  const ss=MTH.session();if(ss){s('name',ss.name);s('jee_name',ss.name)}
  try{if(shP){history.replaceState({mthApp:k},'');shP=false}else history.pushState({mthApp:k},'')}catch(e){}
- setTimeout(()=>{try{for(var i=setTimeout(function(){},0);i>0;i--)clearInterval(i)}catch(e){}window.__adiInApp=1;document.open();if((k==='player'||k==='aditube')&&window.__mlKill)window.__mlKill();if(k==='player'){try{window.__adiBgm&&window.__adiBgm.stop()}catch(e){}}document.write(k==='resizer'?withBack(APPS[k]):k==='player'||k==='aditube'?withLite(withBack(APPS[k])):withDeep(withPol(withBgm(withLofi(withBack(withSync(APPS[k])))),k),k));document.close();window.__adiFest&&window.__adiFest()},60);
+ setTimeout(()=>{try{for(var i=setTimeout(function(){},0);i>0;i--)if(i!==window.__alTick&&i!==window.__alTone&&i!==window.__alWake)clearInterval(i)}catch(e){}window.__adiInApp=1;document.open();if((k==='player'||k==='aditube')&&window.__mlKill)window.__mlKill();if(k==='player'){try{window.__adiBgm&&window.__adiBgm.stop()}catch(e){}}document.write(k==='resizer'?withBack(APPS[k]):k==='player'||k==='aditube'?withLite(withBack(APPS[k])):withDeep(withPol(withBgm(withLofi(withBack(withSync(APPS[k])))),k),k));document.close();window.__adiFest&&window.__adiFest()},60);
 }
 function sheet(title,html){const old=$('ov');if(old)old.remove();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="shh" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="top"><button class="bk" data-x="1" aria-label="Back">‹</button><h3>${esc(title)}</h3></div>${html}</div>`;
  document.body.appendChild(o);document.documentElement.style.overflow='hidden';
@@ -5518,34 +5518,41 @@ function clean(l){return (Array.isArray(l)?l:[]).filter(function(a){return a&&/^
  a.lv=[1,2,3].indexOf(+a.lv)<0?1:+a.lv;if(['siren','beep','bell','soft'].indexOf(a.snd)<0)a.snd='siren';return a})}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var P=$('alp'),R=$('alr'),list=clean(load('al_list')),ac,timer,audio,ringing=null,check=null;
+var B=$('alb'),CSS=[].filter.call(document.querySelectorAll('style'),function(x){return x.textContent.indexOf('#alp')>=0});
+function mount(){if(P.isConnected||!document.body)return;CSS.forEach(function(x){document.body.appendChild(x)});[B,P,R].forEach(function(x){document.body.appendChild(x)});P.style.display='none';listen()}
 var tones={siren:['Siren','sawtooth',[600,900,1200,900]],beep:['Tez Beep','square',[1000,0,1000,0]],bell:['Ghanti','triangle',[880,660,880,660]],soft:['Subah (halka)','sine',[523,659,784,1047]]};
 var N=window.WebToApk&&window.WebToApk.scheduleNotificationEx&&window.WebToApk.getAlarmSupport?window.WebToApk:null;
 function aid(a){if(!a.id){a.id='al'+Date.now()+Math.floor(Math.random()*1000);save('al_list',list)}return a.id}
 var ALL=[0,1,2,3,4,5,6];
 function days(a){return a.d||ALL}
-function ids(a){var id=aid(a);return [id].concat(ALL.map(function(i){return id+'_'+i}))}
+function ids(a){var id=aid(a);var out=[id];for(var i=0;i<30;i++)out.push(id+'_'+i);return out}
 function mins(t){var p=t.split(':');return p[0]*60+ +p[1]}
 /* agle n mauke, chune hue dino ke hisaab se */
-function nexts(a,n){var out=[],p=a.t.split(':'),now=new Date();for(var i=0;i<60&&out.length<n;i++){var d=new Date();d.setDate(d.getDate()+i);d.setHours(+p[0],+p[1],0,0);
+function nexts(a,n){var out=[],p=a.t.split(':'),now=new Date();for(var i=0;i<220&&out.length<n;i++){var d=new Date();d.setDate(d.getDate()+i);d.setHours(+p[0],+p[1],0,0);
  if(d>now&&(!days(a).length||days(a).indexOf(d.getDay())>=0))out.push(d)}return out}
 function expire(){list.forEach(function(a){if(a.on&&!days(a).length&&a.at&&Date.now()>a.at+600000){a.on=false;save('al_list',list)}})}
 var syncT,syncAsk=false;
 function sync(ask){expire();if(!N)return;syncAsk=syncAsk||!!ask;clearTimeout(syncT);syncT=setTimeout(function(){var q=syncAsk;syncAsk=false;try{nsync(q)}catch(e){}},150)}
 function nsync(ask){if(ringing&&!ringing.demo)return;var s=N.getAlarmSupport();
+ var reg=[];try{reg=JSON.parse(localStorage.getItem('al_ids'))||[]}catch(e){}
+ if(N.isAlarmRinging&&list.some(function(a){return ids(a).some(function(i){return N.isAlarmRinging(i)})}))return;
  if(s!=='ready'){if(ask){if(s==='needs_exact_alarm')N.requestExactAlarms();else if(s==='needs_notification_permission')N.requestNotificationPermission();else alert('APK banate waqt Alarm clock permission tick karein.')}return}
+ reg.forEach(function(i){try{N.cancelNotification(i)}catch(e){}});
+ var made=[];list.forEach(function(a){var all=ids(a);all.forEach(function(i){made.push(i)})});try{localStorage.setItem('al_ids',JSON.stringify(made))}catch(e){}
  list.forEach(function(a){var all=ids(a);all.forEach(function(i){N.cancelNotification(i)});if(!a.on)return;
   var daily=days(a).length===7;
-  nexts(a,daily||!days(a).length?1:7).forEach(function(d,i){var o={at:d.getTime(),alarm:true,title:a.name||'Jaago AdiHub',body:'Uthiye! '+a.t};if(daily)o.repeat='daily';
+  nexts(a,daily||!days(a).length?1:30).forEach(function(d,i){var o={at:d.getTime(),alarm:true,title:a.name||'Jaago AdiHub',body:'Uthiye! '+a.t};if(daily)o.repeat='daily';
    N.scheduleNotificationEx(daily?all[0]:all[i+1],JSON.stringify(o))})})}
 function hush(a){try{if(N&&a&&a.id&&N.isAlarmRinging)ids(a).forEach(function(i){if(N.isAlarmRinging(i))N.stopAlarm(i)})}catch(e){}}
 function loud(){return !!ac&&ac.state==='running'}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ringing)sync()});
+function onShow(){if(!document.hidden&&!ringing)sync()}
 setTimeout(sync,1500);
 function unlock(){try{if(!ac||ac.state==='closed')ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(function(){})}catch(e){}}
-['pointerdown','touchend','click','keydown'].forEach(function(n){document.addEventListener(n,unlock,true)});
-function tone(k){var t=tones[k]||tones.siren,i=0;return setInterval(function(){var f=t[2][i++%4];if(ac&&ac.state!=='running')unlock();if(!f||!loud())return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
-function play(k){quiet();unlock();timer=tone(k||'siren');if(navigator.vibrate)navigator.vibrate([500,300,500,300,500])}
-function quiet(){clearInterval(timer)}
+function listen(){document.addEventListener('visibilitychange',onShow);['pointerdown','touchend','click','keydown'].forEach(function(n){document.addEventListener(n,unlock,true)})}
+listen();
+function tone(k){var t=tones[k]||tones.siren,i=0;return window.__alTone=setInterval(function(){if(i%8===0&&navigator.vibrate)navigator.vibrate([500,300,500,300,500]);var f=t[2][i++%4];if(ac&&ac.state!=='running')unlock();if(!f||!loud())return;var o=ac.createOscillator(),g=ac.createGain();o.type=t[1];o.frequency.value=f;g.gain.value=Math.min(1,.2+i*.04);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.28)},300)}
+function play(k){quiet();unlock();timer=tone(k||'siren')}
+function quiet(){clearInterval(timer);if(navigator.vibrate)try{navigator.vibrate(0)}catch(e){}}
 function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
 var F={t:'06:00',d:ALL.slice(),name:'',m:'math',lv:1,snd:'siren'},edit=null;
 var MS={none:['Seedha band','1 button'],math:['Maths','Sawal hal karein'],steps:['Kadam','Chal kar dikhayein'],shake:['Shake','Phone hilayein'],memory:['Memory','Tile yaad rakhein'],type:['Typing','Line likhein']},LV=['Aasaan','Medium','Mushkil'];
@@ -5587,7 +5594,7 @@ function paint(){
  $('alx').onclick=function(){reset();P.style.display='none'};
  $('alt').oninput=$('alt').onchange=function(){F.t=this.value||F.t;this.className=sky(F.t)};
  $('aln2').oninput=function(){F.name=this.value};
- $('aladd').onclick=function(){F.t=$('alt').value;if(!F.t)return;var a=edit||{};if(edit)hush(a);a.t=F.t;a.d=F.d.slice();a.name=F.name.trim();a.m=F.m;a.lv=F.lv;a.snd=F.snd;a.on=true;skip(a);if(!edit)list.push(a);save('al_list',list);reset();render();P.scrollTop=0;sync(true)};
+ $('aladd').onclick=function(){F.t=$('alt').value;if(!F.t)return;var a=edit||{};if(edit){hush(a);drop(a)}a.t=F.t;a.d=F.d.slice();a.name=F.name.trim();a.m=F.m;a.lv=F.lv;a.snd=F.snd;a.on=true;skip(a);if(!edit)list.push(a);save('al_list',list);aid(a);reset();render();P.scrollTop=0;sync(true)};
  P.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){F.m=b.dataset.m;redraw()}});
  P.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){F.lv=+b.dataset.lv;redraw()}});
  $('alsnd').onchange=function(){F.snd=this.value};
@@ -5596,15 +5603,20 @@ function paint(){
  P.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){var v=+b.dataset.day,i=F.d.indexOf(v);if(i<0)F.d.push(v);else F.d.splice(i,1);redraw()}});
  P.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){F.d=SETS[b.dataset.set].slice();redraw()}});
  P.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){edit=list[b.dataset.ed];F={t:edit.t,d:days(edit).slice(),name:edit.name||'',m:edit.m||'none',lv:edit.lv||1,snd:edit.snd||'siren'};render();$('alh').scrollIntoView({behavior:'smooth'})}});
- P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;if(a.on)skip(a);else hush(a);save('al_list',list);redraw();sync(true)}});
- P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(edit===x)reset();save('al_list',list);redraw();if(N&&x.id)setTimeout(function(){hush(x);ids(x).forEach(function(i){try{N.cancelNotification(i)}catch(e){}})},50)}})}
+ P.querySelectorAll('[data-on]').forEach(function(b){b.onclick=function(){var a=list[b.dataset.on];a.on=!a.on;if(a.on)skip(a);else{hush(a);drop(a)}save('al_list',list);redraw();sync(true)}});
+ P.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var x=list.splice(b.dataset.del,1)[0];if(edit===x)reset();drop(x);save('al_list',list);redraw();sync();if(N&&x.id)setTimeout(function(){hush(x);ids(x).forEach(function(i){try{N.cancelNotification(i)}catch(e){}})},50)}})}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function hhmm(){return new Date().toTimeString().slice(0,5)}
+function setCheck(v){check=v;try{v?localStorage.setItem('al_check',JSON.stringify(v)):localStorage.removeItem('al_check')}catch(e){}}
+function drop(a){if(check&&a.id&&check.a.id===a.id)setCheck(null)}
+try{var c0=JSON.parse(localStorage.getItem('al_check'));if(c0&&c0.a&&Date.now()-c0.at<1800000)check=c0}catch(e){}
 function keep(v){try{v?localStorage.setItem('al_ring',JSON.stringify(v)):localStorage.removeItem('al_ring')}catch(e){}}
 var stopM=function(){};
-function ring(a,demo){stopM();ringing={a:a,demo:demo};if(!demo)keep({a:a,at:Date.now()});
+function gone(a){return !!a.id&&!clean(load('al_list')).some(function(x){return x.id===a.id})}
+function ring(a,demo){if(!demo&&gone(a)){keep(null);setCheck(null);return}stopM();ringing={a:a,demo:demo,test:demo};if(!demo)keep({a:a,at:Date.now()});
  var m=MS[a.m]?a.m:'none';
  R.style.display='block';R.innerHTML='<div class="al-clk">'+hhmm()+'</div><small>'+esc(a.name||'Uthne ka samay ho gaya')+'</small><button class="al-main" id="alq">'+(m==='none'?'Alarm band karein':MS[m][0]+' mission shuru karein')+'</button>'+(demo?'<button class="al-main" id="alx2">Try band karein</button>':'');
+ if(!loud())R.insertAdjacentHTML('beforeend','<small>Awaaz na aaye to screen ko ek baar touch karein</small>');
  play(a.snd);if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});
  if(demo)$('alx2').onclick=done;
  $('alq').onclick=function(){if(m==='none')return done();
@@ -5639,15 +5651,16 @@ function mission(m,lv,demo,note){stopM();stopM=function(){};
   addEventListener('devicemotion',mo);
   var iv=setInterval(function(){if(Date.now()-seen>5000)mission('math',lv,demo,'Motion sensor nahi mila, isliye maths karein')},1000);
   stopM=function(){removeEventListener('devicemotion',mo);clearInterval(iv)}}}
-function done(){stopM();stopM=function(){};var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo){hush(r.a);keep(null);check={a:r.a,at:Date.now()+300000};sync()}}
-function wake(){var a=check.a,s=100;check=null;ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
- var i=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
+function done(){stopM();stopM=function(){};var r=ringing;ringing=null;quiet();R.style.display='none';if(r&&!r.demo){hush(r.a);keep(null);aid(r.a);setCheck({a:r.a,at:Date.now()+300000});sync()}}
+function wake(){var a=check.a,s=100;setCheck(null);ringing={demo:true};R.style.display='block';R.innerHTML='<div class="al-wake"><b>Wake-up check</b><div class="al-clk" id="alc">100</div><p>Neeche button dabakar batayein ki aap jaag gaye hain</p><button class="al-main" id="aly">Haan, main jaag gaya</button></div>';play('beep');setTimeout(quiet,4000);
+ var i=window.__alWake=setInterval(function(){$('alc')&&($('alc').textContent=--s);if(s<=0){clearInterval(i);ring(a)}},1000);$('aly').onclick=function(){clearInterval(i);done()}}
 /* app band karke alarm se bacha na ja sake */
+list.forEach(aid);
 setTimeout(function(){var p;try{p=JSON.parse(localStorage.getItem('al_ring'))}catch(e){}if(p&&!ringing&&Date.now()-p.at<1800000)ring(p.a)},1500);
-setInterval(function(){var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d.toDateString();
- $('alb').style.display=localStorage.getItem('acct_user')?'block':'none';
+window.__alTick=setInterval(function(){mount();var d=new Date(),now=d.getHours()*60+d.getMinutes(),day=d.toDateString();
+ B.style.display=localStorage.getItem('acct_user')?'block':'none';
  if(N&&document.hidden)return;
- if(ringing){if(!ringing.demo&&loud())hush(ringing.a);return}if(check&&Date.now()>=check.at){wake();return}
+ if(ringing&&!ringing.test){if(!ringing.demo&&loud())hush(ringing.a);return}if(!ringing&&check&&Date.now()>=check.at){wake();return}
  list.some(function(a){var p=a.t.split(':'),late=now-(p[0]*60+ +p[1]);if(a.on&&late>=0&&late<10&&a.day!==day&&(!days(a).length||days(a).indexOf(d.getDay())>=0)){a.day=day;if(!days(a).length)a.on=false;save('al_list',list);ring(a);if(loud())hush(a);return true}})},1000);
 $('alb').onclick=function(){unlock();P.style.display='block';render()};
 })();
